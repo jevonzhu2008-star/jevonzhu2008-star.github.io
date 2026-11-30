@@ -311,7 +311,9 @@ html.nav-open body { overflow: hidden; }
 
 .post-card:not(.post-card--lead) .post-card-media { display: none; }
 
-.post-card--lead .post-card-media { aspect-ratio: 3 / 2; }
+/* 高度被文字列拉伸时，固定 aspect-ratio 会把图片宽度反推得比栅格列还宽，压住旁边标题。
+   这里让封面列宽度严格服从栅格，高度随行拉伸，图片用 object-fit 裁切填满。 */
+.post-card--lead .post-card-media { aspect-ratio: auto; width: 100%; min-width: 0; }
 
 .post-card--lead .post-card-media img { object-position: right center; }
 
