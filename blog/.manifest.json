@@ -17,9 +17,10 @@
     "power-bi-project-maintenance-cost",
     "power-bi-report-nobody-uses",
     "power-bi-row-level-security",
+    "power-query-data-cleaning",
     "powerbi-ai-task-unit",
     "sap-bw-powerbi-connection",
     "semantic-model-open-both-ends"
   ],
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }
