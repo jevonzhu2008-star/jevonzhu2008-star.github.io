@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI 语义模型设计：星型模型建模清单 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="Power BI 语义模型设计的核心不是 DAX，而是表结构：先分事实表和维度表，统一粒度，再定一对多关系和命名规范，最后用 10 项清单自检，让报表长期可维护。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-semantic-model-design/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-semantic-model-design/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BI 语义模型设计：星型模型建模清单 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="Power BI 语义模型设计的核心不是 DAX，而是表结构：先分事实表和维度表，统一粒度，再定一对多关系和命名规范，最后用 10 项清单自检，让报表长期可维护。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-semantic-model-design/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-semantic-model-design/cover.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI 语义模型设计：星型模型建模清单 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="Power BI 语义模型设计的核心不是 DAX，而是表结构：先分事实表和维度表，统一粒度，再定一对多关系和命名规范，最后用 10 项清单自检，让报表长期可维护。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-semantic-model-design/cover.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Power BI 语义模型设计：星型模型建模清单",
+  "description": "Power BI 语义模型设计的核心不是 DAX，而是表结构：先分事实表和维度表，统一粒度，再定一对多关系和命名规范，最后用 10 项清单自检，让报表长期可维护。",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "image": "https://ipowerbi.icu/blog/power-bi-semantic-model-design/cover.webp",
+  "keywords": "Power BI 语义模型设计、Power BI、语义模型、星型模型、数据建模",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ipowerbi.icu/blog/power-bi-semantic-model-design/"
+  },
+  "wordCount": 2986
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>Power BI 语义模型怎么建才不乱：星型模型落地清单</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-02">2026 年 12 月 2 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>7 分钟读完</span>
+        </p>
+        <h1 class="article-title">Power BI 语义模型怎么建才不乱：星型模型落地清单</h1>
+        <p class="article-lead">语义模型乱，多半不是 DAX 的错。先分事实表和维度表，再定关系和命名，最后用 10 项清单自检。</p>
+        <ul class="post-tags"><li>Power BI</li><li>语义模型</li><li>星型模型</li><li>数据建模</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="Power BI 语义模型怎么建才不乱：星型模型落地清单" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>语义模型乱，通常不是 DAX 写错了，是建模那天没人定规矩。</p>
+<p>表越加越多，关系越拉越乱，最后每个度量值（DAX 写的计算逻辑）都要套两层 FILTER 去绕开结构问题。搜「Power BI 语义模型设计」的人，通常已经走到这一步：报表能出数，但每次改需求都心虚。</p>
+<p>这篇不讲理论。按四步走：分表、定关系、统一粒度、立命名。最后给一份 10 项自检清单，上线前逐条过。</p>
+<h2 id="一-先分表-事实表管过程-维度表管描述">一、先分表：事实表管过程，维度表管描述</h2>
+<p>判断一张表该归哪类，只看一个问题：<strong>一行代表什么？</strong></p>
+<ul>
+<li>一行代表一次业务动作——一笔订单、一次生产、一条工时——这是事实表。</li>
+<li>一行代表一个业务对象——一个产品、一个客户、一家门店——这是维度表。</li>
+</ul>
+<p>分类之后，列就跟着定了。事实表只放外键、度量值、时间戳；名称、地址、分类这些描述性字段，全部挪到维度表。</p>
+<p>最常见的反例，是把客户名称、产品分类直接塞进销售明细。当时省事，后面全是债：客户改一次归属，要扫全表；同一张表里既有金额又有描述，列基数变大，压缩率下降，模型体积跟着涨。</p>
+<table>
+<thead>
+<tr>
+<th>判断项</th>
+<th>事实表</th>
+<th>维度表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一行代表</td>
+<td>一次业务动作</td>
+<td>一个业务对象</td>
+</tr>
+<tr>
+<td>主要列</td>
+<td>外键、度量、时间</td>
+<td>主键、描述属性、层级</td>
+</tr>
+<tr>
+<td>行数变化</td>
+<td>持续增长</td>
+<td>相对稳定</td>
+</tr>
+<tr>
+<td>典型例子</td>
+<td>销售明细、生产记录、工时</td>
+<td>日期、产品、客户、门店</td>
+</tr>
+</tbody>
+</table>
+<p>有个快速判断法：如果一张表里同时出现「金额/数量」和「名称/分类/地址」，它八成该拆。</p>
+<img alt="一、先分表：事实表管过程，维度表管描述" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="二-关系方向-默认一对多-单向过滤">二、关系方向：默认一对多、单向过滤</h2>
+<p>星型模型（star schema）的关系只有一种默认答案：维度表的主键（1）指向事实表的外键（多）。一对多，单向过滤。</p>
+<p>为什么默认单向？双向过滤会带来两个问题：过滤从一个维度传到另一个维度，结果可能超出预期；关系一多，引擎要判断的路径变多，性能跟着掉。只有在业务上明确需要时，才开双向，并且在模型里写清楚为什么。</p>
+<p>三个高频错误：</p>
+<ol>
+<li><strong>两个事实表直接建关系。</strong> 这通常说明你缺一张共享维度。销售和退货应该共享 DimDate、DimProduct，而不是两张大表直接连。</li>
+<li><strong>多对多关系到处都是。</strong> 多对多不是不能建，但它往往是粒度没统一的信号。先回去看两张表的粒度，再决定要不要加桥接表。</li>
+<li><strong>外键没隐藏。</strong> 业务用户在字段列表里看到 ProductKey，随手拖进视觉对象，报表明明没报错，数字就是不对。</li>
+</ol>
+<p>关系图的标准样子：事实表在中间，维度表围一圈，连线全是一对多。如果图上出现环，先停下来，不要继续加表。</p>
+<h2 id="三-粒度统一-一张事实表只装一种粒度">三、粒度统一：一张事实表只装一种粒度</h2>
+<p>粒度是模型里最容易被忽略、也最贵的一课。</p>
+<p>同一张事实表，不要混订单明细和订单汇总。混在一起，COUNTROWS 数的是明细行，SUM 加的是汇总金额，两个指标放在同一页，谁也解释不清。正确做法是拆成 FactSalesDetail 和 FactSalesSummary，各自关联同一套维度。</p>
+<p>维度表的粒度要能覆盖事实表。日期表到天，事实表到小时，就得把时间戳拆成日期和小时两个字段，分别建关系。不要指望一张日期表解决所有时间粒度。</p>
+<p>雪花结构（snowflake schema）能拍平就拍平。产品→子类→品类，放在一张 DimProduct 里，用三列表示层级，比三张表串起来好维护，查询也快。层级用列表达，下钻靠层级列，不靠关系。</p>
+<p>上线前做一次键唯一性检查，两个数必须相等：</p>
+<pre><code class="language-dax">维度行数 = COUNTROWS ( DimProduct )
+维度唯一键 = DISTINCTCOUNT ( DimProduct[ProductKey] )
+</code></pre>
+<p>两个数不相等，说明维度主键重复，关系迟早出问题。这个检查对每张维度表都做一遍，比事后查「为什么金额翻倍」便宜得多。</p>
+<p>还有一件事：日期表必须「标记为日期表」。不标记，Power BI 会退回自动日期表，时间范围和层级都不受你控制。报表不报错，数字可能已经错了。这是最难排查的一类问题。</p>
+<img alt="三、粒度统一：一张事实表只装一种粒度" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="四-命名规范-让模型自己会说话">四、命名规范：让模型自己会说话</h2>
+<p>模型是给未来的人看的。三个月后接手的人，可能就是你本人。</p>
+<p>命名只用一套规则，不要今天英文明天中文：</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>规则</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表</td>
+<td>Fact/Dim 前缀 + 英文单数</td>
+<td>FactSales、DimProduct</td>
+</tr>
+<tr>
+<td>键</td>
+<td>维度主键与事实外键同名</td>
+<td>ProductKey</td>
+</tr>
+<tr>
+<td>度量值</td>
+<td>中文业务名，不用函数名</td>
+<td>销售额、毛利率</td>
+</tr>
+<tr>
+<td>技术字段</td>
+<td>一律隐藏</td>
+<td>行号、加载时间戳</td>
+</tr>
+</tbody>
+</table>
+<p>度量值集中放一张空表（_Measures），不要散落在事实表里。业务用户打开字段列表，先看到的是「销售额、毛利率、订单数」，而不是一堆列名，这一步能省掉一轮基础培训。</p>
+<p>格式也在模型里定死：金额两位小数，百分比一位小数。不要留给每个人在报表里各调各的，同一张看板出现两种小数位，信任度立刻打折。</p>
+<img alt="四、命名规范：让模型自己会说话" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="五-power-bi-语义模型设计自检清单">五、Power BI 语义模型设计自检清单</h2>
+<p>新表上线前，逐条过一遍。十条里有一条不过，就先别发。</p>
+<ol>
+<li>每张事实表能用一句话说清「一行代表什么」。</li>
+<li>事实表里没有名称、地址、分类这类描述性文本列。</li>
+<li>维度表主键唯一，COUNTROWS 与 DISTINCTCOUNT 结果一致。</li>
+<li>所有关系是一对多，过滤方向默认单向。</li>
+<li>没有穿过事实表的关系，两个事实表共享同一张维度。</li>
+<li>同一张事实表只有一种粒度。</li>
+<li>日期表已标记为日期表，覆盖事实表的完整时间范围。</li>
+<li>雪花层级已拍平成列。</li>
+<li>表名、列名、度量值遵循同一套命名规范。</li>
+<li>主键、外键、技术字段已隐藏，度量值集中在 _Measures。</li>
+</ol>
+<p>这十条不复杂，难的是每次都过。我的做法是把它贴在显示器边上，新加一张表之前先扫一眼。一次十分钟，比重构一个月便宜。</p>
+<p>如果现有模型已经乱了，不用推倒重来。挑一个高频报表做样板，把它背后的模型拆干净，跑两周，再推广。像 FinOps 这类看板要覆盖 27 个业务单元、28 个 RLS（行级安全）角色，模型结构一乱，权限和口径会一起失控，先拿一块业务试点更稳。之前做过的案例放在<a href="../../portfolio/">作品集</a>里。</p>
+<img alt="五、Power BI 语义模型设计自检清单" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>星型模型一定要拆很多表吗？一张宽表行不行？</strong></p>
+<p>宽表适合一次性分析，不适合长期维护。Power BI 的引擎对星型模型有专门优化，维度表压缩后通常很小，拆开不会拖慢性能。真正拖慢性能的，是几十万行、几百列的大宽表。</p>
+<p><strong>事实表和维度表要建代理键吗？</strong></p>
+<p>数据源稳定、业务主键干净时，用业务键就够。需要处理历史变更，比如客户改归属还要保留旧记录，再引入代理键，把每次变更记成新行，配生效日期和失效日期。不要为了「规范」提前加一层。</p>
+<p><strong>多对多关系什么时候能用？</strong></p>
+<p>业务上真是一对多对多时才能用，比如一个订单多个标签、一个标签多个订单。用桥接表解决，不要直接拉双向。多数情况下出现的多对多，本质是粒度没统一。</p>
+<p><strong>报表已经很乱了，先改模型还是先改 DAX？</strong></p>
+<p>先改模型。模型对了，一半的 DAX 可以删掉。顺序是：先分表和关系，再统一粒度，最后才回头看度量值。全部推倒重来业务等不起，挑样板报表先做。</p>
+<h2 id="我的判断">我的判断</h2>
+<p>这件事的优先级，取决于报表要活多久。</p>
+<p>只给自己看、数据源是单个 Excel、下周就过期——别建模，直接做。过度建模和建模不足一样浪费时间。</p>
+<p>但只要满足任意一条：多人使用、要长期维护、口径要和财务或业务对齐，星型模型就不是可选项，是底线。模型错了，后面每一层都在还债。</p>
+<p>我的优先级：分表、定关系、标记日期表，必做；代理键（surrogate key）、雪花拍平，可选；复杂的多对多和高级权限玩法，先观望。先从命名和关系图动手，成本最低，收益最快，下一步再动粒度。</p>
+<p>如果模型已经用了两三年，改不动也说不清，可以先做一次体检。建模、报表开发、内训这几件事，我在<a href="../../#services">服务页</a>里写清楚了范围；需要聊具体问题，直接从<a href="../../#contact">联系页</a>找我。</p>
+<p>模型是给未来的人看的，不只给今天的报表用的。</p>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#一-先分表-事实表管过程-维度表管描述">一、先分表：事实表管过程，维度表管描述</a></li><li><a href="#二-关系方向-默认一对多-单向过滤">二、关系方向：默认一对多、单向过滤</a></li><li><a href="#三-粒度统一-一张事实表只装一种粒度">三、粒度统一：一张事实表只装一种粒度</a></li><li><a href="#四-命名规范-让模型自己会说话">四、命名规范：让模型自己会说话</a></li><li><a href="#五-power-bi-语义模型设计自检清单">五、Power BI 语义模型设计自检清单</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/fabric-ignite-2026-semantic-model/"><strong>五条 Ignite 更新：语义模型成了 AI 的入口</strong><span class="related-meta">2026 年 11 月 28 日 · 10 分钟</span></a></li>
+          <li><a href="../../blog/power-bi-project-maintenance-cost/"><strong>Power BI 项目真正的成本，不在开发，在维护</strong><span class="related-meta">2026 年 11 月 27 日 · 7 分钟</span></a></li>
+          <li><a href="../../blog/ai-ask-data-semantic-model/"><strong>智能问数让 AI 直连数据库？我建议你别这么做</strong><span class="related-meta">2026 年 11 月 26 日 · 5 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/power-query-data-cleaning/"><span class="dir">← 上一篇</span><strong>Power Query 数据清洗十个高频操作（附 M 公式）</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>
