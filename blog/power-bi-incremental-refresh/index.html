@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI 增量刷新配置：RangeStart 与分区 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="Power BI 增量刷新的核心不是开关，而是日期分区：先建 RangeStart/RangeEnd 参数并让过滤折叠到数据源，再定保留期和刷新窗口，最后处理首次刷新、时区与历史回补。配错会导致漏行、重复或每次全量拉数。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-incremental-refresh/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-incremental-refresh/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BI 增量刷新配置：RangeStart 与分区 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="Power BI 增量刷新的核心不是开关，而是日期分区：先建 RangeStart/RangeEnd 参数并让过滤折叠到数据源，再定保留期和刷新窗口，最后处理首次刷新、时区与历史回补。配错会导致漏行、重复或每次全量拉数。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-incremental-refresh/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-incremental-refresh/cover.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI 增量刷新配置：RangeStart 与分区 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="Power BI 增量刷新的核心不是开关，而是日期分区：先建 RangeStart/RangeEnd 参数并让过滤折叠到数据源，再定保留期和刷新窗口，最后处理首次刷新、时区与历史回补。配错会导致漏行、重复或每次全量拉数。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-incremental-refresh/cover.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Power BI 增量刷新配置：RangeStart 与分区",
+  "description": "Power BI 增量刷新的核心不是开关，而是日期分区：先建 RangeStart/RangeEnd 参数并让过滤折叠到数据源，再定保留期和刷新窗口，最后处理首次刷新、时区与历史回补。配错会导致漏行、重复或每次全量拉数。",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "image": "https://ipowerbi.icu/blog/power-bi-incremental-refresh/cover.webp",
+  "keywords": "Power BI 增量刷新、Power BI、增量刷新、Power Query、数据刷新",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ipowerbi.icu/blog/power-bi-incremental-refresh/"
+  },
+  "wordCount": 4105
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>百万行数据只刷一天：Power BI 增量刷新配置指南</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-03">2026 年 12 月 3 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>10 分钟读完</span>
+        </p>
+        <h1 class="article-title">百万行数据只刷一天：Power BI 增量刷新配置指南</h1>
+        <p class="article-lead">增量刷新按日期分区，每次只重刷最近窗口，历史分区不动。配好参数和分区策略，百万行表也能压进刷新时限。</p>
+        <ul class="post-tags"><li>Power BI</li><li>增量刷新</li><li>Power Query</li><li>数据刷新</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="百万行数据只刷一天：Power BI 增量刷新配置指南" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>百万行的事实表每天全量刷新，大半时间花在重复读历史数据上。Power BI 增量刷新的做法很直接：按日期把表切成多个分区，每次只重刷最近一个窗口，历史分区不动。刷新时间从小时级降到分钟级，数据源压力也跟着降。但它不是打开开关就完事。参数写错会漏行，查询不能折叠会退化成全量，分区粒度选错等于白配。这篇按配置顺序讲，最后给一份自检清单。</p>
+<h2 id="一-先判断-这张表该不该做增量刷新">一、先判断：这张表该不该做增量刷新</h2>
+<p>增量刷新解决的是「刷新慢」，不是「模型大」。先看条件。</p>
+<p>适合做的：</p>
+<ul>
+<li>事实表持续增长，历史数据基本不改。</li>
+<li>有可靠的日期列，能按日期过滤。</li>
+<li>数据源支持把过滤下推到源头，也就是查询折叠。</li>
+<li>全量刷新接近或超过时限。Power BI Pro 单次刷新上限 2 小时，Premium 是 5 小时。</li>
+</ul>
+<p>不适合做的：</p>
+<ul>
+<li>维度表和小表。全量刷几秒，配增量只增加维护成本。</li>
+<li>历史数据经常回补、调账。窗口外的旧分区不会更新。</li>
+<li>DirectQuery 表。增量刷新针对导入模式。</li>
+<li>数据源不能按日期过滤。折叠不了，每个分区都可能拉全表。</li>
+</ul>
+<p>还有一个误解：增量刷新不压缩数据。它省的是刷新时间和数据源压力，保留期内的数据仍然全在内存里。想减体积，缩短保留期、删列或换存储模式。</p>
+<p>之前做过的 FinOps 看板覆盖 27 个业务单元、28 个 RLS 角色，模型一大，刷新和权限会同时变成瓶颈。案例在<a href="../../portfolio/">作品集</a>里。</p>
+<h2 id="二-power-bi-增量刷新的三个前提">二、Power BI 增量刷新的三个前提</h2>
+<p>配置前先把这三件事确认掉，缺一个后面都会返工。</p>
+<p><strong>1. 一个日期列。</strong> 分区靠它切分，可以是 Date/Time，也可以是 <code>yyyymmdd</code> 形式的整数键。日期不能大面积为空，否则这些行会落在所有分区之外，模型里直接看不到。</p>
+<p><strong>2. 两个固定参数。</strong> <code>RangeStart</code> 和 <code>RangeEnd</code>，名字大小写敏感，类型必须是 Date/Time。在 Power Query 的「管理参数」里新建，默认值填一小段最近数据，Desktop 预览用。发布后服务会按策略覆盖，默认值不再生效。</p>
+<p><strong>3. 过滤能折叠到数据源。</strong> 这是最容易踩的坑。增量刷新给每个分区单独发查询，查询里带着参数的日期过滤。过滤不能折叠时，Power Query 引擎会把整张表拉回本地再筛。分区越多，重复拉取越多。最后比全量还慢，还可能打满网关资源。</p>
+<p>验证方法：在 Power Query 里右键过滤步骤，看「查看本机查询」是否可用。不可用就说明没有折叠。策略对话框里的折叠警告只对部分数据源可靠。</p>
+<p>数据源大致分这几类：</p>
+<table>
+<thead>
+<tr>
+<th>数据源</th>
+<th>按日期过滤</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL Server、Azure SQL、Synapse、Oracle、PostgreSQL</td>
+<td>支持</td>
+<td>过滤直接变成 WHERE</td>
+</tr>
+<tr>
+<td>Snowflake 等云数仓</td>
+<td>多数支持</td>
+<td>以折叠验证为准</td>
+</tr>
+<tr>
+<td>OData、Web API</td>
+<td>取决于接口</td>
+<td>参数要拼进请求</td>
+</tr>
+<tr>
+<td>Excel、CSV 单文件</td>
+<td>不支持</td>
+<td>没有按日期过滤机制</td>
+</tr>
+</tbody>
+</table>
+<p>按日期分文件夹的文件源可以用参数过滤文件列表，但属于高级用法，要自己写 M、自己验证。还有一条硬限制：一张表的所有分区必须来自同一个数据源。</p>
+<img alt="二、Power BI 增量刷新的三个前提" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="三-rangestart-rangeend-怎么写">三、RangeStart / RangeEnd 怎么写</h2>
+<p>参数建好后，在表的查询里加过滤。界面筛选和手写 M 都行，关键是两件事：只在一侧取等号，并且保持可折叠。</p>
+<pre><code class="language-powerquery">let
+    Source = Sql.Database("server", "db"),
+    Sales = Source{[Schema = "dbo", Item = "FactSales"]}[Data],
+    KeptRows = Table.SelectRows(
+        Sales,
+        each [OrderDate] &gt;= RangeStart and [OrderDate] &lt; RangeEnd
+    )
+in
+    KeptRows
+</code></pre>
+<p>这段只做一件事：保留 <code>OrderDate</code> 落在 <code>[RangeStart, RangeEnd)</code> 里的行。</p>
+<ul>
+<li>只在一边取等号。上面是 <code>&gt;= RangeStart</code> 配 <code>&lt; RangeEnd</code>。两边都写 <code>&lt;=</code>，边界那天的行会同时落进两个分区，模型里出现重复。</li>
+<li>过滤尽量靠近源。过滤之后不要放合并查询、自定义列、<code>Table.Buffer</code> 这类会破坏折叠的操作。</li>
+</ul>
+<p>日期列是 <code>yyyymmdd</code> 整数键时，先把参数转成同样格式再过滤：</p>
+<pre><code class="language-powerquery">// 把 DateTime 转成 20261203 这样的整数
+DateKey = (x as datetime) =&gt; Date.Year(x) * 10000 + Date.Month(x) * 100 + Date.Day(x)
+</code></pre>
+<pre><code class="language-powerquery">KeptRows = Table.SelectRows(
+    Sales,
+    each [OrderDateKey] &gt;= DateKey(RangeStart) and [OrderDateKey] &lt; DateKey(RangeEnd)
+)
+</code></pre>
+<p>参数值在 Desktop 里只是预览范围。默认填最近 3 天，Desktop 就只加载 3 天，这很正常。完整历史要等发布后由服务按策略建分区。</p>
+<img alt="三、RangeStart / RangeEnd 怎么写" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="四-分区策略-保留多久-刷新多久">四、分区策略：保留多久，刷新多久</h2>
+<p>在模型视图右键表，选「增量刷新」，有两个核心设置：</p>
+<ul>
+<li>保留历史（Archive data starting）：模型里留多长时间的数据，比如 3 年。超出范围的分区会在刷新时被删除。</li>
+<li>刷新窗口（Incrementally refresh data starting）：每次刷新重读最近多长时间，比如 10 天。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>例子</th>
+<th>实际影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保留历史</td>
+<td>3 年</td>
+<td>模型只留最近 3 年</td>
+</tr>
+<tr>
+<td>刷新窗口</td>
+<td>最近 10 天</td>
+<td>每次重读最近 10 天</td>
+</tr>
+<tr>
+<td>分区粒度</td>
+<td>由刷新窗口的单位决定</td>
+<td>选天是日分区，选月是月分区</td>
+</tr>
+<tr>
+<td>检测数据变化</td>
+<td>修改时间列</td>
+<td>没变化的周期跳过刷新</td>
+</tr>
+</tbody>
+</table>
+<p>关键点在这里：刷新窗口的单位，就是分区的最细粒度。</p>
+<ul>
+<li>窗口选最近 10 天，数据按天分区，每次刷 10 个日分区。</li>
+<li>窗口选最近 3 个月，数据按月分区，每次整月重读。</li>
+</ul>
+<p>标题里的「只刷一天」能不能成立，取决于窗口设成 1 天、粒度选天。代价是晚到一天的数据进不来。实际配置时，窗口要覆盖数据到达的延迟：每天凌晨到数，2 到 3 天够用；财务月结，至少要跨到上个月。</p>
+<p>历史分区不会一直保持细粒度。服务会把老分区逐步合并，越老越粗，分区数量不会无限增长。第一次刷新要建全部历史分区，是最慢的一次；之后每次只刷窗口。</p>
+<p>「检测数据变化」是可选项。勾了之后，服务用指定的修改时间列逐周期判断，没变化就跳过。这列不能和分区日期列是同一列；只识别软删除，物理删除发现不了；还要常驻内存，选低基数的日期列。</p>
+<img alt="四、分区策略：保留多久，刷新多久" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="五-发布之后的四个坑">五、发布之后的四个坑</h2>
+<p>配置只是一半，问题多数出在发布之后。</p>
+<p><strong>1. 重新发布等于清空分区加全量重建。</strong> 模型发布后再从这个 pbix 发布，已有分区和数据会被清掉，下一次刷新重建全量。发布后的模型也不能再下载回 pbix。上线后改一个度量值，代价可能是一次几小时的重建。Pro 只能把模型定稿再发布；Premium 可以用 XMLA 做元数据部署。</p>
+<p><strong>2. 刷新时间按 UTC 算。</strong> 服务默认用 UTC 判断「当前时间」，再决定窗口和完整天。北京时间早上 7 点触发，UTC 还是前一天 23 点，窗口整体偏一天。在数据集设置里把时区改成 Asia/Shanghai。</p>
+<p><strong>3. 历史回补不生效。</strong> 窗口外的旧分区不会刷新。源端补录三个月前的订单，报表不会自动更新。Premium 能用 XMLA 单独刷历史分区；Pro 只能重新发布重建，或者接受旧数据不更新。</p>
+<p><strong>4. 单分区查询也会超时。</strong> 增量刷新把大查询拆小，但每个分区仍要连数据源，连接有独立的命令超时。M 里可以单独设置：</p>
+<pre><code class="language-powerquery">Source = Sql.Database("server", "db", [CommandTimeout = #duration(0, 2, 0, 0)])
+</code></pre>
+<p>另外，Pro 的 2 小时、Premium 的 5 小时是整次刷新的上限，分区再多也突破不了。要更长的窗口，只能上 XMLA 端点。</p>
+<img alt="五、发布之后的四个坑" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="六-上线前的-10-项自检">六、上线前的 10 项自检</h2>
+<ol>
+<li>只给大事实表开增量刷新，维度表保持全量。</li>
+<li>分区日期列非空、类型正确，覆盖报表需要的完整范围。</li>
+<li><code>RangeStart</code> / <code>RangeEnd</code> 大小写正确，类型是 Date/Time。</li>
+<li>过滤条件只在一侧取等号。</li>
+<li>过滤步骤能「查看本机查询」，之后没有破坏折叠的操作。</li>
+<li>刷新窗口覆盖数据到达延迟，至少跨过一个完整到数周期。</li>
+<li>保留期不超过报表实际回溯需求。</li>
+<li>发布后在数据集设置里确认时区。</li>
+<li>首次刷新手动执行并盯完，记录耗时。</li>
+<li>历史回补和模型变更各有预案，不靠临时重新发布。</li>
+</ol>
+<p>第 5 条和第 8 条最容易忽略：一个让增量退化成全量，一个让窗口整体偏移，都不报错。</p>
+<p>如果表已经大到刷不完，或者不确定查询有没有折叠，可以看<a href="../../#services">服务页</a>里的报表性能诊断范围。具体问题从<a href="../../#contact">联系页</a>找我。</p>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>增量刷新能减小模型体积吗？</strong></p>
+<p>不能直接减小。它管的是刷新过程，模型里仍然保留保留期内的全部数据。要减体积，得缩短保留期、删掉不用的列，或者换存储模式。把增量刷新当成省内存的工具，是用错了地方。</p>
+<p><strong>为什么配了增量刷新，刷新还是慢？</strong></p>
+<p>先查查询折叠。过滤没有下推到数据源时，每个分区都会把全表拉回本地筛，分区越多越慢。再检查刷新窗口和分区粒度是不是太大，最后确认是不是第一次刷新。第一次要建全部历史，慢是正常的。</p>
+<p><strong>Excel / CSV 能做增量刷新吗？</strong></p>
+<p>单个文件不行，它没有按日期过滤的机制，每次只能整份读。文件按日期分文件夹、或者一个日期一个文件时，可以用参数过滤文件列表，但要自己写 M 并验证折叠。数据量不大时，别折腾。</p>
+<p><strong>发布后还能改刷新策略吗？</strong></p>
+<p>能改，但要重新发布。重新发布会清掉已有分区和数据，下一次刷新重建全量。所以策略尽量一次定好。Premium 可以用 XMLA 做元数据变更，Pro 环境要把策略评审放在发布之前。</p>
+<h2 id="我的判断">我的判断</h2>
+<p>增量刷新这件事，满足条件就必做，不满足别硬上。</p>
+<p>必做的场景很明确：大事实表、关系型数据源、历史数据基本不改、全量刷新接近 2 小时。这四条背后是成本和稳定性。Pro 环境的 2 小时是硬上限，不拆分迟早撞上。</p>
+<p>可选的是「检测数据变化」和更细的分区粒度。它们能进一步缩短刷新，但也增加配置和排查成本。数据每天只追加、窗口只有几天时，收益有限。</p>
+<p>不建议做的情况也要说清楚：表只有几十万行、数据源折叠不了、历史天天回补、业务要求分钟级实时。前两个做了等于给自己加运维负担；后两个不是增量刷新能解决的，该考虑 DirectQuery 或 Premium 的实时分区。</p>
+<p>最后一句话：增量刷新是上线前设计的，不是上线后补的。第一次全量、重新发布重建、时区偏移，这三件事在发布前想清楚，后面基本不会出事。</p>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#一-先判断-这张表该不该做增量刷新">一、先判断：这张表该不该做增量刷新</a></li><li><a href="#二-power-bi-增量刷新的三个前提">二、Power BI 增量刷新的三个前提</a></li><li><a href="#三-rangestart-rangeend-怎么写">三、RangeStart / RangeEnd 怎么写</a></li><li><a href="#四-分区策略-保留多久-刷新多久">四、分区策略：保留多久，刷新多久</a></li><li><a href="#五-发布之后的四个坑">五、发布之后的四个坑</a></li><li><a href="#六-上线前的-10-项自检">六、上线前的 10 项自检</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/excel-to-power-bi-migration/"><strong>把 Excel 报表迁到 Power BI：迁移清单与避坑指南</strong><span class="related-meta">2026 年 11 月 24 日 · 8 分钟</span></a></li>
+          <li><a href="../../blog/get-data-redesign/"><strong>Get Data 改版：386 条反馈里，24 人卡在同一处</strong><span class="related-meta">2026 年 11 月 5 日 · 9 分钟</span></a></li>
+          <li><a href="../../blog/power-query-data-cleaning/"><strong>Power Query 数据清洗十个高频操作（附 M 公式）</strong><span class="related-meta">2026 年 12 月 1 日 · 11 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/power-bi-semantic-model-design/"><span class="dir">← 上一篇</span><strong>Power BI 语义模型怎么建才不乱：星型模型落地清单</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>
