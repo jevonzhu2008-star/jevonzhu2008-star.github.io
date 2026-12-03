@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI 网关刷新失败排查：9 个方向 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="Power BI 网关刷新失败先别重装：按报错分三类，离线查服务与集群，凭据错误查数据集和网关两处凭据，连接超时查出站代理与数据源端口，最后查刷新窗口和并发。附 9 个方向速查表。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-gateway-troubleshooting/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-gateway-troubleshooting/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BI 网关刷新失败排查：9 个方向 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="Power BI 网关刷新失败先别重装：按报错分三类，离线查服务与集群，凭据错误查数据集和网关两处凭据，连接超时查出站代理与数据源端口，最后查刷新窗口和并发。附 9 个方向速查表。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-gateway-troubleshooting/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-gateway-troubleshooting/cover.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI 网关刷新失败排查：9 个方向 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="Power BI 网关刷新失败先别重装：按报错分三类，离线查服务与集群，凭据错误查数据集和网关两处凭据，连接超时查出站代理与数据源端口，最后查刷新窗口和并发。附 9 个方向速查表。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-gateway-troubleshooting/cover.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <p class="article-meta">
+          <time datetime="2026-12-04">2026 年 12 月 4 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>7 分钟读完</span>
+        </p>
+        <h1 class="article-title">Power BI 网关刷新失败：9 个排查方向</h1>
+        <p class="article-lead">刷新失败先别重装网关。按报错分成三类，再查凭据、身份映射、端口和时间窗口，9 个方向覆盖大部分故障。</p>
+        <ul class="post-tags"><li>Power BI</li><li>网关</li><li>数据刷新</li><li>故障排查</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="/blog/power-bi-gateway-troubleshooting/cover.webp" alt="Power BI 网关刷新失败：9 个排查方向" loading="lazy">
+    </figure>
+    <div class="blog-wrap">
+      <div class="article-cta">
+        <a class="cta-main" href="/blog/power-bi-gateway-troubleshooting/">阅读全文 <span aria-hidden="true">→</span></a>
+        <a class="cta-ghost" href="/blog/">全部文章</a>
+      </div>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="/blog/power-bi-incremental-refresh/"><strong>百万行数据只刷一天：Power BI 增量刷新配置指南</strong><span class="related-meta">2026 年 12 月 3 日 · 10 分钟</span></a></li>
+          <li><a href="/blog/power-bi-semantic-model-design/"><strong>Power BI 语义模型怎么建才不乱：星型模型落地清单</strong><span class="related-meta">2026 年 12 月 2 日 · 7 分钟</span></a></li>
+          <li><a href="/blog/power-bi-consultant-skills-2026/"><strong>只懂 Power BI 的顾问，2026 年只能接半档活</strong><span class="related-meta">2026 年 11 月 30 日 · 7 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>

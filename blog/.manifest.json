@@ -14,6 +14,7 @@
     "get-data-redesign",
     "onelake-security-eventhouse-ga",
     "power-bi-consultant-skills-2026",
+    "power-bi-gateway-troubleshooting",
     "power-bi-incremental-refresh",
     "power-bi-project-maintenance-cost",
     "power-bi-report-nobody-uses",
@@ -24,5 +25,5 @@
     "sap-bw-powerbi-connection",
     "semantic-model-open-both-ends"
   ],
-  "updated": "2026-12-03"
+  "updated": "2026-12-04"
 }
