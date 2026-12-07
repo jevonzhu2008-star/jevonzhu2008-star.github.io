@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI DirectQuery 区别与选型 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="三种存储模式没有绝对优劣：Import 最快但会过期，DirectQuery 实时但依赖源库，Direct Lake 只在 Fabric 可用。按数据量、实时性、性能、成本四个维度给出选型决策树和适用边界。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BI DirectQuery 区别与选型 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="三种存储模式没有绝对优劣：Import 最快但会过期，DirectQuery 实时但依赖源库，Direct Lake 只在 Fabric 可用。按数据量、实时性、性能、成本四个维度给出选型决策树和适用边界。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/cover.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI DirectQuery 区别与选型 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="三种存储模式没有绝对优劣：Import 最快但会过期，DirectQuery 实时但依赖源库，Direct Lake 只在 Fabric 可用。按数据量、实时性、性能、成本四个维度给出选型决策树和适用边界。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/cover.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Power BI DirectQuery 区别与选型",
+  "description": "三种存储模式没有绝对优劣：Import 最快但会过期，DirectQuery 实时但依赖源库，Direct Lake 只在 Fabric 可用。按数据量、实时性、性能、成本四个维度给出选型决策树和适用边界。",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "image": "https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/cover.webp",
+  "keywords": "Power BI DirectQuery 区别、Power BI、DirectQuery、Direct Lake、存储模式",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/"
+  },
+  "wordCount": 4004
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>Power BI DirectQuery 区别：三种模式对比</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-07">2026 年 12 月 7 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>10 分钟读完</span>
+        </p>
+        <h1 class="article-title">Power BI DirectQuery 区别：三种模式对比</h1>
+        <p class="article-lead">Import 快但会过期，DirectQuery 实时但慢，Direct Lake 只限 Fabric。</p>
+        <ul class="post-tags"><li>Power BI</li><li>DirectQuery</li><li>Direct Lake</li><li>存储模式</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="Power BI DirectQuery 区别：三种模式对比" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>Power BI DirectQuery 区别，说到底就一句话：数据放哪、查询在哪算。Import 把数据压缩后搬进模型，DirectQuery 把查询翻译成源库的 SQL 现场执行，Direct Lake 直接读 OneLake 里的 Delta 文件。三种模式不是新旧替代，是三套成本结构。选错模式，后面加容量、改模型、重做报表，代价都比一开始想清楚高。这篇按数据量、实时性、性能、成本四个维度，把区别和选型顺序讲清楚。</p>
+<h2 id="一-三种存储模式的核心区别">一、三种存储模式的核心区别</h2>
+<p>先看一张表，把三种模式放在一起。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>Import</th>
+<th>DirectQuery</th>
+<th>Direct Lake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据存放</td>
+<td>模型内存（VertiPaq）</td>
+<td>留在源库</td>
+<td>OneLake 的 Delta 文件</td>
+</tr>
+<tr>
+<td>查询在哪算</td>
+<td>模型引擎</td>
+<td>源库</td>
+<td>模型引擎按需读文件</td>
+</tr>
+<tr>
+<td>数据新鲜度</td>
+<td>取决于刷新频率</td>
+<td>查询时</td>
+<td>Delta 文件更新后</td>
+</tr>
+<tr>
+<td>适合场景</td>
+<td>数据量可控、DAX 复杂</td>
+<td>必须实时、源库能扛</td>
+<td>Fabric 加 lakehouse、大数据量</td>
+</tr>
+</tbody>
+</table>
+<p>记住一个判断：Import 用内存换速度，DirectQuery 用源库换新鲜度，Direct Lake 用平台换两者兼得。</p>
+<img alt="一、三种存储模式的核心区别" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="二-power-bi-directquery-区别到底差在哪">二、Power BI DirectQuery 区别到底差在哪</h2>
+<p>DirectQuery 最容易被误解成「不占内存的 Import」。它确实不在模型里存数据，只存表结构、关系和度量值，但代价转移到了查询时。</p>
+<p>打开一个 DirectQuery 报表，每个视觉对象都会向源库发查询。切片器、交叉筛选、钻取，都会触发新的查询。一个页面十个视觉，用户点几下，源库收到的就是一批 SQL。源库平时还在跑业务，报表查询一多，两边一起慢。</p>
+<p>Power BI 服务里 DirectQuery 默认 225 秒查询超时。超过就报错，不会像 Import 那样慢慢算。所以 DirectQuery 的调优重点不在 DAX 写得多漂亮，而在源库有没有合适的索引、能不能撑住并发。</p>
+<p>功能上也有边界。纯 DirectQuery 模型里计算表不可用；日期表必须存在源库里，时间智能函数才能正常翻译；一些 DAX 写法翻译不过去，会报错或退化成低效查询。</p>
+<p>DirectQuery 还要网关。源库在本地，查询时这条链路一直要通，不是只在刷新时用一下。微软 11 月的网关版本 3000.342 专门改善了 Oracle DirectQuery 的可靠性。这类补丁说明一件事：DirectQuery 稳不稳，一半取决于网关和源库，不取决于 Power BI。</p>
+<p>Import 的逻辑相反。数据压缩进 VertiPaq，查询在模型引擎里完成，DAX 能力完整，速度也最快。代价是刷新：Pro 共享容量下模型有 1 GB 上限，每天 8 次刷新；数据量上来以后，要么加容量，要么接受更长的刷新窗口。</p>
+<p>Import 还有一个隐性成本：模型里藏了什么，平时看不见。BI Insight 12 月介绍 Power BI Exporter v2 时举了个例子，一个 Import 模型里有一张近 1.4 亿行的计算表，导出后才看清内存被谁吃了。做 Import 模型，定期导出看一眼表级内存，比盲目加容量有用。</p>
+<p>Direct Lake 是第三种思路。它不搬数据，也不把 SQL 发给源库，而是直接读 OneLake 里的 Delta/Parquet 文件，查询仍在模型引擎里算。数据文件更新后，模型能看到新数据，速度接近 Import。</p>
+<p>但它绑定 Fabric。模型必须建在 Fabric 容量上，数据必须是 OneLake 里的 Delta 表。遇到引擎不支持的查询或超出保护阈值，Direct Lake 会退回 DirectQuery 执行，这时候速度就按 DirectQuery 算。它不是「永远快」，是「大部分时候快」。</p>
+<p>SQLBI 在 11 月的路线图里说，12 月要出一期专门对比存储引擎的视频，把 VertiPaq、Delta/Parquet、DirectQuery 和 composite model 放在一起看性能和成本。连写 DAX 教材的人都要专门讲一期，说明这件事没有一句话答案。</p>
+<p>还有一个细节能看出模式差异。SQLBI 11 月介绍 DAX 全文索引时注明，<code>fullTextIndexingBehavior</code> 只对 Import、Dual、Direct Lake 的字符串列生效，DirectQuery 列用不了。新功能先落在哪种模式上，本身就是选型信号。</p>
+<p>排查的时候，先确认每张表到底是什么模式，别靠猜：</p>
+<pre><code class="language-sql">-- 在 DAX Studio 里执行，查看每张表的存储模式
+SELECT [Name], [StorageMode]
+FROM $SYSTEM.TMSCHEMA_PARTITIONS
+</code></pre>
+<p><code>StorageMode</code> 这一列会告诉你这张表是 Import、DirectQuery 还是 Direct Lake。性能问题和模式不匹配时，先看这一列，比在 DAX 里找半天快。</p>
+<img alt="二、Power BI DirectQuery 区别到底差在哪" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="三-四个维度横向对比">三、四个维度横向对比</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Import</th>
+<th>DirectQuery</th>
+<th>Direct Lake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据量</td>
+<td>受容量内存限制，Pro 共享容量 1 GB</td>
+<td>不受模型大小限制，受源库并发和超时</td>
+<td>受 Fabric 容量和保护阈值限制</td>
+</tr>
+<tr>
+<td>实时性</td>
+<td>取决于刷新频率，分钟到天</td>
+<td>查询时取源库，秒级，受源库 ETL 延迟影响</td>
+<td>Delta 文件提交后可见，分钟级</td>
+</tr>
+<tr>
+<td>性能</td>
+<td>最快，DAX 能力完整</td>
+<td>取决于源库索引、网络和并发</td>
+<td>接近 Import；fallback 时掉到 DirectQuery</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>容量内存加刷新窗口</td>
+<td>源库压力加网关、调优人力</td>
+<td>Fabric 容量加 OneLake 存储</td>
+</tr>
+</tbody>
+</table>
+<p>四个维度里，最容易被忽略的是成本。DirectQuery 省的是模型内存，花的是源库资源和运维人力；Direct Lake 省的是数据搬运，花的是 Fabric 容量。账要按三年算，不是按第一个月算。</p>
+<img alt="三、四个维度横向对比" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="四-选型决策树-五个问题定模式">四、选型决策树：五个问题定模式</h2>
+<ol>
+<li><strong>数据已经在 Fabric 的 OneLake 里，而且是 Delta 表？</strong> 选 Direct Lake。为什么：不用搬数据，刷新和查询都省。注意：确认没有 fallback，拿几个典型查询跑一遍看实际速度。</li>
+<li><strong>业务必须看到源库刚写入的数据，晚一小时都不行？</strong> 选 DirectQuery。为什么：只有它在查询时回源。注意：先压测源库，别拿生产库直接上。</li>
+<li><strong>数据量能压进容量内存，报表以复杂 DAX 和交互为主？</strong> 选 Import。为什么：速度最快，功能最全。注意：算清楚刷新窗口和模型上限。</li>
+<li><strong>明细要实时，聚合要快？</strong> 选复合模型。明细用 DirectQuery，聚合表用 Import，公共维度设 Dual。为什么：查询先命中聚合，下钻再回源。注意：关系限制和维护成本。</li>
+<li><strong>上面都不满足？</strong> 先解决源库或容量，别用存储模式补。模式解决不了慢查询和脏数据。</li>
+</ol>
+<p>这张决策树里，第 3 步是默认项。大多数企业报表不需要秒级，业务说的「实时」经常是「每天上午能看到昨天的数」。先把这句话问清楚，能省掉一半 DirectQuery。</p>
+<p>选型、建模、上线要有人串起来，<a href="../../#services">服务</a> 页写了范围。</p>
+<img alt="四、选型决策树：五个问题定模式" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="五-混合模式不是万能药">五、混合模式不是万能药</h2>
+<p>Composite model 听起来什么都能要：热数据 Import，冷数据 DirectQuery，维度 Dual。实际用起来有三个硬约束。</p>
+<ol>
+<li><strong>关系限制</strong>：来自不同 DirectQuery 源的表，不能直接建关系。要么同源，要么把维度做成 Dual 或 Import。</li>
+<li><strong>刷新顺序</strong>：Import 部分要刷新，DirectQuery 部分不刷新，权限和网关各管一套，出问题要查两条链路。</li>
+<li><strong>性能不可预测</strong>：聚合命中就快，没命中就回源。用户不知道什么时候慢，体验反而更差。</li>
+</ol>
+<p>我的做法是先用一张聚合表试水：明细 DirectQuery，日/月聚合 Import，确认大多数查询能命中聚合，再考虑拆更多表。一上来就全拆，维护成本会把省下的时间吃回去。</p>
+<h2 id="六-三个最常见的误判">六、三个最常见的误判</h2>
+<ol>
+<li><strong>把 DirectQuery 当实时。</strong> 它只是查询时回源，源库的 ETL 没跑完，报表一样是旧数据。业务系统刚点保存就要看到，得走事件流或更短的抽取链路，不是换个存储模式。</li>
+<li><strong>把 Direct Lake 当 DirectQuery。</strong> 它读的是 Delta 文件，不翻译 SQL；只有 fallback 时才像 DirectQuery。拿 DirectQuery 的经验去调 Direct Lake，方向就错了。</li>
+<li><strong>把 Import 当慢。</strong> 压缩后的模型，大多数查询比 DirectQuery 快一个量级。Import 慢，通常是 DAX 写得重、关系设计乱，或者模型里塞了不该有的列。</li>
+</ol>
+<p>更多建模和性能拆解在 <a href="../../blog/">博客</a>。</p>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>DirectQuery 能用时间智能函数吗？</strong></p>
+<p>能，但日期表必须存在源库里，函数也要能翻译成源库的 SQL。写法太复杂时，查询会变慢甚至报错。先在 DAX Studio 里看翻译结果，再决定要不要换写法。</p>
+<p><strong>Direct Lake 一定要买 Premium 吗？</strong></p>
+<p>要 Fabric 容量，F 或 P 都行。Pro 许可可以查看报表，但模型本身要建在 Fabric 容量上。没有 Fabric，Direct Lake 不是选项。</p>
+<p><strong>混合模型难维护吗？</strong></p>
+<p>难在关系和刷新，不难在 DAX。先从一张聚合表开始，确认收益再扩。关系跨源、Dual 维度用错，是混合模型最常见的两个坑。</p>
+<p><strong>DirectQuery 的行级安全怎么生效？</strong></p>
+<p>模型里定义的 RLS 会翻译成源查询，和 Import 的 RLS 写法接近。配了 SSO 以后，源库自己的权限也能带上。注意网关凭据和身份映射，配错了会全员看到同一份数据。</p>
+<h2 id="我的判断">我的判断</h2>
+<p>默认选 Import。能压进内存的模型，优先 Import，别为了「实时」两个字上 DirectQuery。</p>
+<p>DirectQuery 只在三个条件同时成立时用：业务真的需要查询时回源，源库扛得住分析查询，团队能维护网关和索引。缺一个，先用 Import 加更短的刷新间隔，成本更低。</p>
+<p>Direct Lake 值得学，但前提是数据已经在 Fabric。为了 Direct Lake 把数据搬进 OneLake，是倒过来做选型。平台没到位，它只是一个更贵、限制更多的 Import。</p>
+<p>优先级：Import 必学，DirectQuery 必学但少用，Direct Lake 可选。选型不是选最先进的，是选你维护得起的。</p>
+<p>你现在的报表，卡在刷新频率还是查询速度？先回答这个问题，模式基本就定了。想让人帮你把现有模型过一遍，<a href="../../#contact">联系</a> 页能找到我。</p>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#一-三种存储模式的核心区别">一、三种存储模式的核心区别</a></li><li><a href="#二-power-bi-directquery-区别到底差在哪">二、Power BI DirectQuery 区别到底差在哪</a></li><li><a href="#三-四个维度横向对比">三、四个维度横向对比</a></li><li><a href="#四-选型决策树-五个问题定模式">四、选型决策树：五个问题定模式</a></li><li><a href="#五-混合模式不是万能药">五、混合模式不是万能药</a></li><li><a href="#六-三个最常见的误判">六、三个最常见的误判</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/sap-bw-powerbi-connection/"><strong>SAP BW 接 Power BI：6 个坑和一份清单</strong><span class="related-meta">2026 年 11 月 14 日 · 9 分钟</span></a></li>
+          <li><a href="../../blog/semantic-model-open-both-ends/"><strong>语义模型两头被打开：这 5 条更新指向同一件事</strong><span class="related-meta">2026 年 11 月 12 日 · 11 分钟</span></a></li>
+          <li><a href="../../blog/fabric-five-updates-entry-foundation/"><strong>Fabric 五件事：入口在换，地基在搬</strong><span class="related-meta">2026 年 12 月 5 日 · 8 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/fabric-five-updates-entry-foundation/"><span class="dir">← 上一篇</span><strong>Fabric 五件事：入口在换，地基在搬</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>

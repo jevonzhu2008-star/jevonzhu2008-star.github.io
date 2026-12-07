@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI DirectQuery 区别与选型 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="三种存储模式没有绝对优劣：Import 最快但会过期，DirectQuery 实时但依赖源库，Direct Lake 只在 Fabric 可用。按数据量、实时性、性能、成本四个维度给出选型决策树和适用边界。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BI DirectQuery 区别与选型 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="三种存储模式没有绝对优劣：Import 最快但会过期，DirectQuery 实时但依赖源库，Direct Lake 只在 Fabric 可用。按数据量、实时性、性能、成本四个维度给出选型决策树和适用边界。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/cover.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI DirectQuery 区别与选型 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="三种存储模式没有绝对优劣：Import 最快但会过期，DirectQuery 实时但依赖源库，Direct Lake 只在 Fabric 可用。按数据量、实时性、性能、成本四个维度给出选型决策树和适用边界。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/cover.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <p class="article-meta">
+          <time datetime="2026-12-07">2026 年 12 月 7 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>10 分钟读完</span>
+        </p>
+        <h1 class="article-title">Power BI DirectQuery 区别：三种模式对比</h1>
+        <p class="article-lead">Import 快但会过期，DirectQuery 实时但慢，Direct Lake 只限 Fabric。</p>
+        <ul class="post-tags"><li>Power BI</li><li>DirectQuery</li><li>Direct Lake</li><li>存储模式</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="/blog/power-bi-directquery-storage-mode/cover.webp" alt="Power BI DirectQuery 区别：三种模式对比" loading="lazy">
+    </figure>
+    <div class="blog-wrap">
+      <div class="article-cta">
+        <a class="cta-main" href="/blog/power-bi-directquery-storage-mode/">阅读全文 <span aria-hidden="true">→</span></a>
+        <a class="cta-ghost" href="/blog/">全部文章</a>
+      </div>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="/blog/sap-bw-powerbi-connection/"><strong>SAP BW 接 Power BI：6 个坑和一份清单</strong><span class="related-meta">2026 年 11 月 14 日 · 9 分钟</span></a></li>
+          <li><a href="/blog/semantic-model-open-both-ends/"><strong>语义模型两头被打开：这 5 条更新指向同一件事</strong><span class="related-meta">2026 年 11 月 12 日 · 11 分钟</span></a></li>
+          <li><a href="/blog/fabric-five-updates-entry-foundation/"><strong>Fabric 五件事：入口在换，地基在搬</strong><span class="related-meta">2026 年 12 月 5 日 · 8 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>
