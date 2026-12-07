@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI 发布报表：5 种方式与权限边界 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="Power BI 发布报表有五种方式：发布到 Web、共享、工作区应用、嵌入、分页报表。这篇讲清每种方式谁能看、查看者要不要许可证、能不能导出数据，以及发布到 Web 为什么不支持行级权限。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-publish-report-methods/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-publish-report-methods/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BI 发布报表：5 种方式与权限边界 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="Power BI 发布报表有五种方式：发布到 Web、共享、工作区应用、嵌入、分页报表。这篇讲清每种方式谁能看、查看者要不要许可证、能不能导出数据，以及发布到 Web 为什么不支持行级权限。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-publish-report-methods/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-publish-report-methods/cover.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI 发布报表：5 种方式与权限边界 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="Power BI 发布报表有五种方式：发布到 Web、共享、工作区应用、嵌入、分页报表。这篇讲清每种方式谁能看、查看者要不要许可证、能不能导出数据，以及发布到 Web 为什么不支持行级权限。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-publish-report-methods/cover.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Power BI 发布报表：5 种方式与权限边界",
+  "description": "Power BI 发布报表有五种方式：发布到 Web、共享、工作区应用、嵌入、分页报表。这篇讲清每种方式谁能看、查看者要不要许可证、能不能导出数据，以及发布到 Web 为什么不支持行级权限。",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "image": "https://ipowerbi.icu/blog/power-bi-publish-report-methods/cover.webp",
+  "keywords": "Power BI 发布报表、Power BI、Power BI Service、权限、报表发布",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ipowerbi.icu/blog/power-bi-publish-report-methods/"
+  },
+  "wordCount": 3470
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>Power BI 报表怎么发出去：5 种方式与权限边界</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-08">2026 年 12 月 8 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>9 分钟读完</span>
+        </p>
+        <h1 class="article-title">Power BI 报表怎么发出去：5 种方式与权限边界</h1>
+        <p class="article-lead">发布到 Web、共享、应用、嵌入、分页报表，五种方式的权限边界、导出行为和适用场景，一次讲清。</p>
+        <ul class="post-tags"><li>Power BI</li><li>Power BI Service</li><li>权限</li><li>报表发布</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="Power BI 报表怎么发出去：5 种方式与权限边界" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>Power BI 发布报表，最容易出错的一步不在建模，在「发出去」。读者搜这个词，通常卡在同一个地方：报表做完了，不知道该用什么方式给别人看，也不知道对方能不能把数据导走。Power BI 提供五种发布方式：发布到 Web、共享、工作区应用、嵌入、分页报表。差别不在操作步骤，在权限边界。选错一种，轻则对方打不开，重则整份数据挂在公网。这篇一种一种拆开，说清谁能看、能不能导出、数据安不安全。</p>
+<h2 id="一-power-bi-发布报表的五种方式-一张表看清边界">一、Power BI 发布报表的五种方式：一张表看清边界</h2>
+<p>先把五种方式放在一起。看这张表，重点不是「怎么发」，是后三列：谁能看、要不要许可证、能不能把数据拿走。</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>谁能看</th>
+<th>查看者要许可证吗</th>
+<th>导出</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发布到 Web</td>
+<td>拿到链接的任何人，匿名</td>
+<td>不要</td>
+<td>受租户和视觉对象设置控制，不能当安全边界</td>
+<td>官网公开数据、演示</td>
+</tr>
+<tr>
+<td>共享</td>
+<td>你指定的人</td>
+<td>要，除非容量兜底</td>
+<td>受租户和报表设置控制</td>
+<td>临时、小范围协作</td>
+</tr>
+<tr>
+<td>工作区应用</td>
+<td>应用受众组</td>
+<td>要，除非容量兜底</td>
+<td>同上，可整体收紧</td>
+<td>部门或全公司正式发布</td>
+</tr>
+<tr>
+<td>嵌入</td>
+<td>你系统里通过认证的用户</td>
+<td>内部嵌入要，客户嵌入不要</td>
+<td>由你的应用控制</td>
+<td>内网门户、SaaS 产品</td>
+</tr>
+<tr>
+<td>分页报表</td>
+<td>应用、工作区或嵌入的接收人</td>
+<td>PPU、P1+ 或 F64+ 容量</td>
+<td>PDF、Excel、Word，本来就是给人拿走的</td>
+<td>打印、合规报送</td>
+</tr>
+</tbody>
+</table>
+<p>一句话总结：发布到 Web 和嵌入的区别，不是技术，是身份。前者不认人，后者认人。共享和应用都以 Power BI 的账号体系为前提。分页报表是另一类东西，它解决版式，不解决交互。</p>
+<img alt="一、Power BI 发布报表的五种方式：一张表看清边界" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="二-发布到-web-最省事-也最容易出事">二、发布到 Web：最省事，也最容易出事</h2>
+<p>发布到 Web 生成一个公开链接，可以嵌进任何网站，访客不用登录就能看。它便宜、快、不用给外部人开账号，所以官网的数据展示经常用它。</p>
+<p>但它有三条硬边界：</p>
+<ol>
+<li><strong>不认人。</strong> 链接给谁，谁就能看。没有名单，也撤不掉单个访客。</li>
+<li><strong>不支持 RLS。</strong> 模型里写的行级权限在公开视图里不生效，所有人看到同一份全量数据。之前做的 FinOps 看板，27 个业务单元、28 个 RLS 角色，这种模型碰发布到 Web，等于把权限设计全部作废。</li>
+<li><strong>缓存公开。</strong> 公开视图读的是服务端缓存，更新按小时级走，不是实时。链接一旦被搜索引擎或第三方抓走，删报表也收不回来。</li>
+</ol>
+<p>还有两个现实问题：租户管理员通常会把「发布到 Web」开关关掉；报表带了带保护设置的敏感度标签，也会被直接拦住。所以第一步不是找按钮，是先确认租户允不允许。</p>
+<p><strong>适用</strong>：数据本来就该公开，比如官网的行业指数、公开演示。
+<strong>不适用</strong>：任何带客户名、金额、个人信息、行级权限的报表。没有例外。</p>
+<img alt="二、发布到 Web：最省事，也最容易出事" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="三-共享-最快-但只管一份报表">三、共享：最快，但只管一份报表</h2>
+<p>共享是右键一份报表，选「共享」，填人名。对方收到邮件链接，登录后就能看。</p>
+<p>它的边界在许可证：</p>
+<ul>
+<li>工作区在 Pro 或 PPU 上，分享者和被分享者都要有对应许可。PPU 工作区里，查看者也要 PPU。</li>
+<li>工作区在 Premium P1 及以上，或 Fabric F64 及以上容量上，查看者可以用免费许可看。</li>
+</ul>
+<p>共享时可以勾「允许收件人重新共享」，也可以给「生成」权限——有了生成权限，对方能基于这份语义模型做自己的报表。这两个开关默认别乱开。</p>
+<p>共享的问题是可管理性差。一份报表共享给 30 个人，就是 30 条独立授权；报表换了工作区，旧链接失效；有人离职、转岗，权限不会自动跟着走。临时协作用它，正式发布不行。</p>
+<h2 id="四-工作区应用-内部发布的默认答案">四、工作区应用：内部发布的默认答案</h2>
+<p>工作区应用是把一组报表、仪表板打包，按受众组发出去。用户打开的是一个应用，不是一个文件夹。</p>
+<p>它的好处是把权限收在一处：</p>
+<ol>
+<li><strong>受众分组。</strong> 管理层看一套，业务看另一套，同一个工作区发布两个应用，不用复制报表。</li>
+<li><strong>只读。</strong> 应用用户不能改内容，也看不到工作区里的其他东西。</li>
+<li><strong>版本可控。</strong> 改完要重新「更新应用」，用户才看到新版本。发布节奏由你定。</li>
+</ol>
+<p>导出仍然由租户的「导出和共享」设置控制：能不能导出数据、能不能导 PDF、能不能下载 .pbix，各是一个开关；报表带了敏感度标签，还会再收一层。应用本身不会放宽这些限制。</p>
+<p>内部正式发布，默认选应用，共享只做临时补位。工作区角色也要先理清：Viewer 只能看，能不能基于数据集做新报表，取决于有没有单独给生成权限。这套权限模型我们放在<a href="../../#services">服务</a>里讲，发布方式只是它的出口。</p>
+<h2 id="五-嵌入-先分清给内部系统嵌-还是给客户嵌">五、嵌入：先分清给内部系统嵌，还是给客户嵌</h2>
+<p>嵌入不是一个功能，是三种。</p>
+<table>
+<thead>
+<tr>
+<th>形态</th>
+<th>谁登录</th>
+<th>要不要 Power BI 许可</th>
+<th>RLS 怎么生效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>安全嵌入</td>
+<td>访客登录 Power BI</td>
+<td>要</td>
+<td>按报表权限</td>
+</tr>
+<tr>
+<td>为组织嵌入</td>
+<td>用户用自己的 Power BI 身份</td>
+<td>要</td>
+<td>按报表权限</td>
+</tr>
+<tr>
+<td>为客户嵌入</td>
+<td>你的应用认证用户</td>
+<td>不要</td>
+<td>嵌入令牌带身份</td>
+</tr>
+</tbody>
+</table>
+<p><strong>安全嵌入</strong>：报表里点「文件 → 嵌入报表 → 网站或门户」，拿一段 iframe 代码贴进内网。访客打开时仍要登录 Power BI，权限和 RLS 照常生效。最省事，但只适合内部。</p>
+<p><strong>为组织嵌入</strong>：在自己的业务系统里放报表，用户还是用 Power BI 身份。要注册应用、拿嵌入令牌，用户得先有权限。</p>
+<p><strong>为客户嵌入</strong>：报表嵌进你卖给客户的产品里。需要 A 容量（Power BI Embedded）或 Fabric 容量，用服务主体拿嵌入令牌，令牌里带 effective identity（有效身份），RLS 由你的应用决定这个人看到哪一行。终端客户不需要 Power BI 账号。</p>
+<p>客户嵌入的成本不在嵌，在容量和鉴权：容量按月计费，身份映射要自己写，权限错了就是把 A 客户的数据给了 B 客户。</p>
+<img alt="五、嵌入：先分清给内部系统嵌，还是给客户嵌" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="六-分页报表-打印场景的第五种">六、分页报表：打印场景的第五种</h2>
+<p>分页报表是 RDL 报表，固定版式，像素级对齐，适合打印、发票、监管报送。它和普通 Power BI 报表不是一类东西：普通报表按屏幕缩放，分页报表按纸张排版。</p>
+<p>要点四个：</p>
+<ol>
+<li><strong>许可证门槛高。</strong> 需要 PPU、Premium P1 以上，或 Fabric F64 以上容量。</li>
+<li><strong>数据源可以是现有语义模型。</strong> 走 XMLA 连 Power BI 数据集，也可以直连 SQL Server、Oracle。</li>
+<li><strong>导出是主业。</strong> PDF、Excel、Word、CSV、图片都能导，还能按参数批量订阅——这本来就是给人拿走的报表。</li>
+<li><strong>治理在补。</strong> Power BI 11 月的更新里，分页报表开始支持工作区出站访问保护（OAP，预览）：管理员默认阻断出站连接，再按目的地加白名单。渲染时要拉外部图片、地图的报表，这条会直接影响能不能出图。</li>
+</ol>
+<p>必须打印、必须固定版式、必须批量出 PDF，才用它。纯屏幕交互的看板别用分页报表，它不解决交互。更多 Power BI 服务端的权限拆解在<a href="../../blog/">博客</a>。</p>
+<img alt="六、分页报表：打印场景的第五种" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="七-五个问题-定发布方式">七、五个问题，定发布方式</h2>
+<ol>
+<li><strong>看的人在组织内还是组织外？</strong> 内：应用或共享。外：客户嵌入，或者导出 PDF。</li>
+<li><strong>对方有没有 Power BI 许可？</strong> 没有：客户嵌入或导出文件；有：应用、共享、嵌入都行。</li>
+<li><strong>数据能不能公开？</strong> 不能：发布到 Web 直接排除。</li>
+<li><strong>要不要禁止导出？</strong> 要：应用收紧租户和报表设置；共享单份报表不好统一管。</li>
+<li><strong>要不要打印、固定版式、批量订阅？</strong> 要：分页报表；不要：普通报表。</li>
+</ol>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>发布到 Web 的报表，别人能导出 Excel 吗？</strong></p>
+<p>取决于租户的导出设置和视觉对象自己的设置。就算关掉，截图、复制、抓包也拦不住。公开链接不是权限手段，把它当权限手段，数据迟早出事。</p>
+<p><strong>共享给同事，对方一定要 Pro 吗？</strong></p>
+<p>看工作区在哪。Pro 工作区双方都要 Pro；PPU 工作区查看者也要 PPU；Premium P1+ 或 Fabric F64+ 容量上的工作区，查看者用免费许可也能看。</p>
+<p><strong>嵌入到自己网站，访客要登录 Power BI 吗？</strong></p>
+<p>看哪种嵌入。安全嵌入和为组织嵌入都要；为客户嵌入不要，但你的应用得先认证用户，再把身份写进嵌入令牌。</p>
+<p><strong>分页报表能直接用现有的 Power BI 语义模型吗？</strong></p>
+<p>能，走 XMLA 连接。但容量要够（PPU、P1+ 或 F64+），模型里的 RLS 和计算列要按分页报表的方式重新验证一遍，别默认和交互报表表现一致。</p>
+<h2 id="我的判断">我的判断</h2>
+<p>内部发布，默认工作区应用。共享只做临时协作，别当正式渠道。工作区角色先按最小权限配，Viewer 不要顺手给生成权限。</p>
+<p>对外发布，先问数据能不能公开。能公开，发布到 Web 最便宜；不能公开，用客户嵌入，或者干脆导 PDF。两者之间没有灰色地带。</p>
+<p>分页报表按需：打印、合规、批量订阅三个场景之外，不用引入。</p>
+<p>发布到 Web 我的态度是明确的否定——多数企业该在租户层把它关掉，只给确实需要的团队开白名单。</p>
+<p>优先级：应用和共享必学，嵌入可选，分页报表按需，发布到 Web 建议关。发布方式没有最优，只有边界对不对。</p>
+<p>最后一个问题：这份报表，你愿意让拿到链接的陌生人看到吗？答案是不能，能选的方式就只剩那几种了。想让人帮你把发布和权限过一遍，<a href="../../#contact">联系</a> 页能找到我。</p>
+<hr/>
+<p>写了 <strong>#18 Power BI 报表怎么发出去：5 种方式与权限边界</strong>（目标关键词「Power BI 发布报表」），正文约 3400 字，用了 3 个站内内链（/services/、/blog/、/contact/）。</p>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#一-power-bi-发布报表的五种方式-一张表看清边界">一、Power BI 发布报表的五种方式：一张表看清边界</a></li><li><a href="#二-发布到-web-最省事-也最容易出事">二、发布到 Web：最省事，也最容易出事</a></li><li><a href="#三-共享-最快-但只管一份报表">三、共享：最快，但只管一份报表</a></li><li><a href="#四-工作区应用-内部发布的默认答案">四、工作区应用：内部发布的默认答案</a></li><li><a href="#五-嵌入-先分清给内部系统嵌-还是给客户嵌">五、嵌入：先分清给内部系统嵌，还是给客户嵌</a></li><li><a href="#六-分页报表-打印场景的第五种">六、分页报表：打印场景的第五种</a></li><li><a href="#七-五个问题-定发布方式">七、五个问题，定发布方式</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/sap-bw-powerbi-connection/"><strong>SAP BW 接 Power BI：6 个坑和一份清单</strong><span class="related-meta">2026 年 11 月 14 日 · 9 分钟</span></a></li>
+          <li><a href="../../blog/power-bi-directquery-storage-mode/"><strong>Power BI DirectQuery 区别：三种模式对比</strong><span class="related-meta">2026 年 12 月 7 日 · 10 分钟</span></a></li>
+          <li><a href="../../blog/fabric-five-updates-entry-foundation/"><strong>Fabric 五件事：入口在换，地基在搬</strong><span class="related-meta">2026 年 12 月 5 日 · 8 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/power-bi-directquery-storage-mode/"><span class="dir">← 上一篇</span><strong>Power BI DirectQuery 区别：三种模式对比</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>

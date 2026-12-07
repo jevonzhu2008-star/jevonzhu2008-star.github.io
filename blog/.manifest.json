@@ -19,6 +19,7 @@
     "power-bi-gateway-troubleshooting",
     "power-bi-incremental-refresh",
     "power-bi-project-maintenance-cost",
+    "power-bi-publish-report-methods",
     "power-bi-report-nobody-uses",
     "power-bi-row-level-security",
     "power-bi-semantic-model-design",
@@ -27,5 +28,5 @@
     "sap-bw-powerbi-connection",
     "semantic-model-open-both-ends"
   ],
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }
