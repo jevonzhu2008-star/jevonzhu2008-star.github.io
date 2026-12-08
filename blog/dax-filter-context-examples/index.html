@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAX 筛选上下文：5 个例子讲透计算逻辑 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="DAX 筛选上下文决定一行公式能看见哪些数据。本文用 5 个可复现的例子讲清行上下文、CALCULATE 的筛选替换、上下文转换、ALL 与 ALLSELECTED 的差别，以及 KEEPFILTERS 的使用时机，附排查顺序和常见问题。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/dax-filter-context-examples/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/dax-filter-context-examples/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DAX 筛选上下文：5 个例子讲透计算逻辑 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="DAX 筛选上下文决定一行公式能看见哪些数据。本文用 5 个可复现的例子讲清行上下文、CALCULATE 的筛选替换、上下文转换、ALL 与 ALLSELECTED 的差别，以及 KEEPFILTERS 的使用时机，附排查顺序和常见问题。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/dax-filter-context-examples/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/dax-filter-context-examples/cover.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DAX 筛选上下文：5 个例子讲透计算逻辑 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="DAX 筛选上下文决定一行公式能看见哪些数据。本文用 5 个可复现的例子讲清行上下文、CALCULATE 的筛选替换、上下文转换、ALL 与 ALLSELECTED 的差别，以及 KEEPFILTERS 的使用时机，附排查顺序和常见问题。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/dax-filter-context-examples/cover.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "DAX 筛选上下文：5 个例子讲透计算逻辑",
+  "description": "DAX 筛选上下文决定一行公式能看见哪些数据。本文用 5 个可复现的例子讲清行上下文、CALCULATE 的筛选替换、上下文转换、ALL 与 ALLSELECTED 的差别，以及 KEEPFILTERS 的使用时机，附排查顺序和常见问题。",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "image": "https://ipowerbi.icu/blog/dax-filter-context-examples/cover.webp",
+  "keywords": "DAX 筛选上下文、Power BI、DAX、筛选上下文、数据分析",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ipowerbi.icu/blog/dax-filter-context-examples/"
+  },
+  "wordCount": 4126
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>DAX 筛选上下文：5 个例子讲透计算逻辑</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-09">2026 年 12 月 9 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>10 分钟读完</span>
+        </p>
+        <h1 class="article-title">DAX 筛选上下文：5 个例子讲透计算逻辑</h1>
+        <p class="article-lead">度量值算错、占比不对、切片器失灵，多半是筛选上下文。5 个例子从行上下文讲到上下文转换。</p>
+        <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>筛选上下文</li><li>数据分析</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="DAX 筛选上下文：5 个例子讲透计算逻辑" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>DAX 写错，八成不是函数记错了，是没搞清这段公式在什么上下文里算。</p>
+<p>同一个 <code>SUM(Sales[金额])</code>，放进计算列是每行一个值，放进度量值就跟着切片器走；同一个 <code>CALCULATE</code>，有人用它做占比一次就对，有人写完发现切片器「失灵」。差别都在筛选上下文（filter context）——它决定一行公式能看见哪些数据。这篇用 5 个能直接复现的例子，把行上下文、筛选上下文和上下文转换讲透。</p>
+<h2 id="一-先分清两种上下文-行上下文和筛选上下文">一、先分清两种上下文：行上下文和筛选上下文</h2>
+<p>DAX 里只有两种计算环境，先记住它们的区别，后面所有例子都围绕这一张表。</p>
+<table>
+<thead>
+<tr>
+<th>上下文</th>
+<th>什么时候出现</th>
+<th>能做什么</th>
+<th>不能做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行上下文</td>
+<td>计算列，以及 SUMX、FILTER、ADDCOLUMNS 这类迭代器</td>
+<td>直接引用当前行的列</td>
+<td>不会自动聚合，也不影响其他表</td>
+</tr>
+<tr>
+<td>筛选上下文</td>
+<td>度量值、视觉对象的每个单元格、CALCULATE 的参数</td>
+<td>让 SUM、COUNT 只算筛完剩下的行</td>
+<td>度量值里不能直接引用「当前行」的列</td>
+</tr>
+<tr>
+<td>上下文转换</td>
+<td>CALCULATE 在行上下文里被调用时</td>
+<td>把当前行变成对该表的等值筛选</td>
+<td>只转换当前表的行，不转换其他表</td>
+</tr>
+</tbody>
+</table>
+<p>一句话：行上下文负责「逐行」，筛选上下文负责「选行」。DAX 的绝大多数困惑，都是把这两件事混用了。</p>
+<h2 id="二-例-1-同一个公式-计算列对-度量值报错">二、例 1：同一个公式，计算列对，度量值报错</h2>
+<pre><code class="language-dax">// 计算列：每一行用自己的数量、单价、成本
+利润额 = Sales[数量] * Sales[单价] - Sales[成本]
+</code></pre>
+<p>这段能跑，是因为计算列天然带行上下文，<code>Sales[数量]</code> 在当前行里取值。结果在刷新时算好，存进模型。</p>
+<p>换进度量值就不行：</p>
+<pre><code class="language-dax">// 错：SUM 的参数必须是一列，不能是一个表达式
+总利润 = SUM(Sales[数量] * Sales[单价] - Sales[成本])
+
+// 对：用 SUMX 造出行上下文，逐行算完再求和
+总利润 = SUMX(Sales, Sales[数量] * Sales[单价] - Sales[成本])
+</code></pre>
+<p><code>SUMX</code> 的第一参数是表，它逐行提供一个行上下文，第二参数才写得出列与列的运算。这是迭代器函数存在的意义。</p>
+<p>计算列和度量值的取舍也要说清楚：计算列在刷新时算一次，结果占模型内存，大小随行数线性增长，而且不随切片器变化；度量值每次查询现算，不占存储。能用度量值表达的，不要用计算列——只有需要按行筛选、排序、分组，或者要把结果物化下来时，才用计算列。这条在<a href="../../blog/">博客</a>里讲模型设计时反复提到。</p>
+<h2 id="三-例-2-calculate-的筛选是替换-不是叠加">三、例 2：CALCULATE 的筛选是替换，不是叠加</h2>
+<pre><code class="language-dax">饮料销售额 = CALCULATE([总销售额], '产品'[类别] = "饮料")
+</code></pre>
+<p>这个布尔条件在内部等价于 <code>FILTER(ALL('产品'[类别]), '产品'[类别] = "饮料")</code>。关键就在 <code>ALL</code>：CALCULATE 先把「类别」这一列上已有的筛选全部清掉，再放自己的条件。</p>
+<p>所以切片器选了「零食」，这个度量值仍然只算饮料。不是切片器坏了，是 CALCULATE 覆盖了同列筛选。</p>
+<p>真正的规则只有一条：<strong>同列替换，异列叠加，异表叠加。</strong></p>
+<table>
+<thead>
+<tr>
+<th>外部筛选</th>
+<th>CALCULATE 内部筛选</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>类别 = 零食</td>
+<td>类别 = 饮料</td>
+<td>只算饮料，外部同类筛选被覆盖</td>
+</tr>
+<tr>
+<td>类别 = 零食</td>
+<td>品牌 = A</td>
+<td>零食里品牌 A 的部分（不同列，取交集）</td>
+</tr>
+<tr>
+<td>年份 = 2025</td>
+<td>类别 = 饮料</td>
+<td>2025 年的饮料（不同表，叠加）</td>
+</tr>
+<tr>
+<td>年份 = 2025</td>
+<td>年份 = 2024</td>
+<td>只算 2024 年，外部年份被覆盖</td>
+</tr>
+</tbody>
+</table>
+<p>这张表值得贴在显示器边上。绝大部分「切片器怎么不管用」的问题，都能在这里找到答案。</p>
+<img alt="三、例 2：CALCULATE 的筛选是替换，不是叠加" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="四-例-3-sumx-里的行-和上下文转换">四、例 3：SUMX 里的行，和上下文转换</h2>
+<pre><code class="language-dax">// 行上下文：SUMX 逐行迭代，每行能引用列
+毛利 = SUMX(Sales, Sales[金额] - Sales[成本])
+</code></pre>
+<p>这段没问题，因为迭代器提供了行上下文，列引用有地方落。</p>
+<p>但很多人会写成这样，然后发现结果不对：</p>
+<pre><code class="language-dax">// 错：每一行都拿到同一个总额，最后求和 = 行数 × 总额
+产品销售额_错 = SUMX('产品', [总销售额])
+
+// 对：用 CALCULATE 触发上下文转换，当前产品行变成筛选
+产品销售额 = SUMX('产品', CALCULATE([总销售额]))
+</code></pre>
+<p>度量值不认行上下文。<code>SUMX('产品', [总销售额])</code> 里，<code>[总销售额]</code> 对每一行都在同一个筛选上下文里计算，拿到的是全品类总额，再乘以产品行数。</p>
+<p><code>CALCULATE</code> 在行上下文里被调用时，会把当前行的所有列值转成对该表的等值筛选——这就是上下文转换（context transition）。当前是「饮料 / 品牌 A」这一行，就筛出饮料的品牌 A，再通过关系把筛选传到销售表，度量值才算对了。</p>
+<p>要注意两点：上下文转换会转换整行，不只是你关心的那一列；它逐行执行，几十万行的维度表上滥用会有明显的性能代价。行数很大时，优先改写成分组聚合，而不是逐行 CALCULATE。</p>
+<h2 id="五-例-4-占比里的-all-和-allselected">五、例 4：占比里的 ALL 和 ALLSELECTED</h2>
+<p>算占比，分母必须把当前行的筛选去掉，否则分子分母永远相等。</p>
+<pre><code class="language-dax">// 占整体的比：分母清掉产品上的所有筛选
+占比_整体 = DIVIDE([总销售额], CALCULATE([总销售额], ALL('产品')))
+
+// 占当前筛选范围的比：分母只清掉当前视觉对象自身的产品筛选
+占比_当前范围 = DIVIDE([总销售额], CALCULATE([总销售额], ALLSELECTED('产品')))
+</code></pre>
+<p><code>ALL('产品')</code> 把产品表上的筛选全部清空，但年份、客户这些其他表上的筛选还在。所以分母是「所选年份里所有产品的总额」。</p>
+<p><code>ALLSELECTED('产品')</code> 不一样：它只移除当前视觉对象自身的行、列、图例筛选，保留视觉对象外部——切片器、其他视觉对象、筛选器窗格——带来的筛选。表格按品类展示、外面有年份切片器时，分母是「所选年份里所有品类」，而不是全历史。</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>去掉的筛选</th>
+<th>保留的筛选</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALL</td>
+<td>指定表或列上的全部筛选</td>
+<td>其他表、其他列</td>
+<td>占整体比</td>
+</tr>
+<tr>
+<td>ALLSELECTED</td>
+<td>当前视觉对象自身的行列表头筛选</td>
+<td>视觉对象外的切片器和筛选器</td>
+<td>占当前筛选范围比</td>
+</tr>
+<tr>
+<td>REMOVEFILTERS</td>
+<td>与 ALL 相同，表意更明确</td>
+<td>同上</td>
+<td>在 CALCULATE 里写清意图</td>
+</tr>
+</tbody>
+</table>
+<p>一个提醒：<code>ALLSELECTED</code> 的语义依赖「当前视觉对象」，在没有视觉对象的上下文里结果会变。发布前一定要在实际页面上验一遍，别在 DAX Studio 里对着裸查询下结论。</p>
+<h2 id="六-例-5-切片器-失灵-用-keepfilters-找回来">六、例 5：切片器「失灵」，用 KEEPFILTERS 找回来</h2>
+<p>同样的覆盖机制，有时是想要的，有时不是。</p>
+<pre><code class="language-dax">// 固定口径：不管切片器选什么，都算饮料
+饮料_覆盖 = CALCULATE([总销售额], '产品'[类别] = "饮料")
+
+// 尊重用户选择：切片器选零食时，和「饮料」取交集，结果为空
+饮料_尊重选择 = CALCULATE([总销售额], KEEPFILTERS('产品'[类别] = "饮料"))
+</code></pre>
+<p><code>KEEPFILTERS</code> 不删已有筛选，而是把新条件和已有筛选取交集。判断该用哪个，只问一句：<strong>用户选了别的类别，这个数该不该跟着变？</strong></p>
+<ul>
+<li>「饮料销售额占比」这类固定口径指标：该用覆盖，用普通写法。</li>
+<li>页面级、跟随切片器的指标：该尊重用户选择，套 <code>KEEPFILTERS</code>。</li>
+<li>拿不准时，先套 <code>KEEPFILTERS</code> 试一次，看结果是否符合业务预期，再决定要不要放开。</li>
+</ul>
+<p>视觉对象上的筛选器和切片器都在 CALCULATE 外部，对内部同列筛选天然无效。理解这一点，就不会再把覆盖当成 bug。</p>
+<img alt="六、例 5：切片器「失灵」，用 KEEPFILTERS 找回来" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="七-一套排查顺序-从现象到根因">七、一套排查顺序：从现象到根因</h2>
+<p>遇到数字不对，按这四步查，比逐行读公式快。</p>
+<ol>
+<li><strong>先看公式在哪算。</strong> 计算列或迭代器里，是行上下文；度量值或视觉对象里，是筛选上下文。先确定这一点，再谈函数。</li>
+<li><strong>再看外部有什么筛选。</strong> 行、列、图例、切片器、筛选器窗格，逐个清掉试。每清一个，观察数字怎么变，就能定位是哪一层在起作用。</li>
+<li><strong>再看关系方向。</strong> 筛选从一端流向多端。单向关系里，事实表上的筛选不会回头过滤维度表；需要反向，要么改双向（谨慎，容易产生歧义），要么用 <code>CALCULATETABLE</code> 显式构造。</li>
+<li><strong>最后看 CALCULATE 参数。</strong> 同列是替换，异列是叠加；要尊重外部筛选就套 <code>KEEPFILTERS</code>。这一步能解决大部分「切片器不生效」。</li>
+</ol>
+<p>这套顺序背后是同一件事：先确定上下文，再谈公式。公式本身很少错，错的是它被放在什么环境里算。</p>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>计算列里能写 CALCULATE 吗？</strong></p>
+<p>能，而且会触发上下文转换，在当前行上计算。但计算列在刷新时算一次，结果存在模型里，不随切片器变化。能用度量值表达的，别用计算列；只有需要按行筛选、排序或分组时才用。</p>
+<p><strong>为什么度量值放进表格，每一行数字都一样？</strong></p>
+<p>度量值不继承表格行的行上下文，只接受该行带来的筛选上下文。如果表格的行来自维度表，而度量值没有用 CALCULATE 或迭代器把行转成筛选，就会每行返回同一个值。用 <code>SUMX</code> 或 <code>CALCULATE</code> 做上下文转换。</p>
+<p><strong>ALL 和 ALLSELECTED 到底差在哪？</strong></p>
+<p><code>ALL</code> 把指定表或列上的筛选全部清掉；<code>ALLSELECTED</code> 只清当前视觉对象自己的行列表头筛选，保留切片器和其他视觉对象带来的筛选。做「占整体比」用 <code>ALL</code>，做「占当前筛选范围比」用 <code>ALLSELECTED</code>。</p>
+<p><strong>事实表上的筛选会传到维度表吗？</strong></p>
+<p>单向关系不会。筛选只从一端流向多端，所以对销售表的筛选不会反向过滤产品表。需要反向筛选，要么改双向关系，要么用 <code>CALCULATETABLE</code> 或 <code>TREATAS</code> 显式构造，别指望关系自动回头。</p>
+<h2 id="我的判断">我的判断</h2>
+<p>筛选上下文是 DAX 里唯一必须学透的东西，优先级排在所有函数前面。</p>
+<p>理由很直接：SUM、CALCULATE、时间智能、占比、排名，全都建立在它上面。函数记不住可以查文档，上下文没理解，查文档也看不懂例子。</p>
+<p>学习顺序我给三条：先分清行上下文和筛选上下文，再吃透 CALCULATE 的替换与叠加，最后学上下文转换。<code>ALL</code>、<code>ALLSELECTED</code>、<code>KEEPFILTERS</code> 放在实战里补，遇到占比和切片器问题再回头查，不必一开始就背。</p>
+<p>什么情况下可以先放一放：只维护别人做好的报表、只写简单聚合、不碰占比和排名。这时候记住三句话就够——度量值看筛选，迭代器看行，CALCULATE 会转换。</p>
+<p>但只要你要独立建模，要回答「为什么这个数不对」，筛选上下文就绕不过去。做了 10 年报表，我见过最多的返工不是公式写错，是一开始就没搞清这段公式在哪个上下文里算。模型已经写乱的，先做口径梳理再改公式，这一步在我们<a href="../../#services">服务</a>里是单独一个环节；拿不准的，把度量值和视觉对象截图发我<a href="../../#contact">看看</a>，先判断它卡在行上下文还是筛选上下文。</p>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#一-先分清两种上下文-行上下文和筛选上下文">一、先分清两种上下文：行上下文和筛选上下文</a></li><li><a href="#二-例-1-同一个公式-计算列对-度量值报错">二、例 1：同一个公式，计算列对，度量值报错</a></li><li><a href="#三-例-2-calculate-的筛选是替换-不是叠加">三、例 2：CALCULATE 的筛选是替换，不是叠加</a></li><li><a href="#四-例-3-sumx-里的行-和上下文转换">四、例 3：SUMX 里的行，和上下文转换</a></li><li><a href="#五-例-4-占比里的-all-和-allselected">五、例 4：占比里的 ALL 和 ALLSELECTED</a></li><li><a href="#六-例-5-切片器-失灵-用-keepfilters-找回来">六、例 5：切片器「失灵」，用 KEEPFILTERS 找回来</a></li><li><a href="#七-一套排查顺序-从现象到根因">七、一套排查顺序：从现象到根因</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/excel-to-power-bi-migration/"><strong>把 Excel 报表迁到 Power BI：迁移清单与避坑指南</strong><span class="related-meta">2026 年 11 月 24 日 · 8 分钟</span></a></li>
+          <li><a href="../../blog/dax-yoy-ytd-formulas/"><strong>同比环比 YTD 在 DAX 里怎么写：一份可复制的公式模板</strong><span class="related-meta">2026 年 11 月 19 日 · 9 分钟</span></a></li>
+          <li><a href="../../blog/power-bi-row-level-security/"><strong>Power BI 行级权限：静态角色与动态角色两套写法</strong><span class="related-meta">2026 年 11 月 18 日 · 7 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/power-bi-publish-report-methods/"><span class="dir">← 上一篇</span><strong>Power BI 报表怎么发出去：5 种方式与权限边界</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>
