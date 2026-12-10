@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI 日期表怎么建：三种方法对比与字段清单 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="Power BI 日期表决定时间智能准不准。本文对比 DAX 计算表、Power Query、外部导入三种建法的优缺点与适用场景，讲清标记日期表的前提、财年与 ISO 周的坑，并附一份完整日期表字段清单。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-date-table-guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-date-table-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BI 日期表怎么建：三种方法对比与字段清单 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="Power BI 日期表决定时间智能准不准。本文对比 DAX 计算表、Power Query、外部导入三种建法的优缺点与适用场景，讲清标记日期表的前提、财年与 ISO 周的坑，并附一份完整日期表字段清单。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-date-table-guide/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-date-table-guide/cover.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI 日期表怎么建：三种方法对比与字段清单 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="Power BI 日期表决定时间智能准不准。本文对比 DAX 计算表、Power Query、外部导入三种建法的优缺点与适用场景，讲清标记日期表的前提、财年与 ISO 周的坑，并附一份完整日期表字段清单。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-date-table-guide/cover.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Power BI 日期表怎么建：三种方法对比与字段清单",
+  "description": "Power BI 日期表决定时间智能准不准。本文对比 DAX 计算表、Power Query、外部导入三种建法的优缺点与适用场景，讲清标记日期表的前提、财年与 ISO 周的坑，并附一份完整日期表字段清单。",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "image": "https://ipowerbi.icu/blog/power-bi-date-table-guide/cover.webp",
+  "keywords": "Power BI 日期表、Power BI、DAX、日期表、时间智能",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ipowerbi.icu/blog/power-bi-date-table-guide/"
+  },
+  "wordCount": 4863
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>Power BI 日期表怎么建：三种建法对照与踩坑清单</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-10">2026 年 12 月 10 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>12 分钟读完</span>
+        </p>
+        <h1 class="article-title">Power BI 日期表怎么建：三种建法对照与踩坑清单</h1>
+        <p class="article-lead">日期表是时间智能的地基。三种建法怎么选、标记日期表何时必要、财年与周编号的坑，一篇讲清。</p>
+        <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>日期表</li><li>时间智能</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="Power BI 日期表怎么建：三种建法对照与踩坑清单" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>日期表建错，后面所有时间智能都是错的。</p>
+<p>同比差三天、年初累计对不上、周报永远少一周——这些问题八成不在度量值，在你那张 Power BI 日期表：它没有连续覆盖到所有日期，或者压根没被标记成日期表。很多人第一步上来就 <code>CALENDARAUTO()</code> 一下了事，报表跑了半年才发现坑。</p>
+<p>这篇把三种建法摆在一起对照：DAX 计算表、Power Query、外部导入现成的日期维表。接着讲标记日期表到底要不要做，再把财年和 ISO 周这两个最常翻车的地方拆开。</p>
+<h2 id="一-power-bi-日期表为什么不能省">一、Power BI 日期表为什么不能省</h2>
+<p>事实表里的日期列往往不连续：某天没订单，那天就没有行。直接拿它做时间智能，算「去年同期」时会漏掉无数据的日期，环比的分母也跟着错。</p>
+<p>日期表的任务只有一个：给你一条连续、无重复、从最早到最晚的日期轴，让时间智能函数有据可依。筛选永远来自日期表，事实表只负责「有多少」，日期表负责「按什么时间切」。所以日期表和事实表之间要建一对多关系，方向从日期表指向事实表。</p>
+<p>有人会问：不建日期表，让 Power BI 自动处理好不行？早期版本确实会自动生成一张隐藏的日期表，叫 Auto date/time。它的问题在<a href="../../blog/">博客</a>里讲过：每张表、每个日期列各生成一份，模型体积翻倍，跨表对比还容易口径不一致。正式模型里，先到「选项 → 数据加载」把 Auto date/time 关掉，再自己建一张。</p>
+<h2 id="二-三种建法-先看对照表">二、三种建法，先看对照表</h2>
+<p>选哪种，先看这张表。后面三节分别展开。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>DAX 计算表</th>
+<th>Power Query</th>
+<th>外部导入维表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上手速度</td>
+<td>最快，一行出表</td>
+<td>中等</td>
+<td>取决于源是否现成</td>
+</tr>
+<tr>
+<td>日期范围</td>
+<td>CALENDARAUTO 不可控</td>
+<td>写死，完全可控</td>
+<td>由源决定</td>
+</tr>
+<tr>
+<td>加列难度</td>
+<td>每列都要写 DAX</td>
+<td>GUI 点选 + M</td>
+<td>源头维护</td>
+</tr>
+<tr>
+<td>复杂逻辑</td>
+<td>财年、ISO 周较啰嗦</td>
+<td>M 里可写清</td>
+<td>已在源头算好</td>
+</tr>
+<tr>
+<td>复用性</td>
+<td>低，绑在模型里</td>
+<td>高，可复制</td>
+<td>最高，多报表共享</td>
+</tr>
+<tr>
+<td>适合场景</td>
+<td>原型、临时看板</td>
+<td>绝大多数正式模型</td>
+<td>有治理要求、多日历</td>
+</tr>
+</tbody>
+</table>
+<p>一句话选型：临时验证用 DAX，正式模型用 Power Query，涉及财年、零售日历、法定节假日这类要治理的日历，用外部维表。</p>
+<h2 id="三-方法一-dax-计算表-最快-但有约束">三、方法一：DAX 计算表（最快，但有约束）</h2>
+<p>最直接的是 <code>CALENDARAUTO()</code>：</p>
+<pre><code class="language-dax">日期表 = CALENDARAUTO()
+</code></pre>
+<p>它会扫描模型里所有日期列，取最早年份的 1 月 1 日到最晚年份的 12 月 31 日，生成连续日期。优点是省事，缺点是<strong>范围不可控</strong>——模型里只要有一张表带了个 2099 年的日期，整张日期表就被撑到 2099 年；而且它只按自然年，做不了自定义财年。</p>
+<p>要自己定范围，用 <code>CALENDAR</code>：</p>
+<pre><code class="language-dax">日期表 = CALENDAR(DATE(2022, 1, 1), DATE(2026, 12, 31))
+</code></pre>
+<p>再用 <code>ADDCOLUMNS</code> 往里加字段：</p>
+<pre><code class="language-dax">日期表 =
+ADDCOLUMNS(
+    CALENDAR(DATE(2022, 1, 1), DATE(2026, 12, 31)),
+    "年份", YEAR([Date]),
+    "季度", "Q" &amp; FORMAT([Date], "Q"),
+    "月份数字", MONTH([Date]),
+    "年月", FORMAT([Date], "yyyy-MM"),
+    "月名", FORMAT([Date], "mmmm"),
+    "日", DAY([Date]),
+    "星期数字", WEEKDAY([Date], 2),
+    "星期", FORMAT([Date], "dddd")
+)
+</code></pre>
+<p><code>CALENDAR</code> 生成的列默认就叫 <code>Date</code>。这段能跑，但有三个约束要记住：</p>
+<ol>
+<li><strong><code>FORMAT</code> 受模型区域设置影响。</strong> 月名「January」还是「一月」，取决于模型语言，跨环境可能不一致。稳妥做法是同时保留「月份数字」「星期数字」两个数字列，专门用来排序（见第八节）。</li>
+<li><strong>每加一列都要改 DAX。</strong> 财年、ISO 周、节假日这些列写起来又长又难读，后期维护成本高。</li>
+<li><strong>范围是写死的。</strong> 事实表数据超出 2026 年，就得回来改公式。</li>
+</ol>
+<p>所以 DAX 计算表适合原型和临时看板；正式模型，我更推荐下一节。</p>
+<img alt="三、方法一：DAX 计算表（最快，但有约束）" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="四-方法二-power-query-我最常用">四、方法二：Power Query（我最常用）</h2>
+<p>在 Power Query 里新建一个空查询，直接写：</p>
+<pre><code class="language-m">= List.Dates(#date(2022,1,1), Duration.Days(#date(2026,12,31) - #date(2022,1,1)) + 1, #duration(1,0,0,0))
+</code></pre>
+<p>这行生成从 2022-01-01 到 2026-12-31 的连续日期列表，<code>List.Dates</code> 的三个参数是：起始日期、天数、步长。把它「到表」，列名改成 <code>Date</code>，数据类型设为「日期」。</p>
+<p>加字段两种方式。要快，用 GUI：「添加列 → 日期」，年、季度、月、周、星期几都能点出来。要精确控制，用 M：</p>
+<pre><code class="language-m">= Table.AddColumn(日期表, "年月", each Date.ToText([Date], "yyyy-MM"), type text)
+= Table.AddColumn(日期表, "周数", each Date.WeekOfYear([Date], Day.Monday), Int64.Type)
+</code></pre>
+<p>Power Query 建法的好处很直接：</p>
+<ul>
+<li><strong>范围写死，完全可控。</strong> 事实表跨度变了，改一个日期就行，不受模型里其他日期列牵制。</li>
+<li><strong>加列几乎零门槛。</strong> 常用日期字段点鼠标就能加，复杂逻辑（财年、ISO 周、节假日）在 M 里一步步写清，比 DAX 可读。</li>
+<li><strong>可复用。</strong> 同一个查询复制到别的模型，改个日期范围就能用。</li>
+</ul>
+<p>代价是刷新时要在 M 引擎里算一遍。但日期表撑死几万行（100 年也就 36500 行），这点开销可以忽略。</p>
+<img alt="四、方法二：Power Query（我最常用）" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="五-方法三-外部导入现成维表">五、方法三：外部导入现成维表</h2>
+<p>如果数仓里已经有一张日期维表，或者公司用 Excel 统一维护日历，直接导入最省心。</p>
+<p>它的价值不在建表本身，在<strong>口径统一</strong>。下面这些场景，DAX 和 M 都能算，但放在源头维护更好：</p>
+<ul>
+<li><strong>自定义财年。</strong> 很多公司财年不是 1 月起的，4 月开始、10 月开始都常见。</li>
+<li><strong>4-4-5 零售日历。</strong> 零售、快消行业按 4-4-5 周划分月份，DAX 里硬算很痛苦。</li>
+<li><strong>法定节假日与调休。</strong> 中国的调休每年都在变，维护在维表里，比写死在度量值里强得多。</li>
+<li><strong>多报表共用同一套日历。</strong> 十几张报表各建各的日期表，月名排序、财年口径迟早打架。</li>
+</ul>
+<p>导入后照样要标记成日期表，把它当普通维度表用就行。缺点是依赖源：维表要有人维护，连接断了或权限变了，刷新就失败。</p>
+<h2 id="六-标记日期表-什么时候必须-什么时候可以不做">六、标记日期表：什么时候必须，什么时候可以不做</h2>
+<p>日期表建好后，常见的一个动作是「标记为日期表」（Mark as date table）：在「表工具」里指定哪一列是日期列。</p>
+<p><strong>它要求那一列满足</strong>：唯一、没有空白、没有缺失日期、数据类型为「日期」，并且不能用在这张表和事实表的多对多关系上。满足不了，标记会失败——最常见的原因是日期有缺口，或者混进了 <code>BLANK</code>。</p>
+<p>为什么要标记？因为经典时间智能函数（<code>TOTALYTD</code>、<code>SAMEPERIODLASTYEAR</code>、<code>DATEADD</code> 这一批）默认靠日期列自动推断时间逻辑，标记之后等于告诉引擎「按这一列、按这个完整年，放心用」。</p>
+<p><strong>那什么时候可以不做？</strong> 这里有个变化值得注意。SQLBI 近期的文章指出，早期「标记日期表」是经典时间智能的硬前提；而较新的<strong>基于日历的时间智能</strong>（calendar-based time intelligence）已经不再强制要求标记日期表。换句话说，如果你用的是新一类的日期函数，标记变成可选。</p>
+<p>不过我的建议是：<strong>拿不准就标上。</strong> 标记本身没有副作用，只会在少数特殊场景卡住——比如日期列里有空白，而你又需要靠它跟事实表关联。真遇到「日期表里必须允许空白」的情况，才反过来考虑用整数键关联、放弃标记。日常模型，标了更省心。</p>
+<h2 id="七-财年和-iso-周-两个高频坑">七、财年和 ISO 周：两个高频坑</h2>
+<h3 id="坑一-财年直接用普通-ytd-会错">坑一：财年直接用普通 YTD 会错</h3>
+<p>自然年 YTD 用 <code>TOTALYTD</code> 就行：</p>
+<pre><code class="language-dax">本年累计 = TOTALYTD([销售额], '日期表'[Date])
+</code></pre>
+<p>但财年不是 1 月起，这么写起点就错了。<code>DATESYTD</code> 和 <code>TOTALYTD</code> 都有一个可选的 <code>year_end_date</code> 参数，用来指定<strong>财年结束日</strong>：</p>
+<pre><code class="language-dax">// 财年 6 月 30 日结束
+财年累计 = TOTALYTD([销售额], '日期表'[Date], "06/30")
+</code></pre>
+<p>注意参数写的是「结束日期」，不是「起始日期」。财年 7 月 1 日到次年 6 月 30 日，就填 <code>"06/30"</code>。同时，用来做财年分组的列（财年、财季）要在日期表里单独建，别拿自然年列凑合。</p>
+<h3 id="坑二-iso-周不是-weeknum-能算的">坑二：ISO 周不是 WEEKNUM 能算的</h3>
+<p>Power Query 里可以用 <code>Date.WeekOfYear([Date], Day.Monday)</code> 拿到按周一开始的周数，DAX 里 <code>WEEKNUM</code> 也有类似参数。但要注意：<strong>它们都不严格等于 ISO 8601 标准周。</strong></p>
+<p>ISO 8601 规定，一周从周一开始，<strong>含当年第一个周四的那一周才算第 1 周</strong>。所以每年跨年那几天，简单的周数会差一周——比如 1 月 1 日可能被算成上一年的第 52 周或第 53 周。</p>
+<p>如果只是做「年内第几周」的展示，<code>Date.WeekOfYear</code> 够用。但如果要和业务系统、生产计划对齐 ISO 周，一定要在跨年那两周单独验证，或者干脆把 ISO 周和 ISO 年一起做进外部维表。这块别图省事。</p>
+<img alt="七、财年和 ISO 周：两个高频坑" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="八-一张完整的日期表字段清单">八、一张完整的日期表字段清单</h2>
+<p>一张能应付大多数场景的日期表，至少要有下面这些列。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>用途</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date</td>
+<td>关联事实表的主键</td>
+<td>唯一、连续、无空白</td>
+</tr>
+<tr>
+<td>年份 / Year</td>
+<td>年度分组</td>
+<td>整数</td>
+</tr>
+<tr>
+<td>季度 / Quarter</td>
+<td>季度分组</td>
+<td>Q1–Q4</td>
+</tr>
+<tr>
+<td>月份数字 / MonthNumber</td>
+<td>月份排序依据</td>
+<td>1–12，给月名排序用</td>
+</tr>
+<tr>
+<td>月名 / MonthName</td>
+<td>图表显示</td>
+<td>要靠 MonthNumber 排序</td>
+</tr>
+<tr>
+<td>年月 / YearMonth</td>
+<td>月份轴</td>
+<td>建议 <code>2026-12</code> 文本</td>
+</tr>
+<tr>
+<td>日 / Day</td>
+<td>日级分析</td>
+<td>1–31</td>
+</tr>
+<tr>
+<td>星期数字 / WeekdayNumber</td>
+<td>星期排序依据</td>
+<td>1–7</td>
+</tr>
+<tr>
+<td>星期 / Weekday</td>
+<td>显示</td>
+<td>要靠 WeekdayNumber 排序</td>
+</tr>
+<tr>
+<td>周数 / WeekNumber</td>
+<td>周分析</td>
+<td>注意 ISO 口径</td>
+</tr>
+<tr>
+<td>是否周末 / IsWeekend</td>
+<td>工作日分析</td>
+<td>TRUE/FALSE</td>
+</tr>
+<tr>
+<td>财年 / FiscalYear</td>
+<td>财年口径</td>
+<td>按公司财年定义</td>
+</tr>
+<tr>
+<td>财季 / FiscalQuarter</td>
+<td>财年季度</td>
+<td>按公司财年定义</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两个排序细节，能省掉很多「月份怎么乱序」的求助：</strong></p>
+<ol>
+<li>选中「月名」列，在「列工具 → 按列排序」里选「月份数字」。否则文字列按拼音或字母排，图表月份会乱。</li>
+<li>同理，「星期」按「星期数字」排序，否则一周会从「周五」开始排。</li>
+</ol>
+<p>建完把 <code>Date</code> 列和用不上的列隐藏，字段列表里只留业务要拖拽的年、季、月、周，界面干净，也减少误用。</p>
+<img alt="八、一张完整的日期表字段清单" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>日期表一定要和事实表建关系吗？</strong></p>
+<p>要。关系是筛选传导的唯一通道，日期表的筛选靠一对多关系传到事实表。用 <code>Date</code> 列关联事实表的日期列，方向单向（日期表→事实表），别建成多对多。</p>
+<p><strong><code>CALENDARAUTO</code> 和 <code>CALENDAR</code> 到底选哪个？</strong></p>
+<p><code>CALENDARAUTO</code> 省事但范围受模型里所有日期列牵制，还可能被远期日期撑大；<code>CALENDAR</code> 手动指定起止，可控。正式模型建议用 Power Query 写死范围，DAX 这两个主要在原型阶段用。</p>
+<p><strong>日期表要标记成日期表吗？</strong></p>
+<p>经典时间智能函数需要，标记后引擎才知道按哪一列、按完整年份处理。较新的基于日历的时间智能已不强制。拿不准就标，标记本身没副作用，只在日期列含空白这类特殊场景才会卡住。</p>
+<p><strong>月名、星期为什么显示乱序？</strong></p>
+<p>文字列默认按字母或拼音排序。必须在「按列排序」里，把月名指到月份数字、星期指到星期数字，图表才会按时间顺序排。</p>
+<h2 id="我的判断">我的判断</h2>
+<p>日期表这件事，我的优先级排序是这样的：</p>
+<p><strong>正式模型，用 Power Query 建，标上日期表。</strong> 这是默认答案。范围可控、加列方便、逻辑可读，几年的项目经验告诉我，这一步多花的十分钟，会在后面反复改 DAX 的时间里连本带利赚回来。</p>
+<p><strong>涉及财年、零售日历、法定节假日，用外部维表。</strong> DAX 和 M 都能算，但维护成本高、口径容易散。把日历放进一张有人维护的维表，是<a href="../../#services">数据治理</a>里性价比很高的一步。</p>
+<p><strong>DAX 计算表只用于原型和临时看板。</strong> <code>CALENDARAUTO()</code> 快是快，但范围不可控、加列啰嗦，别让它进正式模型。</p>
+<p>最后一句实在话：日期表是所有时间智能的地基，地基歪一寸，上面所有同比、环比、累计都是错的。它不难，但值得一次做对。建之前先问清楚三件事——数据跨度到哪年、有没有自定义财年、要不要对齐 ISO 周。这三问答完，三种建法选哪种就清楚了。拿不准的，把模型日期范围和日历口径发我<a href="../../#contact">看看</a>，先判断该用哪种。</p>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#一-power-bi-日期表为什么不能省">一、Power BI 日期表为什么不能省</a></li><li><a href="#二-三种建法-先看对照表">二、三种建法，先看对照表</a></li><li><a href="#三-方法一-dax-计算表-最快-但有约束">三、方法一：DAX 计算表（最快，但有约束）</a></li><li><a href="#四-方法二-power-query-我最常用">四、方法二：Power Query（我最常用）</a></li><li><a href="#五-方法三-外部导入现成维表">五、方法三：外部导入现成维表</a></li><li><a href="#六-标记日期表-什么时候必须-什么时候可以不做">六、标记日期表：什么时候必须，什么时候可以不做</a></li><li><a href="#七-财年和-iso-周-两个高频坑">七、财年和 ISO 周：两个高频坑</a></li><li><a href="#八-一张完整的日期表字段清单">八、一张完整的日期表字段清单</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/dax-yoy-ytd-formulas/"><strong>同比环比 YTD 在 DAX 里怎么写：一份可复制的公式模板</strong><span class="related-meta">2026 年 11 月 19 日 · 9 分钟</span></a></li>
+          <li><a href="../../blog/dax-filter-context-examples/"><strong>DAX 筛选上下文：5 个例子讲透计算逻辑</strong><span class="related-meta">2026 年 12 月 9 日 · 10 分钟</span></a></li>
+          <li><a href="../../blog/excel-to-power-bi-migration/"><strong>把 Excel 报表迁到 Power BI：迁移清单与避坑指南</strong><span class="related-meta">2026 年 11 月 24 日 · 8 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/dax-filter-context-examples/"><span class="dir">← 上一篇</span><strong>DAX 筛选上下文：5 个例子讲透计算逻辑</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>
