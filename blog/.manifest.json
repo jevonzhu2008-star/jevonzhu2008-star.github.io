@@ -7,6 +7,7 @@
     "dax-performance-optimization",
     "dax-yoy-ytd-formulas",
     "excel-to-power-bi-migration",
+    "fabric-copilot-actions-onelake-consolidation",
     "fabric-five-updates",
     "fabric-five-updates-entry-foundation",
     "fabric-four-updates",
@@ -31,5 +32,5 @@
     "sap-bw-powerbi-connection",
     "semantic-model-open-both-ends"
   ],
-  "updated": "2026-12-11"
+  "updated": "2026-12-12"
 }

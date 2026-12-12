@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabric 最新动态：Copilot 入口与 OneLake 零拷贝 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="Fabric 最近四条更新指向同一方向：独立 Copilot 退役并入 Microsoft Copilot，Salesforce Data 360 和 Databricks 物化视图经 OneLake 短路引用，Fabric Actions 把手伸向业务编排。本文逐条拆开并给出优先级判断。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/fabric-copilot-actions-onelake-consolidation/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/fabric-copilot-actions-onelake-consolidation/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fabric 最新动态：Copilot 入口与 OneLake 零拷贝 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="Fabric 最近四条更新指向同一方向：独立 Copilot 退役并入 Microsoft Copilot，Salesforce Data 360 和 Databricks 物化视图经 OneLake 短路引用，Fabric Actions 把手伸向业务编排。本文逐条拆开并给出优先级判断。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/fabric-copilot-actions-onelake-consolidation/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/fabric-copilot-actions-onelake-consolidation/cover.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fabric 最新动态：Copilot 入口与 OneLake 零拷贝 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="Fabric 最近四条更新指向同一方向：独立 Copilot 退役并入 Microsoft Copilot，Salesforce Data 360 和 Databricks 物化视图经 OneLake 短路引用，Fabric Actions 把手伸向业务编排。本文逐条拆开并给出优先级判断。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/fabric-copilot-actions-onelake-consolidation/cover.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Fabric 最新动态：Copilot 入口与 OneLake 零拷贝",
+  "description": "Fabric 最近四条更新指向同一方向：独立 Copilot 退役并入 Microsoft Copilot，Salesforce Data 360 和 Databricks 物化视图经 OneLake 短路引用，Fabric Actions 把手伸向业务编排。本文逐条拆开并给出优先级判断。",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "image": "https://ipowerbi.icu/blog/fabric-copilot-actions-onelake-consolidation/cover.webp",
+  "keywords": "Microsoft Fabric、Power BI、Copilot、OneLake",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ipowerbi.icu/blog/fabric-copilot-actions-onelake-consolidation/"
+  },
+  "wordCount": 3665
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>Fabric 最近的四件事，指向同一个方向</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-12">2026 年 12 月 12 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>9 分钟读完</span>
+        </p>
+        <h1 class="article-title">Fabric 最近的四件事，指向同一个方向</h1>
+        <p class="article-lead">Copilot 收口入口，OneLake 短路引用，Actions 外伸业务。Fabric 这四条更新合起来，是把默认姿势从「搬数据」改成「连过去」。</p>
+        <ul class="post-tags"><li>Microsoft Fabric</li><li>Power BI</li><li>Copilot</li><li>OneLake</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="Fabric 最近的四件事，指向同一个方向" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>Fabric 最近这四个更新，单看是四件事，合起来是一个方向：少搬家。</p>
+<p>Power BI 官方博客 12 月 7 日宣布，独立的 Power BI Copilot 明年 1 月 15 日退役，能力并进 Microsoft Copilot。Fabric 博客 11 月初连着发了几篇：Business Actions 加了 25 个第三方连接器，Salesforce Data 360 可以经 OneLake 直接引用，Databricks 的物化视图和流表也能镜像进 Fabric。</p>
+<p>一条在收口入口，两条在收口数据，一条在往外伸动作。分开看都是功能更新，合起来看是平台边界在挪。这篇把四条放在一起，讲清楚它们共同指向的姿势变化。</p>
+<h2 id="入口在收-copilot-从-一个产品-变回-一层能力">入口在收：Copilot 从「一个产品」变回「一层能力」</h2>
+<p>先说最紧的一条，因为它有明确的日子。</p>
+<p>Power BI 官方博客 12 月 7 日写得很清楚：独立的 Power BI Copilot 将在 2027 年 1 月 15 日退役，包括网页端、Teams、移动端，以及从工作区应用导航打开的 app-scoped Copilot。替代品是 Power BI 和 Fabric 里的 Microsoft Copilot。</p>
+<p>时间点不止一个。12 月 18 日起，Microsoft Copilot 在 Power BI 和 Fabric 里默认开启，独立的 Power BI Copilot 默认关闭。管理员之前配过的租户设置会保留，不会被这次的默认值覆盖。</p>
+<p>Copilot 分两档。Starter（Basic）只能在 Power BI 和 Fabric 内部用 Fabric IQ：按名字找报表、按链接引用、对着一个语义模型提问，不含 Work IQ。Copilot（Premium）还能在 Microsoft Copilot 应用和网页里用，并带上 Work IQ，把你有权限访问的邮件、会议、聊天、文档拉进同一个对话。</p>
+<p>官方特别点了一句，我觉得最值得记：你的 Power BI 许可证（Free、Pro、PPU）不决定 Microsoft Copilot 的能力。能力看的是 Copilot 套餐，不是 Power BI 授权。</p>
+<p>还有一处配置迁移。原来为独立 Copilot 设计的「Approved for Copilot」语义模型设置，以及配套的租户和工作区设置「Only show approved items in the standalone Copilot」，会逐步退役，具体日期后续公布。官方给的替代是「Copilot and Microsoft's MCP tools」语义模型设置，用来控制只读用户能不能让 Copilot 检索到模型和相关报表。</p>
+<p>我的判断很直接：别再为独立 Copilot 做任何定制。入口统一之后，AI 问数从「一个单独的产品」变成「整个平台的默认入口」。真正要调的配置，从「开不开 Copilot」变成「哪些模型允许被 Copilot 检索」。这是权限和治理问题，不是功能开关问题。</p>
+<img alt="入口在收：Copilot 从「一个产品」变回「一层能力」" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="数据在收-短路引用-替掉搬数据">数据在收：短路引用，替掉搬数据</h2>
+<p>Fabric 博客在 11 月初连着发了两篇数据连接的更新，方向一致：不把数据复制进来，而是让分析走过去。</p>
+<p>第一篇是 11 月 4 日的 Salesforce Data 360 与 OneLake 集成，preview 阶段。用 OneLake Shortcuts 把 Salesforce Data 360 的数据暴露在 Fabric 里，源仍然是 Data 360，OneLake 只放引用，不导入副本。</p>
+<p>好处写得很实在：数据始终最新，不需要额外刷新；省掉一条专门为分析搭的 ingestion 链路；Lakehouse、Warehouse、SQL、Spark 都能直接查。官方举的场景是客户留存分析、客户盈利看板、流失预测，把 Salesforce 里的客户案例、账户、商机和 OneLake 里的订单、财务、运营记录放在一起。</p>
+<p>第二篇是 11 月 3 日，Mirrored Azure Databricks catalog 开始支持物化视图（materialized views）和流表（streaming tables）。注意它的定位：这些对象仍然在 Azure Databricks 里创建和管理，Fabric 只通过 shortcuts 提供只读访问，不复制。镜像目录会自动生成一个 SQL analytics endpoint，也能建 Power BI 语义模型、用 Direct Lake 出报表。</p>
+<p>两条讲的是同一个动作：以前是「抽数进仓库」，现在是「把仓库变成入口，分析走过去」。</p>
+<p>我的判断分两半。</p>
+<p>省的部分是真的省：少一条 ingestion pipeline，少一份要同步、要校验、要对齐的副本。这在小团队里能省掉一个人不小的时间。</p>
+<p>但省的是搬运，不是治理。shortcut 引用的是源系统的数据，源系统的权限模型、血缘、性能下推还是各管各的。Direct Lake 的刷新和 fallback 行为，最好先拿真实数据压一遍再上生产。别把「零拷贝」当成「零配置」。</p>
+<img alt="数据在收：短路引用，替掉搬数据" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="动作在伸-pipeline-开始调业务">动作在伸：pipeline 开始调业务</h2>
+<p>11 月 5 日那篇，是这四条里我最看好的一条，因为它改变了 Fabric 默认能做的事。</p>
+<p>Fabric Actions 让你在 pipeline 里直接调用支持的 Fabric REST API。以前要自己拼请求、处理认证、管理凭据，现在直接在操作列表里选一个 Fabric 操作、填参数、接进流程。覆盖范围包括 Lakehouse、Warehouse、Notebook、Copy Job、Dataflow、Eventhouse、Eventstream、语义模型、OneLake shortcuts、工作区、容量。</p>
+<p>举几个现在能做的例子：数据加工完跑一个 Notebook；刷一个语义模型；管理一个 OneLake shortcut；在同一个 pipeline 里把这几步串起来。Fabric Actions 自带连接和凭据处理，省掉的就是那部分本来要自己写、自己维护的 API 集成代码。</p>
+<p>Business Actions 走得更远：这次加了 25 个第三方连接器，覆盖 CRM、通信、文档生成与签署、安全、财务规划、项目管理、营销。官方给的例子：用 D7SMS 发短信；用 Formstack Documents 生成合同、发票、提案；接 Pipeliner CRM、Commercient 这类 CRM 和销售流程；用 Nitro Sign 走电子签名。</p>
+<p>把它和前面两条连起来看，意思就出来了：数据准备好之后触发的下一步，Fabric 想让它也在 Fabric 里完成，而不是导出去、在另一个系统里手动点。</p>
+<p>我的判断：这是最值得动手的一条，也是最容易失控的一条。编排逻辑一旦进了 pipeline，它就是需要版本管理、需要监控、需要有人负责的代码，不是拖几下就完的配置。动作越多，失败的组合越多。先把「谁来维护这些 pipeline」想清楚，再往上堆。</p>
+<img alt="动作在伸：pipeline 开始调业务" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="放在一起看">放在一起看</h2>
+<p>四条更新，三个方向，一个共同点：都在减少「把东西搬到别处」。</p>
+<p>入口，AI 不再是一个单独的产品，收成平台的一层默认能力。数据，shortcut 和 mirrored catalog 用引用替掉了复制。动作，业务操作回到数据旁边执行，不再导出后在另一个系统里点。</p>
+<p>单看每条，都是能写进 release note 的功能更新。合起来，是平台边界在移动：Fabric 想做的是「数据留在原地，分析和动作都靠过去」。</p>
+<p>这个方向有代价。shortcut、mirrored catalog、pipeline actions，都是强绑定的设计。你用得越深，迁出去的成本越高。这不是坏事，也不是好事。它只说明一个选择：你把 Fabric 当临时工具，还是当长期底座。当工具，就少用这些深度耦合的功能；当底座，就早点把治理和运维的规矩立起来。</p>
+<p>还有一层容易被忽略的分歧：四条里，两条是 preview，一条有明确退役日期，一条在扩预览范围。成熟度不一样。按「能不能上生产」排，只有 Copilot 的退役是一个已经定死的硬日子，其余都还带着 preview 标签。把 preview 当正式功能来规划，是这波更新里最容易踩的坑。</p>
+<h2 id="我的判断">我的判断</h2>
+<p>如果只让我给三条优先级：</p>
+<p>独立 Copilot 退役，观望。先别为它做定制，等 Microsoft Copilot 稳定下来再看。要做的只有一件：把语义模型访问控制的思路，从「Approved for Copilot」迁到新的设置上。</p>
+<p>OneLake shortcuts 接 Salesforce Data 360、镜像 Databricks 的物化视图和流表，可选。有跨系统客户数据需求、又不想再维护一条 ingestion 的时候，值得评估。先小范围试，重点压 Direct Lake 和权限。</p>
+<p>Fabric Actions 和 Business Actions，必学留意。它把 Fabric 从「分析平台」推向「数据加业务编排」，落地价值最高。但先想清楚谁来维护编排逻辑。</p>
+<p>一句话收：Fabric 这波不是在加功能，是在改默认姿势。默认从「搬数据」变成「连过去」，从「单点 AI」变成「平台 AI」，从「只分析」变成「也执行」。</p>
+<p>跟不跟，取决于你把它当工具还是当底座。评估现有容量和报表体系够不够用，可以看<a href="../../#services">服务页</a>里的做法；之前写过的报表和 DAX 整理都在<a href="../../blog/">博客</a>里。</p>
+<p>你现在架构里，有多少数据是「复制一份进 Fabric」的？这些，就是这波更新最先能省掉的部分。</p>
+<img alt="我的判断" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#入口在收-copilot-从-一个产品-变回-一层能力">入口在收：Copilot 从「一个产品」变回「一层能力」</a></li><li><a href="#数据在收-短路引用-替掉搬数据">数据在收：短路引用，替掉搬数据</a></li><li><a href="#动作在伸-pipeline-开始调业务">动作在伸：pipeline 开始调业务</a></li><li><a href="#放在一起看">放在一起看</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/fabric-five-updates-entry-foundation/"><strong>Fabric 五件事：入口在换，地基在搬</strong><span class="related-meta">2026 年 12 月 5 日 · 8 分钟</span></a></li>
+          <li><a href="../../blog/fabric-five-updates/"><strong>Fabric 这周五条更新：入口在变，地基没变</strong><span class="related-meta">2026 年 11 月 6 日 · 9 分钟</span></a></li>
+          <li><a href="../../blog/powerbi-ai-task-unit/"><strong>从写 DAX 到接任务：这五条更新指向同一个方向</strong><span class="related-meta">2026 年 11 月 21 日 · 12 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/power-bi-paginated-reports-guide/"><span class="dir">← 上一篇</span><strong>Power BI 分页报表值不值得用：三类场景与替代方案</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>
