@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI 授权费用怎么选：Pro、PPU、容量对照 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="Power BI 授权按人数和共享范围买：250 人以内优先按人头（Pro 每人每月 14 美元、PPU 24 美元），几百人只看不做再上 Fabric F64 容量，查看者免许可。本文用三套年费方案和盈亏点讲清怎么算。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-license-pro-ppu-fabric-capacity/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-license-pro-ppu-fabric-capacity/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BI 授权费用怎么选：Pro、PPU、容量对照 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="Power BI 授权按人数和共享范围买：250 人以内优先按人头（Pro 每人每月 14 美元、PPU 24 美元），几百人只看不做再上 Fabric F64 容量，查看者免许可。本文用三套年费方案和盈亏点讲清怎么算。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-license-pro-ppu-fabric-capacity/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-license-pro-ppu-fabric-capacity/cover.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI 授权费用怎么选：Pro、PPU、容量对照 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="Power BI 授权按人数和共享范围买：250 人以内优先按人头（Pro 每人每月 14 美元、PPU 24 美元），几百人只看不做再上 Fabric F64 容量，查看者免许可。本文用三套年费方案和盈亏点讲清怎么算。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-license-pro-ppu-fabric-capacity/cover.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Power BI 授权费用怎么选：Pro、PPU、容量对照",
+  "description": "Power BI 授权按人数和共享范围买：250 人以内优先按人头（Pro 每人每月 14 美元、PPU 24 美元），几百人只看不做再上 Fabric F64 容量，查看者免许可。本文用三套年费方案和盈亏点讲清怎么算。",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "image": "https://ipowerbi.icu/blog/power-bi-license-pro-ppu-fabric-capacity/cover.webp",
+  "keywords": "Power BI 授权费用、Power BI、授权、Pro、PPU、Fabric",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ipowerbi.icu/blog/power-bi-license-pro-ppu-fabric-capacity/"
+  },
+  "wordCount": 2385
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>Power BI 授权怎么买：Pro、PPU、容量三档对照</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-14">2026 年 12 月 14 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>6 分钟读完</span>
+        </p>
+        <h1 class="article-title">Power BI 授权怎么买：Pro、PPU、容量三档对照</h1>
+        <p class="article-lead">Pro 14 美元、PPU 24、F64 容量约 5000 美元每月。按人数和共享范围，三套方案把年费算清。</p>
+        <ul class="post-tags"><li>Power BI</li><li>授权</li><li>Pro</li><li>PPU</li><li>Fabric</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="Power BI 授权怎么买：Pro、PPU、容量三档对照" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>Power BI 授权费用就三笔钱：Pro 按人头、PPU 按人头但放开容量特性、Fabric 容量按算力。买哪种，取决于三件事——多少人要看、共享给谁、刷新多频繁。下面按 2026 年的牌价，用三套常见场景把年费算给你看。</p>
+<p>先记一个背景：2025 年 4 月 1 日起，Pro 从每人每月 10 美元涨到 14 美元，PPU 从 20 涨到 24，幅度接近四成。这一轮涨价之后，「反正 Pro 便宜，全员先上」的思路不再成立，很多场景要重新算一遍。</p>
+<h2 id="先把四档授权和差价摆清楚">先把四档授权和差价摆清楚</h2>
+<table>
+<thead>
+<tr>
+<th>授权</th>
+<th>牌价（美元，年付）</th>
+<th>能共享给谁</th>
+<th>关键限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free（免费）</td>
+<td>$0</td>
+<td>只能自己用桌面，不能在工作区、App 里共享</td>
+<td>做给自己看可以，发给别人不行</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>14/用户/月（约 168/年）</td>
+<td>工作区、App 共享；查看者也要 Pro 或 PPU（F64 以上除外）</td>
+<td>模型 1GB，每天 8 次计划刷新</td>
+</tr>
+<tr>
+<td>PPU</td>
+<td>24/用户/月（约 288/年）</td>
+<td>同 Pro，另加分页报表、更大模型、部分 Premium 特性</td>
+<td>模型可到 100GB，每天 48 次刷新；PPU 用户不用再买 Pro</td>
+</tr>
+<tr>
+<td>Fabric 容量（F64 为例）</td>
+<td>预留约 5000/月，按需约 8400/月</td>
+<td>F64 起，查看者可免许可</td>
+<td>作者始终要 Pro 或 PPU；容量不让人头免费</td>
+</tr>
+</tbody>
+</table>
+<p>这张表最该盯的是「能共享给谁」和「关键限制」两列。价格差是明面上的，真正拉开总成本的是查看者要不要许可、模型能放多大、一天能刷几次。</p>
+<img alt="先把四档授权和差价摆清楚" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="power-bi-授权费用怎么算-三套年费方案">Power BI 授权费用怎么算：三套年费方案</h2>
+<h3 id="方案一-小团队-二十人以内-都在内部看">方案一：小团队，二十人以内，都在内部看</h3>
+<p>买法：全员 Pro。年费就是 168 美元 × 人数。</p>
+<ul>
+<li>10 人：约 1680 美元一年，折合约 1.2 万元人民币。</li>
+<li>20 人：约 3360 美元一年，折合约 2.4 万元。</li>
+</ul>
+<p>为什么这样买：人少的时候，容量的固定月费远超人头费。F64 一个月就近 5000 美元，一年六万美元，二十个人怎么用都撑不满。</p>
+<p>注意什么：查看者也占人头。一个 20 人的团队，如果只有 3 个作者、17 个查看者，这 17 个查看者一样要买 Pro。只算作者，是最常见的第一笔算错账。</p>
+<h3 id="方案二-中型-几十到两百多人-少数人做-多数人看">方案二：中型，几十到两百多人，少数人做、多数人看</h3>
+<p>买法分两种，取决于要不要 Premium 特性。</p>
+<ul>
+<li>用不到分页报表、大模型、AI：全员 Pro，最省。</li>
+<li>用得到：给真用到的人 PPU，其余 Pro。</li>
+</ul>
+<p>算账：PPU 比 Pro 每人每月多 10 美元，一年多 120 美元，折合约 860 元。一百个 PPU 比一百个 Pro，一年多出 1.2 万美元。所以 PPU 不是越多人越好，是「用到的人才买」。</p>
+<p>什么时候全员 PPU 反而划算：当「要用 Premium 特性的人」占了大多数、并且总人数在 250 以内时。微软自己的口径也是：250 个 Power BI 用户以下，优先 PPU，而不是买容量。</p>
+<p>刷新频率在这里是分水岭。Pro 的模型上限 1GB、每天 8 次计划刷新；数据量大、要一天刷十几次的，Pro 根本扛不住，这时候 PPU 的 100GB 和 48 次刷新才是刚需，不是可选项。</p>
+<h3 id="方案三-大企业-几百上千人看-多数只看不做">方案三：大企业，几百上千人看，多数只看不做</h3>
+<p>买法：上 Fabric F64 容量。F64 以上，查看者可以免许可，作者仍然要 Pro 或 PPU。</p>
+<p>盈亏点怎么算：F64 预留约 5003 美元一个月。除以 PPU 的 24，约等于 209 个用户；除以 Pro 的 14，约等于 357 个用户。意思是，需要付费许可的查看者逼近 200 到 350 人时，容量才开始比按人头省钱。人少的时候上容量，是拿固定月费买用不满的算力。</p>
+<p>注意什么：容量按算力计费，不按人头。别用「人数 × 单价」去估容量档位，那套算法在小团队好用，到了容量就不灵。稳妥的做法是先开一个小工作区，压一压并发和刷新频率，再定 F64 还是更高（不确定怎么压测，可以看我们的<a href="../../#services">服务</a>）。</p>
+<img alt="Power BI 授权费用怎么算：三套年费方案" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="三个最容易踩的坑">三个最容易踩的坑</h2>
+<ol>
+<li>只算作者，漏了查看者。F64 以下，每一个查看者都要 Pro 或 PPU。总持有成本（TCO）被低估，通常就出在这一步。</li>
+<li>以为买了容量就人人免费。容量放开的是查看者，不是作者。发布报表、建语义模型的人，在任何 SKU 上都要 Pro 或 PPU。微软的原话是「容量不会让作者免费」。</li>
+<li>买了用不满的容量。F64 预留按月计费，按需（PAYG）又比预留贵四到六成。用不满就买大档，是最贵的一种浪费。</li>
+</ol>
+<p>再补两句时点：旧的 P SKU 从 2024 年 7 月起已不对新客户开放，新项目一律走 F SKU。Copilot 则要求 F2 以上的容量，和单纯买人头是两笔账。</p>
+<img alt="三个最容易踩的坑" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>公司已经有 Microsoft 365 E5，还要买 Pro 吗？</strong></p>
+<p>E5 里含 Pro，日常看报表够用。但 E5 不含 PPU 和 Fabric 容量。要分页报表、大模型或容量特性，仍要另外加购 PPU 或容量。</p>
+<p><strong>Pro 和 PPU 到底怎么选？</strong></p>
+<p>只看一件事：分页报表、AI、大模型这几项，你的多数人用不用得上。多数人用，全员 PPU；只有少数人用，少数 PPU 加多数 Pro；都不用，全员 Pro 最省。</p>
+<p><strong>什么时候该上 Fabric 容量？</strong></p>
+<p>当免费查看者接近 200 到 350 人、并发和刷新也压得住时。人数不够硬上 F64，等于花固定月费买用不满的算力。要 Copilot 或 Direct Lake，才另当别论。</p>
+<p><strong>先买个小 F SKU 便宜点行不行？</strong></p>
+<p>F2 到 F32 比 F64 便宜，但查看者仍要 Pro 或 PPU。它省的是算力，不省人头。小团队用它，并不比全员 Pro 划算。</p>
+<img alt="常见问题" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="我的判断">我的判断</h2>
+<p>分三档给结论。</p>
+<p>250 个需要许可的用户以内：全员 Pro，只把真用分页报表或大模型的少数人升 PPU。别一上来就买容量，这个人数区间上 F64 基本是浪费。</p>
+<p>几百到上千人、且大部分是「只看不做」：F64 起步，作者 Pro 或 PPU，查看者免费。先做压测再定档位，别按人头拍脑袋估容量。</p>
+<p>观望项是 Copilot。微软已经宣布独立的 Power BI Copilot 在 2027 年 1 月 15 日退役，并入 Microsoft Copilot，授权口径还在变。别为了它提前买大容量，等口径稳定再算。</p>
+<p>一句话收束：先数人，再看这些人是做还是看，最后才谈算力。顺序反了，钱一定多花。拿不准就<a href="../../#contact">联系我们</a>，按你的人数做一份测算。</p>
+<p>你的团队，是人人做报表，还是少数人做、多数人看？这一句决定了你该按人头买，还是按算力买。</p>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#先把四档授权和差价摆清楚">先把四档授权和差价摆清楚</a></li><li><a href="#power-bi-授权费用怎么算-三套年费方案">Power BI 授权费用怎么算：三套年费方案</a></li><li><a href="#三个最容易踩的坑">三个最容易踩的坑</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/power-bi-consultant-skills-2026/"><strong>只懂 Power BI 的顾问，2026 年只能接半档活</strong><span class="related-meta">2026 年 11 月 30 日 · 7 分钟</span></a></li>
+          <li><a href="../../blog/fabric-four-updates/"><strong>Fabric 这周四条更新：接入变简单，治理更难</strong><span class="related-meta">2026 年 11 月 10 日 · 9 分钟</span></a></li>
+          <li><a href="../../blog/onelake-security-eventhouse-ga/"><strong>OneLake 安全 GA：RLS 只定义一次，跨引擎生效</strong><span class="related-meta">2026 年 11 月 6 日 · 8 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/fabric-copilot-actions-onelake-consolidation/"><span class="dir">← 上一篇</span><strong>Fabric 最近的四件事，指向同一个方向</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>

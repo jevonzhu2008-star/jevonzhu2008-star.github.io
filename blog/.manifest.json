@@ -21,6 +21,7 @@
     "power-bi-directquery-storage-mode",
     "power-bi-gateway-troubleshooting",
     "power-bi-incremental-refresh",
+    "power-bi-license-pro-ppu-fabric-capacity",
     "power-bi-paginated-reports-guide",
     "power-bi-project-maintenance-cost",
     "power-bi-publish-report-methods",
@@ -32,5 +33,5 @@
     "sap-bw-powerbi-connection",
     "semantic-model-open-both-ends"
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-14"
 }
