@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI Copilot 实测：能做什么，做不好什么 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="Power BI Copilot 能查数、写摘要、生成报表页草稿，前提是语义模型有清楚的度量值、字段说明和权限设置。本文按微软 2026 年 12 月的最新变化，讲清它能做什么、做不好什么、模型要满足哪些前置要求。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-copilot-review/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-copilot-review/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BI Copilot 实测：能做什么，做不好什么 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="Power BI Copilot 能查数、写摘要、生成报表页草稿，前提是语义模型有清楚的度量值、字段说明和权限设置。本文按微软 2026 年 12 月的最新变化，讲清它能做什么、做不好什么、模型要满足哪些前置要求。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-copilot-review/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-copilot-review/cover.webp">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI Copilot 实测：能做什么，做不好什么 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="Power BI Copilot 能查数、写摘要、生成报表页草稿，前提是语义模型有清楚的度量值、字段说明和权限设置。本文按微软 2026 年 12 月的最新变化，讲清它能做什么、做不好什么、模型要满足哪些前置要求。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-copilot-review/cover.webp">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Power BI Copilot 实测：能做什么，做不好什么",
+  "description": "Power BI Copilot 能查数、写摘要、生成报表页草稿，前提是语义模型有清楚的度量值、字段说明和权限设置。本文按微软 2026 年 12 月的最新变化，讲清它能做什么、做不好什么、模型要满足哪些前置要求。",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Jevon Zhu",
+    "url": "https://ipowerbi.icu/"
+  },
+  "image": "https://ipowerbi.icu/blog/power-bi-copilot-review/cover.webp",
+  "keywords": "Power BI Copilot、Power BI、Copilot、AI 分析、语义模型、DAX",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ipowerbi.icu/blog/power-bi-copilot-review/"
+  },
+  "wordCount": 3505
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>Power BI Copilot 实测：能替你做多少分析？</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-16">2026 年 12 月 16 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>9 分钟读完</span>
+        </p>
+        <h1 class="article-title">Power BI Copilot 实测：能替你做多少分析？</h1>
+        <p class="article-lead">Copilot 能查数、写摘要、搭报表页草稿，前提是语义模型干净。哪些能用、哪些要人兜底，一次讲清。</p>
+        <ul class="post-tags"><li>Power BI</li><li>Copilot</li><li>AI 分析</li><li>语义模型</li><li>DAX</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="Power BI Copilot 实测：能替你做多少分析？" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>Power BI Copilot 能替你做多少分析？先说结论：查数、写摘要、搭报表页草稿这三件事，它能实打实省时间；定口径、做归因、判断业务原因，它替不了你。它更像一个把你的语义模型翻译成 DAX 查询的入口，而不是一个懂业务的分析师。微软 2026 年 12 月的公告把入口和许可做了大幅调整，下面按「它是什么—能做什么—做不好什么—模型要满足什么—怎么落地」讲清楚。</p>
+<h2 id="power-bi-copilot-现在是什么-四个入口-一个底座">Power BI Copilot 现在是什么：四个入口，一个底座</h2>
+<p>Copilot 不是一个单独按钮。按微软 Fabric 团队 2026 年 12 月 15 日的文章，同一个受治理的 Power BI 语义模型现在支撑四种对话式入口：</p>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>主要给谁用</th>
+<th>怎么工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft 365 Copilot</td>
+<td>已在 M365 里的业务用户</td>
+<td>在对话里点名报表或贴链接，用底层语义模型回答问题</td>
+</tr>
+<tr>
+<td>Fabric data agent</td>
+<td>想围绕某个业务域做定制的团队</td>
+<td>连接 Power BI 语义模型和 lakehouse / warehouse / Eventhouse 等，生成并执行 DAX 查询</td>
+</tr>
+<tr>
+<td>Copilot in Power BI</td>
+<td>报表作者与分析师</td>
+<td>在报表里做摘要、问答、生成页面草稿</td>
+</tr>
+<tr>
+<td>Fabric IQ MCP server</td>
+<td>想把分析接进自己工具链的开发者</td>
+<td>通过 MCP（模型上下文协议）把语义模型暴露给外部 AI 工具</td>
+</tr>
+</tbody>
+</table>
+<p>四者共享同一个底座：语义模型里的度量值、关系、描述和权限规则。换句话说，模型里没写清楚的东西，四个入口都答不对。</p>
+<p>还有一个时间点要记：微软 12 月 7 日宣布，独立的 Power BI Copilot 将在 2027 年 1 月 15 日退役，网页端、Teams 和移动端入口都收拢到 Microsoft Copilot in Power BI 与 Fabric。原来「Approved for Copilot」那套模型审批设置后续也会被「Copilot and Microsoft's MCP tools」设置取代。到那天再迁，不如现在就把模型和权限理清楚。</p>
+<img alt="Power BI Copilot 现在是什么：四个入口，一个底座" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="它能做什么-四类任务的生产可用度">它能做什么：四类任务的生产可用度</h2>
+<p>我把 Copilot 的任务按「能不能直接交给业务」分三档，别把演示效果当生产效果。</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>可用度</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然语言查数</td>
+<td>可用</td>
+<td>模型理解收入用哪个度量值、「上季度」按哪张日期表、产品和区域怎么关联，再生成 DAX 查询</td>
+</tr>
+<tr>
+<td>报告摘要、页面草稿</td>
+<td>可作起点</td>
+<td>结构能省一半时间，数字和措辞要人工核对</td>
+</tr>
+<tr>
+<td>DAX 度量值建议</td>
+<td>可作起点</td>
+<td>简单聚合和时间智能基本可用，复杂上下文转换仍要改</td>
+</tr>
+<tr>
+<td>业务归因与口径裁决</td>
+<td>做不好</td>
+<td>模型只有你给的上下文，不知道「营收含不含税」这类争议</td>
+</tr>
+</tbody>
+</table>
+<p>举一个最常见的查数场景。用户问「上季度收入变化」，Copilot 要回答准确，模型里至少得有一个口径明确的度量值：</p>
+<pre><code class="language-dax">Revenue =
+SUM ( Sales[NetAmount] )   -- 净额口径：已扣折扣、不含税，说明里写清
+</code></pre>
+<p>这个度量值的名称、Description 和格式必须在模型里写清楚。模型里如果同时有 <code>Revenue</code>、<code>SalesAmount</code>、<code>收入(含税)</code> 三个相近的度量值，Copilot 很可能挑错，而且它不会主动告诉你它挑了哪个，所以「同一指标只留一个正式度量值」比写多少提示词都管用。</p>
+<img alt="它能做什么：四类任务的生产可用度" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="做不好什么-三类别交给它的判断">做不好什么：三类别交给它的判断</h2>
+<ol>
+<li><strong>口径有争议的分析。</strong> 同一个「收入」，财务、销售、管理层可能各有一套口径。Copilot 只会从模型里选一个最像的度量值，不会替你裁决。做法是：先在模型里把正式口径的度量值起成人话名字（如「净收入（不含税）」），再把其他口径隐藏。</li>
+<li><strong>多步归因。</strong> 「华东区本月为什么掉了 8%」这种问题，Copilot 能拉出区域、品类、客户的下钻数据，但「因为某个大客户流失」这个结论需要人验证。它能给线索，不替你下结论。</li>
+<li><strong>没建模的数据。</strong> 问一个模型里没有的维度或关系断了的事实表，它要么答不了，要么给出不完整的数。先把星型模型、关系方向理对，再谈 Copilot 好不好用。</li>
+</ol>
+<p>还有一个常被忽略的边界：权限。按微软的说明，Copilot 遵守用户对 Power BI 内容原有的访问权限，不会把租户里所有语义模型都开放给所有人。但这不代表你什么都不用配——用户能问到什么，取决于他本来就能看到什么。上线前一定要用无权限账号做一次越权提问测试。</p>
+<h2 id="用好-power-bi-copilot-的前置要求-模型先过关">用好 Power BI Copilot 的前置要求：模型先过关</h2>
+<p>Copilot 好不好用，七成看语义模型。按下面的清单逐项改，比换更贵的容量更能提升回答质量：</p>
+<ol>
+<li><strong>星型模型 + 正确关系。</strong> 事实表居中，维度表向外，避免多对多和滥用双向筛选。原因：Copilot 生成 DAX 时依赖关系方向找筛选路径，关系错了，数就错了。</li>
+<li><strong>度量值说人话，写 Description。</strong> 名称用业务语言（「净收入（不含税）」），不用 <code>Rev_Net_v2</code>。把口径、单位、是否含税写进说明。Copilot 靠这些文字理解字段含义。</li>
+<li><strong>标记日期表。</strong> 在模型里把日期表标记为日期表，日期列连续、完整。否则「上季度」「同比」这类时间词没法可靠翻译成时间智能函数。</li>
+<li><strong>给关键字段补同义词。</strong> 在 Q&amp;A setup 里给字段加同义词，比如「营收」「销售额」都指向净收入度量值。同义词能覆盖业务人员的口语说法。</li>
+<li><strong>隐藏技术列。</strong> 代理键、外键、审计字段全部隐藏，减少 Copilot 选错字段的概率。</li>
+<li><strong>配好行级权限（RLS）。</strong> 静态或动态角色都要写，并检查 Copilot 生成的查询受 RLS 约束。</li>
+<li><strong>控制可见范围。</strong> 在语义模型设置里决定只读用户能否使用 Copilot，以及模型是否出现在 Copilot 搜索结果里。租户层面还要管理员打开对应开关。</li>
+</ol>
+<img alt="用好 Power BI Copilot 的前置要求：模型先过关" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="从演示到生产-五步落地法">从演示到生产：五步落地法</h2>
+<ol>
+<li><strong>选一个试点场景。</strong> 挑一个业务方最常问数的报表，比如销售月报，不要一上来全公司铺开。</li>
+<li><strong>准备 20 个真实问题当验收集。</strong> 从业务群里翻最近一个月大家反复问的问题，连同标准答案记下来。上线后用同一组问题对答案。</li>
+<li><strong>先补元数据，再开功能。</strong> 按上一节的清单改模型：命名、说明、同义词、隐藏列、日期表。这一步通常比配置 Copilot 本身更花时间，但它决定最终效果。</li>
+<li><strong>确认许可与入口。</strong> 微软 12 月扩大了预览范围：没有 Copilot Premium 许可的用户也能用 Starter（Basic）档，在 Power BI 和 Fabric 内通过 Fabric IQ 找报表、问语义模型；Copilot（Premium）档还能在 Microsoft Copilot 应用和网页端用 Fabric IQ，并把邮件、会议、聊天等 Work IQ 内容带进同一个对话。Power BI 的许可（Free / Pro / Premium Per User）不决定 Microsoft Copilot 许可，别把两件事混在一起，具体以租户里管理员看到的开关为准。</li>
+<li><strong>小范围开放，收集问题日志。</strong> 第一周只给一个部门开，记录答错的问题类型，回头补同义词或修模型，再扩大范围。</li>
+</ol>
+<img alt="从演示到生产：五步落地法" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>Power BI Copilot 需要单独买许可吗？</strong></p>
+<p>按微软 2026 年 12 月 7 日的公告，体验正在收拢到 Microsoft Copilot in Power BI：Starter（Basic）档可让没有 Copilot Premium 许可的用户在 Power BI 和 Fabric 内试用 Fabric IQ；Copilot（Premium）档才包含 Microsoft Copilot 应用、网页端和 Work IQ。最终以你租户的许可和开关为准。</p>
+<p><strong>为什么 Copilot 回答的数字和看板对不上？</strong></p>
+<p>最常见的原因是模型里多个度量值口径相近、Copilot 选了另一个；其次是关系或日期表配置有问题。先去语义模型查重名度量值和关系，再复现同一个问题。</p>
+<p><strong>经典的 Q&amp;A 还能用吗？</strong></p>
+<p>部分 Q&amp;A 功能计划在 2027 年 2 月退役，包括移动端报表里的 Q&amp;A 视觉对象；iOS 仪表板上的 Q&amp;A virtual analyst 定在 2027 年 1 月 22 日退役。新场景直接用 Copilot，老报表里依赖 Q&amp;A 的地方现在就该排迁移。</p>
+<p><strong>Copilot 会不会让没权限的人看到数据？</strong></p>
+<p>它沿用用户原有的 Power BI 权限和 RLS，不会额外放权。但上线前还是要用低权限账号测一遍，特别是动态 RLS 和跨部门报表。</p>
+<h2 id="我的判断">我的判断</h2>
+<p>Power BI Copilot 值得用，但顺序不能反：<strong>必做的是语义模型和权限，可选的是拿一个场景试点，观望的是全公司铺开。</strong></p>
+<p>模型已经星型、度量值命名规范、字段有说明的团队，现在就可以选一个高频查数场景试点，让业务自己问数，分析师省下的时间去做真正需要判断的分析。模型还是一堆宽表、字段全是英文缩写、同一指标三四个版本的团队，先别急着开 Copilot——它只会把你的混乱用更流畅的语气复述出来。</p>
+<p>给一个可以马上做的动作：拿最近一周业务问过的 10 个数，自己去问 Copilot，答错几个、错在哪，就是你模型要补的清单。需要梳理语义模型或做上线前体检，可以看<a href="../../#services">咨询与实施服务</a>；更多建模和 AI 分析文章在<a href="../../blog/">博客</a>；想直接聊你的场景，<a href="../../#contact">联系我们</a>。</p>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#power-bi-copilot-现在是什么-四个入口-一个底座">Power BI Copilot 现在是什么：四个入口，一个底座</a></li><li><a href="#它能做什么-四类任务的生产可用度">它能做什么：四类任务的生产可用度</a></li><li><a href="#做不好什么-三类别交给它的判断">做不好什么：三类别交给它的判断</a></li><li><a href="#用好-power-bi-copilot-的前置要求-模型先过关">用好 Power BI Copilot 的前置要求：模型先过关</a></li><li><a href="#从演示到生产-五步落地法">从演示到生产：五步落地法</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/fabric-five-updates-entry-foundation/"><strong>Fabric 五件事：入口在换，地基在搬</strong><span class="related-meta">2026 年 12 月 5 日 · 8 分钟</span></a></li>
+          <li><a href="../../blog/fabric-copilot-actions-onelake-consolidation/"><strong>Fabric 最近的四件事，指向同一个方向</strong><span class="related-meta">2026 年 12 月 12 日 · 9 分钟</span></a></li>
+          <li><a href="../../blog/powerbi-ai-task-unit/"><strong>从写 DAX 到接任务：这五条更新指向同一个方向</strong><span class="related-meta">2026 年 11 月 21 日 · 12 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/tableau-to-power-bi-migration/"><span class="dir">← 上一篇</span><strong>从 Tableau 迁到 Power BI：对照表与真实成本</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>
