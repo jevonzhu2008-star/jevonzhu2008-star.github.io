@@ -31,7 +31,8 @@
     "power-query-data-cleaning",
     "powerbi-ai-task-unit",
     "sap-bw-powerbi-connection",
-    "semantic-model-open-both-ends"
+    "semantic-model-open-both-ends",
+    "tableau-to-power-bi-migration"
   ],
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }
