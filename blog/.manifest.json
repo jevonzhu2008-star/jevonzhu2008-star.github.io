@@ -2,6 +2,7 @@
   "slugs": [
     "ai-ask-data-semantic-model",
     "ai-dax-acceptance",
+    "bi-project-requirements-failure",
     "chengdu-power-bi-data-sources",
     "dax-filter-context-examples",
     "dax-performance-optimization",
@@ -36,5 +37,5 @@
     "semantic-model-open-both-ends",
     "tableau-to-power-bi-migration"
   ],
-  "updated": "2026-12-17"
+  "updated": "2026-12-18"
 }
