@@ -204,6 +204,11 @@ html.nav-open body { overflow: hidden; }
   color: inherit;
 }
 
+/* 让后半句整段换行，不从「写/给」或「正/在」中间断开 */
+.blog-title-keep {
+  display: inline-block;
+}
+
 .blog-lead {
   margin-top: 22px;
   max-width: 34em;

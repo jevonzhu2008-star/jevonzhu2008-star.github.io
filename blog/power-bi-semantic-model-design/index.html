@@ -10,50 +10,96 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-semantic-model-design/">
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-semantic-model-design/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-bi-semantic-model-design/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI 语义模型设计：星型模型建模清单 · Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="Power BI 语义模型设计的核心不是 DAX，而是表结构：先分事实表和维度表，统一粒度，再定一对多关系和命名规范，最后用 10 项清单自检，让报表长期可维护。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-semantic-model-design/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-semantic-model-design/cover.webp">
+<meta property="og:image:alt" content="Power BI 语义模型怎么建才不乱：星型模型落地清单">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-12-02">
+<meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI 语义模型设计：星型模型建模清单 · Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="Power BI 语义模型设计的核心不是 DAX，而是表结构：先分事实表和维度表，统一粒度，再定一对多关系和命名规范，最后用 10 项清单自检，让报表长期可维护。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-semantic-model-design/cover.webp">
+<meta name="twitter:image:alt" content="Power BI 语义模型怎么建才不乱：星型模型落地清单">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
-<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Power BI 语义模型设计：星型模型建模清单",
-  "description": "Power BI 语义模型设计的核心不是 DAX，而是表结构：先分事实表和维度表，统一粒度，再定一对多关系和命名规范，最后用 10 项清单自检，让报表长期可维护。",
-  "datePublished": "2026-12-02",
-  "dateModified": "2026-12-02",
-  "inLanguage": "zh-CN",
-  "author": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "image": "https://ipowerbi.icu/blog/power-bi-semantic-model-design/cover.webp",
-  "keywords": "Power BI 语义模型设计、Power BI、语义模型、星型模型、数据建模",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ipowerbi.icu/blog/power-bi-semantic-model-design/"
-  },
-  "wordCount": 2986
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/power-bi-semantic-model-design/#article",
+      "headline": "Power BI 语义模型设计：星型模型建模清单",
+      "description": "Power BI 语义模型设计的核心不是 DAX，而是表结构：先分事实表和维度表，统一粒度，再定一对多关系和命名规范，最后用 10 项清单自检，让报表长期可维护。",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/power-bi-semantic-model-design/cover.webp",
+      "keywords": "Power BI 语义模型设计、Power BI、语义模型、星型模型、数据建模",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/power-bi-semantic-model-design/"
+      },
+      "wordCount": 2986
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/power-bi-semantic-model-design/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Power BI 语义模型怎么建才不乱：星型模型落地清单",
+          "item": "https://ipowerbi.icu/blog/power-bi-semantic-model-design/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -220,7 +266,7 @@
 <li>主键、外键、技术字段已隐藏，度量值集中在 _Measures。</li>
 </ol>
 <p>这十条不复杂，难的是每次都过。我的做法是把它贴在显示器边上，新加一张表之前先扫一眼。一次十分钟，比重构一个月便宜。</p>
-<p>如果现有模型已经乱了，不用推倒重来。挑一个高频报表做样板，把它背后的模型拆干净，跑两周，再推广。像 FinOps 这类看板要覆盖 27 个业务单元、28 个 RLS（行级安全）角色，模型结构一乱，权限和口径会一起失控，先拿一块业务试点更稳。之前做过的案例放在<a href="../../portfolio/">作品集</a>里。</p>
+<p>如果现有模型已经乱了，不用推倒重来。挑一个高频报表做样板，把它背后的模型拆干净，跑两周，再推广。像 FinOps 这类看板要覆盖 27 个业务单元、28 个 RLS（行级安全）角色，模型结构一乱，权限和口径会一起失控，先拿一块业务试点更稳。之前做过的案例放在<a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/">作品集</a>里。</p>
 <img alt="五、Power BI 语义模型设计自检清单" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
 <h2 id="常见问题">常见问题</h2>
 <p><strong>星型模型一定要拆很多表吗？一张宽表行不行？</strong></p>

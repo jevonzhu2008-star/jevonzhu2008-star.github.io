@@ -10,50 +10,96 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/blog/fabric-vs-databricks/">
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/fabric-vs-databricks/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/fabric-vs-databricks/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Fabric vs Databricks：四个维度的判断 · Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="Fabric 和 Databricks 怎么选？先给结论：已在用 Power BI、团队以 T-SQL 为主，选 Fabric；有专职数据工程团队、以 PySpark 和 ML 为主，选 Databricks。这篇用一张表，从技能栈、数据量、团队规模、预算四个维度给出判断线，并说明两者共存的架构和三个常见坑。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/fabric-vs-databricks/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/fabric-vs-databricks/cover.webp">
+<meta property="og:image:alt" content="Fabric 和 Databricks 怎么选？四个维度，一张表">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-11-20">
+<meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fabric vs Databricks：四个维度的判断 · Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="Fabric 和 Databricks 怎么选？先给结论：已在用 Power BI、团队以 T-SQL 为主，选 Fabric；有专职数据工程团队、以 PySpark 和 ML 为主，选 Databricks。这篇用一张表，从技能栈、数据量、团队规模、预算四个维度给出判断线，并说明两者共存的架构和三个常见坑。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/fabric-vs-databricks/cover.webp">
+<meta name="twitter:image:alt" content="Fabric 和 Databricks 怎么选？四个维度，一张表">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
-<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Fabric vs Databricks：四个维度的判断",
-  "description": "Fabric 和 Databricks 怎么选？先给结论：已在用 Power BI、团队以 T-SQL 为主，选 Fabric；有专职数据工程团队、以 PySpark 和 ML 为主，选 Databricks。这篇用一张表，从技能栈、数据量、团队规模、预算四个维度给出判断线，并说明两者共存的架构和三个常见坑。",
-  "datePublished": "2026-11-20",
-  "dateModified": "2026-11-20",
-  "inLanguage": "zh-CN",
-  "author": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "image": "https://ipowerbi.icu/blog/fabric-vs-databricks/cover.webp",
-  "keywords": "Fabric vs Databricks、Power BI、Microsoft Fabric、Databricks、数据平台选型",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ipowerbi.icu/blog/fabric-vs-databricks/"
-  },
-  "wordCount": 4390
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/fabric-vs-databricks/#article",
+      "headline": "Fabric vs Databricks：四个维度的判断",
+      "description": "Fabric 和 Databricks 怎么选？先给结论：已在用 Power BI、团队以 T-SQL 为主，选 Fabric；有专职数据工程团队、以 PySpark 和 ML 为主，选 Databricks。这篇用一张表，从技能栈、数据量、团队规模、预算四个维度给出判断线，并说明两者共存的架构和三个常见坑。",
+      "datePublished": "2026-11-20",
+      "dateModified": "2026-11-20",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/fabric-vs-databricks/cover.webp",
+      "keywords": "Fabric vs Databricks、Power BI、Microsoft Fabric、Databricks、数据平台选型",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/fabric-vs-databricks/"
+      },
+      "wordCount": 4390
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/fabric-vs-databricks/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fabric 和 Databricks 怎么选？四个维度，一张表",
+          "item": "https://ipowerbi.icu/blog/fabric-vs-databricks/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -263,7 +309,7 @@
 </tr>
 </tbody>
 </table>
-<p>已经有 Power BI 体系的公司，默认选 Fabric。这不是因为 Fabric 更强，是因为你的语义层、权限、报表已经在那里，换平台等于把最贵的那部分资产推倒重来。容量还能复用，账也算得过来。做过 10 年报表，我手上公开的看板 14 块，<a href="../../portfolio/">案例</a>里能看到指标和权限是怎么分层的。</p>
+<p>已经有 Power BI 体系的公司，默认选 Fabric。这不是因为 Fabric 更强，是因为你的语义层、权限、报表已经在那里，换平台等于把最贵的那部分资产推倒重来。容量还能复用，账也算得过来。做过 10 年报表，我手上公开的看板 14 块，<a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/">案例</a>里能看到指标和权限是怎么分层的。</p>
 <p>只有三种情况，我会建议 Databricks 做主平台：第一，ML 训练和特征工程是核心业务，不是附带需求；第二，团队以 PySpark 为主，SQL 只是辅助；第三，业务要跑在多云上，或者治理要求跨引擎统一。这三条中两条，Databricks 的价值才压得住它的运维成本。</p>
 <p>反过来，三件事别做。</p>
 <p>别把数据量当唯一标准。几十 TB 的报表场景，Fabric 一样跑，决定成败的是模型和查询，不是引擎名字。</p>

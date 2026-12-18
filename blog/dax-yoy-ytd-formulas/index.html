@@ -10,50 +10,96 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/">
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="DAX 同比环比 YTD 公式模板 · Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="DAX 同比环比怎么写才不出错？这篇给出 YTD、MTD、QTD、同比、环比、移动平均六套完整度量值，讲清日期表必须满足的五个条件、总计行失真的原因，以及 SAMEPERIODLASTYEAR 和 DATEADD 的区别，公式可直接复制。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/cover.webp">
+<meta property="og:image:alt" content="同比环比 YTD 在 DAX 里怎么写：一份可复制的公式模板">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-11-19">
+<meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DAX 同比环比 YTD 公式模板 · Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="DAX 同比环比怎么写才不出错？这篇给出 YTD、MTD、QTD、同比、环比、移动平均六套完整度量值，讲清日期表必须满足的五个条件、总计行失真的原因，以及 SAMEPERIODLASTYEAR 和 DATEADD 的区别，公式可直接复制。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/cover.webp">
+<meta name="twitter:image:alt" content="同比环比 YTD 在 DAX 里怎么写：一份可复制的公式模板">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
-<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "DAX 同比环比 YTD 公式模板",
-  "description": "DAX 同比环比怎么写才不出错？这篇给出 YTD、MTD、QTD、同比、环比、移动平均六套完整度量值，讲清日期表必须满足的五个条件、总计行失真的原因，以及 SAMEPERIODLASTYEAR 和 DATEADD 的区别，公式可直接复制。",
-  "datePublished": "2026-11-19",
-  "dateModified": "2026-11-19",
-  "inLanguage": "zh-CN",
-  "author": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "image": "https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/cover.webp",
-  "keywords": "DAX 同比环比、Power BI、DAX、时间智能、同比、环比",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/"
-  },
-  "wordCount": 3607
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/#article",
+      "headline": "DAX 同比环比 YTD 公式模板",
+      "description": "DAX 同比环比怎么写才不出错？这篇给出 YTD、MTD、QTD、同比、环比、移动平均六套完整度量值，讲清日期表必须满足的五个条件、总计行失真的原因，以及 SAMEPERIODLASTYEAR 和 DATEADD 的区别，公式可直接复制。",
+      "datePublished": "2026-11-19",
+      "dateModified": "2026-11-19",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/cover.webp",
+      "keywords": "DAX 同比环比、Power BI、DAX、时间智能、同比、环比",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/"
+      },
+      "wordCount": 3607
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "同比环比 YTD 在 DAX 里怎么写：一份可复制的公式模板",
+          "item": "https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -248,7 +294,7 @@ AVERAGEX(
 <p>日销波动大的业务，按天平均会被大量零销售日拉低，趋势看起来比实际差。月度汇报统一按月平均，只有日报表按天。</p>
 <h2 id="我的判断">我的判断</h2>
 <p>这六套公式属于必学。DAX 时间智能是 Power BI 的基本功，汇报里八成的口径都由这几行撑起来，学会了就不用每周手工比对 Excel。</p>
-<p>真正值得投入时间的地方不是公式，是日期表。一张合格、共用、标记好的日期表，前期多花半天，后面每个项目都省事。手上公开的看板都是同一套日期表模板，放在<a href="../../portfolio/">案例</a>里。</p>
+<p>真正值得投入时间的地方不是公式，是日期表。一张合格、共用、标记好的日期表，前期多花半天，后面每个项目都省事。手上公开的看板都是同一套日期表模板，放在<a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/">案例</a>里。</p>
 <p>三件事别做：别用自动日期时间省事；别在度量值里写死 <code>DATE(2026, 1, 1)</code>，除非做的是固定区间报表；别把同比和环比塞进同一张图。同比是董事会语言，看的是年度位置；环比是运营语言，看的是这个月有没有变好。放一起，两条线的故事会互相打架。</p>
 <p>团队里如果还没有统一日期表，先建表，再谈指标。顺序反了，后面每个报表都要返工。</p>
       </div>

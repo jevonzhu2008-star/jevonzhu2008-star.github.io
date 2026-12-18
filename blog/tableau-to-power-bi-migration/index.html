@@ -10,50 +10,96 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/blog/tableau-to-power-bi-migration/">
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/tableau-to-power-bi-migration/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/tableau-to-power-bi-migration/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Tableau 迁移 Power BI：对照表与真实成本 · Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="Tableau 迁移 Power BI 没有一键转换：数据连接和表结构能重建，LOD 表达式要翻成 DAX，表计算和仪表板交互必须重做。本文给出完整对照表、代码示例和一笔算上人力的真实成本账，帮你决定先迁哪些、哪些别动。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/tableau-to-power-bi-migration/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/tableau-to-power-bi-migration/cover.webp">
+<meta property="og:image:alt" content="从 Tableau 迁到 Power BI：对照表与真实成本">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tableau 迁移 Power BI：对照表与真实成本 · Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="Tableau 迁移 Power BI 没有一键转换：数据连接和表结构能重建，LOD 表达式要翻成 DAX，表计算和仪表板交互必须重做。本文给出完整对照表、代码示例和一笔算上人力的真实成本账，帮你决定先迁哪些、哪些别动。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/tableau-to-power-bi-migration/cover.webp">
+<meta name="twitter:image:alt" content="从 Tableau 迁到 Power BI：对照表与真实成本">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
-<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Tableau 迁移 Power BI：对照表与真实成本",
-  "description": "Tableau 迁移 Power BI 没有一键转换：数据连接和表结构能重建，LOD 表达式要翻成 DAX，表计算和仪表板交互必须重做。本文给出完整对照表、代码示例和一笔算上人力的真实成本账，帮你决定先迁哪些、哪些别动。",
-  "datePublished": "2026-12-15",
-  "dateModified": "2026-12-15",
-  "inLanguage": "zh-CN",
-  "author": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "image": "https://ipowerbi.icu/blog/tableau-to-power-bi-migration/cover.webp",
-  "keywords": "Tableau 迁移 Power BI、Power BI、Tableau、迁移、DAX、数据可视化",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ipowerbi.icu/blog/tableau-to-power-bi-migration/"
-  },
-  "wordCount": 4673
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/tableau-to-power-bi-migration/#article",
+      "headline": "Tableau 迁移 Power BI：对照表与真实成本",
+      "description": "Tableau 迁移 Power BI 没有一键转换：数据连接和表结构能重建，LOD 表达式要翻成 DAX，表计算和仪表板交互必须重做。本文给出完整对照表、代码示例和一笔算上人力的真实成本账，帮你决定先迁哪些、哪些别动。",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/tableau-to-power-bi-migration/cover.webp",
+      "keywords": "Tableau 迁移 Power BI、Power BI、Tableau、迁移、DAX、数据可视化",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/tableau-to-power-bi-migration/"
+      },
+      "wordCount": 4673
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/tableau-to-power-bi-migration/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "从 Tableau 迁到 Power BI：对照表与真实成本",
+          "item": "https://ipowerbi.icu/blog/tableau-to-power-bi-migration/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>

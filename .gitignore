@@ -32,3 +32,6 @@ __pycache__/
 _content/analytics-worker/node_modules/
 _content/analytics-worker/.wrangler/
 _content/analytics-worker/.dev.vars
+
+# OneDrive / 同步冲突产生的首页副本，不能当成第二个首页发布
+/index-DESKTOP-*.html

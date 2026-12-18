@@ -145,7 +145,7 @@ npx wrangler deploy
 
 ## 搜索引擎收录
 
-页面本身已经做了：唯一 H1、canonical、OG / Twitter 卡片、`Person` / `WebSite` / `ProfilePage` / `Service` / `FAQPage` 结构化数据、含作品集的 sitemap、robots.txt、IndexNow 密钥，以及「服务」和「常见问题」两块正文内容。
+页面本身已经做了：唯一 H1（首页含「成都 · Power BI 顾问」、博客索引含「Power BI 实战笔记」关键词）、canonical、OG / Twitter 卡片、`Person` / `WebSite` / `ProfilePage` / `Service` / `FAQPage` 结构化数据；博客每篇带 `BlogPosting` + `BreadcrumbList`，索引页带 `CollectionPage` + `ItemList` + `BreadcrumbList`；长链演示页补齐了 OG / Twitter / `WebPage` + `BreadcrumbList`。sitemap 收录首页、作品集、平台、长链页、博客索引与全部文章（含每篇封面图），robots.txt、IndexNow 密钥，以及「服务」和「常见问题」两块正文内容。博客正文里的 `/portfolio/` 链接统一改写到作品集地址，不再产生 404。
 
 剩下的是在各站长平台登记，都要用你自己的账号，做一次即可：
 

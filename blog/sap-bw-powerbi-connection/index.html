@@ -10,50 +10,96 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/blog/sap-bw-powerbi-connection/">
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/sap-bw-powerbi-connection/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/sap-bw-powerbi-connection/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="SAP BW Power BI 接入：步骤、权限与避坑 · Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="SAP BW 接入 Power BI，卡点不在建模，在连接方式、组件位数和授权。按选型（Import / DirectQuery）、装组件、准备 BEx 查询、建模五步讲，附六个高频坑和上线清单。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/sap-bw-powerbi-connection/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/sap-bw-powerbi-connection/cover.webp">
+<meta property="og:image:alt" content="SAP BW 接 Power BI：6 个坑和一份清单">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-11-14">
+<meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SAP BW Power BI 接入：步骤、权限与避坑 · Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="SAP BW 接入 Power BI，卡点不在建模，在连接方式、组件位数和授权。按选型（Import / DirectQuery）、装组件、准备 BEx 查询、建模五步讲，附六个高频坑和上线清单。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/sap-bw-powerbi-connection/cover.webp">
+<meta name="twitter:image:alt" content="SAP BW 接 Power BI：6 个坑和一份清单">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
-<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "SAP BW Power BI 接入：步骤、权限与避坑",
-  "description": "SAP BW 接入 Power BI，卡点不在建模，在连接方式、组件位数和授权。按选型（Import / DirectQuery）、装组件、准备 BEx 查询、建模五步讲，附六个高频坑和上线清单。",
-  "datePublished": "2026-11-14",
-  "dateModified": "2026-11-14",
-  "inLanguage": "zh-CN",
-  "author": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "image": "https://ipowerbi.icu/blog/sap-bw-powerbi-connection/cover.webp",
-  "keywords": "SAP BW Power BI 接入、Power BI、SAP BW、数据接入、DirectQuery、权限",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ipowerbi.icu/blog/sap-bw-powerbi-connection/"
-  },
-  "wordCount": 3473
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/sap-bw-powerbi-connection/#article",
+      "headline": "SAP BW Power BI 接入：步骤、权限与避坑",
+      "description": "SAP BW 接入 Power BI，卡点不在建模，在连接方式、组件位数和授权。按选型（Import / DirectQuery）、装组件、准备 BEx 查询、建模五步讲，附六个高频坑和上线清单。",
+      "datePublished": "2026-11-14",
+      "dateModified": "2026-11-14",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/sap-bw-powerbi-connection/cover.webp",
+      "keywords": "SAP BW Power BI 接入、Power BI、SAP BW、数据接入、DirectQuery、权限",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/sap-bw-powerbi-connection/"
+      },
+      "wordCount": 3473
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/sap-bw-powerbi-connection/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SAP BW 接 Power BI：6 个坑和一份清单",
+          "item": "https://ipowerbi.icu/blog/sap-bw-powerbi-connection/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>

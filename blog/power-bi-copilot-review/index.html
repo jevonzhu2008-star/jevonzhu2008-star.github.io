@@ -10,50 +10,96 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-copilot-review/">
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-copilot-review/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-bi-copilot-review/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI Copilot 实测：能做什么，做不好什么 · Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="Power BI Copilot 能查数、写摘要、生成报表页草稿，前提是语义模型有清楚的度量值、字段说明和权限设置。本文按微软 2026 年 12 月的最新变化，讲清它能做什么、做不好什么、模型要满足哪些前置要求。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-copilot-review/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-copilot-review/cover.webp">
+<meta property="og:image:alt" content="Power BI Copilot 实测：能替你做多少分析？">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI Copilot 实测：能做什么，做不好什么 · Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="Power BI Copilot 能查数、写摘要、生成报表页草稿，前提是语义模型有清楚的度量值、字段说明和权限设置。本文按微软 2026 年 12 月的最新变化，讲清它能做什么、做不好什么、模型要满足哪些前置要求。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-copilot-review/cover.webp">
+<meta name="twitter:image:alt" content="Power BI Copilot 实测：能替你做多少分析？">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
-<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Power BI Copilot 实测：能做什么，做不好什么",
-  "description": "Power BI Copilot 能查数、写摘要、生成报表页草稿，前提是语义模型有清楚的度量值、字段说明和权限设置。本文按微软 2026 年 12 月的最新变化，讲清它能做什么、做不好什么、模型要满足哪些前置要求。",
-  "datePublished": "2026-12-16",
-  "dateModified": "2026-12-16",
-  "inLanguage": "zh-CN",
-  "author": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "image": "https://ipowerbi.icu/blog/power-bi-copilot-review/cover.webp",
-  "keywords": "Power BI Copilot、Power BI、Copilot、AI 分析、语义模型、DAX",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ipowerbi.icu/blog/power-bi-copilot-review/"
-  },
-  "wordCount": 3505
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/power-bi-copilot-review/#article",
+      "headline": "Power BI Copilot 实测：能做什么，做不好什么",
+      "description": "Power BI Copilot 能查数、写摘要、生成报表页草稿，前提是语义模型有清楚的度量值、字段说明和权限设置。本文按微软 2026 年 12 月的最新变化，讲清它能做什么、做不好什么、模型要满足哪些前置要求。",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/power-bi-copilot-review/cover.webp",
+      "keywords": "Power BI Copilot、Power BI、Copilot、AI 分析、语义模型、DAX",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/power-bi-copilot-review/"
+      },
+      "wordCount": 3505
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/power-bi-copilot-review/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Power BI Copilot 实测：能替你做多少分析？",
+          "item": "https://ipowerbi.icu/blog/power-bi-copilot-review/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>

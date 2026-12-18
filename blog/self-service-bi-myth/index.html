@@ -10,50 +10,96 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/blog/self-service-bi-myth/">
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/self-service-bi-myth/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/self-service-bi-myth/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="自助 BI 为什么最后都回到 IT：前提与五步落地 · Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="自助 BI 总回到 IT，不是业务学不会，也不是 IT 不放权，而是数据可信、口径统一、语义模型稳定这三件事没人打底。本文讲清无治理自助为何放大混乱，并给出口径表、共享模型、认证区与探索区、发布收口五步落地法。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/self-service-bi-myth/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/self-service-bi-myth/cover.webp">
+<meta property="og:image:alt" content="自助 BI 是个伪命题：为什么业务自己做报表最后都回到 IT">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="自助 BI 为什么最后都回到 IT：前提与五步落地 · Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="自助 BI 总回到 IT，不是业务学不会，也不是 IT 不放权，而是数据可信、口径统一、语义模型稳定这三件事没人打底。本文讲清无治理自助为何放大混乱，并给出口径表、共享模型、认证区与探索区、发布收口五步落地法。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/self-service-bi-myth/cover.webp">
+<meta name="twitter:image:alt" content="自助 BI 是个伪命题：为什么业务自己做报表最后都回到 IT">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
-<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "自助 BI 为什么最后都回到 IT：前提与五步落地",
-  "description": "自助 BI 总回到 IT，不是业务学不会，也不是 IT 不放权，而是数据可信、口径统一、语义模型稳定这三件事没人打底。本文讲清无治理自助为何放大混乱，并给出口径表、共享模型、认证区与探索区、发布收口五步落地法。",
-  "datePublished": "2026-12-17",
-  "dateModified": "2026-12-17",
-  "inLanguage": "zh-CN",
-  "author": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "image": "https://ipowerbi.icu/blog/self-service-bi-myth/cover.webp",
-  "keywords": "自助 BI、Power BI、语义模型、数据治理、BI 咨询",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ipowerbi.icu/blog/self-service-bi-myth/"
-  },
-  "wordCount": 2905
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/self-service-bi-myth/#article",
+      "headline": "自助 BI 为什么最后都回到 IT：前提与五步落地",
+      "description": "自助 BI 总回到 IT，不是业务学不会，也不是 IT 不放权，而是数据可信、口径统一、语义模型稳定这三件事没人打底。本文讲清无治理自助为何放大混乱，并给出口径表、共享模型、认证区与探索区、发布收口五步落地法。",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/self-service-bi-myth/cover.webp",
+      "keywords": "自助 BI、Power BI、语义模型、数据治理、BI 咨询",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/self-service-bi-myth/"
+      },
+      "wordCount": 2905
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/self-service-bi-myth/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "自助 BI 是个伪命题：为什么业务自己做报表最后都回到 IT",
+          "item": "https://ipowerbi.icu/blog/self-service-bi-myth/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>

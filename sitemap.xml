@@ -28,10 +28,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ipowerbi.icu/L2-data-platform/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ipowerbi.icu/long-chain/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/assets/og-cover.jpg</image:loc>
+      <image:title>某教育硬件品牌 · 长链任务分析演示汇报</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/</loc>
@@ -44,215 +53,359 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/bi-project-requirements-failure/cover.webp</image:loc>
+      <image:title>90% 的 BI 项目死在需求阶段，问题出在三件事</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/self-service-bi-myth/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/self-service-bi-myth/cover.webp</image:loc>
+      <image:title>自助 BI 是个伪命题：为什么业务自己做报表最后都回到 IT</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-copilot-review/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-copilot-review/cover.webp</image:loc>
+      <image:title>Power BI Copilot 实测：能替你做多少分析？</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/tableau-to-power-bi-migration/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/tableau-to-power-bi-migration/cover.webp</image:loc>
+      <image:title>从 Tableau 迁到 Power BI：对照表与真实成本</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-license-pro-ppu-fabric-capacity/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-license-pro-ppu-fabric-capacity/cover.webp</image:loc>
+      <image:title>Power BI 授权怎么买：Pro、PPU、容量三档对照</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/fabric-copilot-actions-onelake-consolidation/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/fabric-copilot-actions-onelake-consolidation/cover.webp</image:loc>
+      <image:title>Fabric 最近的四件事，指向同一个方向</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-paginated-reports-guide/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-paginated-reports-guide/cover.webp</image:loc>
+      <image:title>Power BI 分页报表值不值得用：三类场景与替代方案</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-date-table-guide/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-date-table-guide/cover.webp</image:loc>
+      <image:title>Power BI 日期表怎么建：三种建法对照与踩坑清单</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/dax-filter-context-examples/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/dax-filter-context-examples/cover.webp</image:loc>
+      <image:title>DAX 筛选上下文：5 个例子讲透计算逻辑</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-publish-report-methods/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-publish-report-methods/cover.webp</image:loc>
+      <image:title>Power BI 报表怎么发出去：5 种方式与权限边界</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-directquery-storage-mode/cover.webp</image:loc>
+      <image:title>Power BI DirectQuery 区别：三种模式对比</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/fabric-five-updates-entry-foundation/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/fabric-five-updates-entry-foundation/cover.webp</image:loc>
+      <image:title>Fabric 五件事：入口在换，地基在搬</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-gateway-troubleshooting/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-gateway-troubleshooting/cover.webp</image:loc>
+      <image:title>Power BI 网关刷新失败：9 个排查方向</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-incremental-refresh/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-incremental-refresh/cover.webp</image:loc>
+      <image:title>百万行数据只刷一天：Power BI 增量刷新配置指南</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-semantic-model-design/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-semantic-model-design/cover.webp</image:loc>
+      <image:title>Power BI 语义模型怎么建才不乱：星型模型落地清单</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-query-data-cleaning/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-query-data-cleaning/cover.webp</image:loc>
+      <image:title>Power Query 数据清洗十个高频操作（附 M 公式）</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-consultant-skills-2026/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-consultant-skills-2026/cover.webp</image:loc>
+      <image:title>只懂 Power BI 的顾问，2026 年只能接半档活</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/fabric-ignite-2026-semantic-model/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/fabric-ignite-2026-semantic-model/cover.webp</image:loc>
+      <image:title>五条 Ignite 更新：语义模型成了 AI 的入口</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-project-maintenance-cost/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-project-maintenance-cost/cover.webp</image:loc>
+      <image:title>Power BI 项目真正的成本，不在开发，在维护</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/ai-ask-data-semantic-model/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/ai-ask-data-semantic-model/cover.webp</image:loc>
+      <image:title>智能问数让 AI 直连数据库？我建议你别这么做</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-report-nobody-uses/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-report-nobody-uses/cover.webp</image:loc>
+      <image:title>为什么你的 Power BI 报表上线后没人用？</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/excel-to-power-bi-migration/</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/excel-to-power-bi-migration/cover.webp</image:loc>
+      <image:title>把 Excel 报表迁到 Power BI：迁移清单与避坑指南</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/cover.webp</image:loc>
+      <image:title>成都 Power BI 开发：数据源通常从哪四类系统来</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/powerbi-ai-task-unit/</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/powerbi-ai-task-unit/cover.webp</image:loc>
+      <image:title>从写 DAX 到接任务：这五条更新指向同一个方向</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/fabric-vs-databricks/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/fabric-vs-databricks/cover.webp</image:loc>
+      <image:title>Fabric 和 Databricks 怎么选？四个维度，一张表</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/cover.webp</image:loc>
+      <image:title>同比环比 YTD 在 DAX 里怎么写：一份可复制的公式模板</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/power-bi-row-level-security/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/power-bi-row-level-security/cover.webp</image:loc>
+      <image:title>Power BI 行级权限：静态角色与动态角色两套写法</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/finops-power-bi-dashboard/</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/finops-power-bi-dashboard/cover.webp</image:loc>
+      <image:title>FinOps 云成本分析看板：从原始账单到决策四层</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/dax-performance-optimization/</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/dax-performance-optimization/cover.webp</image:loc>
+      <image:title>DAX 度量值跑得慢？先定位，再改这 6 处</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/sap-bw-powerbi-connection/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/sap-bw-powerbi-connection/cover.webp</image:loc>
+      <image:title>SAP BW 接 Power BI：6 个坑和一份清单</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/semantic-model-open-both-ends/</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/semantic-model-open-both-ends/cover.webp</image:loc>
+      <image:title>语义模型两头被打开：这 5 条更新指向同一件事</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/fabric-four-updates/</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/fabric-four-updates/cover.webp</image:loc>
+      <image:title>Fabric 这周四条更新：接入变简单，治理更难</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/ai-dax-acceptance/</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/ai-dax-acceptance/cover.webp</image:loc>
+      <image:title>AI 写 DAX 已经及格，难的是验收</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/onelake-security-eventhouse-ga/</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/onelake-security-eventhouse-ga/cover.webp</image:loc>
+      <image:title>OneLake 安全 GA：RLS 只定义一次，跨引擎生效</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/fabric-five-updates/</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/fabric-five-updates/cover.webp</image:loc>
+      <image:title>Fabric 这周五条更新：入口在变，地基没变</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/get-data-redesign/</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/get-data-redesign/cover.webp</image:loc>
+      <image:title>Get Data 改版：386 条反馈里，24 人卡在同一处</image:title>
+    </image:image>
   </url>
 </urlset>

@@ -10,50 +10,96 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-row-level-security/">
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-row-level-security/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-bi-row-level-security/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI 行级权限（RLS）配置指南 · Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="Power BI 行级权限（RLS）怎么配：静态角色按岗位写 DAX 过滤，动态角色用权限表加 USERPRINCIPALNAME()，讲清 RLS 与 OLS 的边界、测试方法和 6 个最常见失效原因，附可直接复制的表达式。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-row-level-security/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-row-level-security/cover.webp">
+<meta property="og:image:alt" content="Power BI 行级权限：静态角色与动态角色两套写法">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-11-18">
+<meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI 行级权限（RLS）配置指南 · Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="Power BI 行级权限（RLS）怎么配：静态角色按岗位写 DAX 过滤，动态角色用权限表加 USERPRINCIPALNAME()，讲清 RLS 与 OLS 的边界、测试方法和 6 个最常见失效原因，附可直接复制的表达式。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-row-level-security/cover.webp">
+<meta name="twitter:image:alt" content="Power BI 行级权限：静态角色与动态角色两套写法">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
-<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Power BI 行级权限（RLS）配置指南",
-  "description": "Power BI 行级权限（RLS）怎么配：静态角色按岗位写 DAX 过滤，动态角色用权限表加 USERPRINCIPALNAME()，讲清 RLS 与 OLS 的边界、测试方法和 6 个最常见失效原因，附可直接复制的表达式。",
-  "datePublished": "2026-11-18",
-  "dateModified": "2026-11-18",
-  "inLanguage": "zh-CN",
-  "author": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "image": "https://ipowerbi.icu/blog/power-bi-row-level-security/cover.webp",
-  "keywords": "Power BI 行级权限、Power BI、RLS、行级权限、DAX、安全",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ipowerbi.icu/blog/power-bi-row-level-security/"
-  },
-  "wordCount": 2996
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/power-bi-row-level-security/#article",
+      "headline": "Power BI 行级权限（RLS）配置指南",
+      "description": "Power BI 行级权限（RLS）怎么配：静态角色按岗位写 DAX 过滤，动态角色用权限表加 USERPRINCIPALNAME()，讲清 RLS 与 OLS 的边界、测试方法和 6 个最常见失效原因，附可直接复制的表达式。",
+      "datePublished": "2026-11-18",
+      "dateModified": "2026-11-18",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/power-bi-row-level-security/cover.webp",
+      "keywords": "Power BI 行级权限、Power BI、RLS、行级权限、DAX、安全",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/power-bi-row-level-security/"
+      },
+      "wordCount": 2996
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/power-bi-row-level-security/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Power BI 行级权限：静态角色与动态角色两套写法",
+          "item": "https://ipowerbi.icu/blog/power-bi-row-level-security/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -153,7 +199,7 @@
 <li>发布到服务端，在语义模型的「安全性」里加成员。优先加 AAD 组，别一个个加人。</li>
 </ol>
 <p>三个注意点：过滤表达式只返回 TRUE/FALSE，不要在里面用 CALCULATE；表名有空格要加单引号；过滤写在维度表上比写在事实表上省，维度表行数少，先缩小再顺着关系传递。</p>
-<p>静态角色的天花板是角色数量。我做过的一个 FinOps 看板，27 个业务单元、28 个 RLS 角色。每加一个 BU，就要改模型、重新发布、重新分成员。做到第三个月，角色名单和 HR 名单开始对不上，这个信号出现，就该换动态了。手上公开的看板在<a href="../../portfolio/">案例</a>里，权限都是按这个思路配的。</p>
+<p>静态角色的天花板是角色数量。我做过的一个 FinOps 看板，27 个业务单元、28 个 RLS 角色。每加一个 BU，就要改模型、重新发布、重新分成员。做到第三个月，角色名单和 HR 名单开始对不上，这个信号出现，就该换动态了。手上公开的看板在<a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/">案例</a>里，权限都是按这个思路配的。</p>
 <img alt="二、静态角色：给每个岗位写一条行级权限" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
 <h2 id="三-动态角色-一张权限表-userprincipalname">三、动态角色：一张权限表 + USERPRINCIPALNAME()</h2>
 <p>动态 RLS 的核心是一张权限表，列两三个就够：</p>

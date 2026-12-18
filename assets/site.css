@@ -380,6 +380,29 @@ html.nav-open body { overflow: hidden; }
   text-wrap: balance;
 }
 
+/* 主标题上方的一行身份标签：把「成都 · Power BI 顾问」作为 H1 的一部分写给搜索引擎 */
+.hero-kicker {
+  display: block;
+  margin-bottom: 0.3em;
+  font-family: var(--latin);
+  font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.hero-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 3px;
+  margin-right: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
 /* 解码动效：单字锁定 1em 宽，乱跳的数字不会撑动排版。
    字间距改用 margin —— letter-spacing 不作用于 inline-block 之间 */
 .decode .ch {

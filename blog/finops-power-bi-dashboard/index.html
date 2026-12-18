@@ -10,50 +10,96 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/blog/finops-power-bi-dashboard/">
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/finops-power-bi-dashboard/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/finops-power-bi-dashboard/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="FinOps Power BI 看板：四层模型落地 · Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="FinOps Power BI 看板分四层落地：账单幂等入仓、共享成本分摊、资源归属映射、决策指标。讲清每层要什么数据、最容易错在哪，附分摊与单位成本的 DAX 写法和指标口径。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/finops-power-bi-dashboard/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/finops-power-bi-dashboard/cover.webp">
+<meta property="og:image:alt" content="FinOps 云成本分析看板：从原始账单到决策四层">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-11-17">
+<meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FinOps Power BI 看板：四层模型落地 · Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="FinOps Power BI 看板分四层落地：账单幂等入仓、共享成本分摊、资源归属映射、决策指标。讲清每层要什么数据、最容易错在哪，附分摊与单位成本的 DAX 写法和指标口径。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/finops-power-bi-dashboard/cover.webp">
+<meta name="twitter:image:alt" content="FinOps 云成本分析看板：从原始账单到决策四层">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
-<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "FinOps Power BI 看板：四层模型落地",
-  "description": "FinOps Power BI 看板分四层落地：账单幂等入仓、共享成本分摊、资源归属映射、决策指标。讲清每层要什么数据、最容易错在哪，附分摊与单位成本的 DAX 写法和指标口径。",
-  "datePublished": "2026-11-17",
-  "dateModified": "2026-11-17",
-  "inLanguage": "zh-CN",
-  "author": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "image": "https://ipowerbi.icu/blog/finops-power-bi-dashboard/cover.webp",
-  "keywords": "FinOps Power BI 看板、Power BI、FinOps、云成本、Azure、DAX",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ipowerbi.icu/blog/finops-power-bi-dashboard/"
-  },
-  "wordCount": 4323
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/finops-power-bi-dashboard/#article",
+      "headline": "FinOps Power BI 看板：四层模型落地",
+      "description": "FinOps Power BI 看板分四层落地：账单幂等入仓、共享成本分摊、资源归属映射、决策指标。讲清每层要什么数据、最容易错在哪，附分摊与单位成本的 DAX 写法和指标口径。",
+      "datePublished": "2026-11-17",
+      "dateModified": "2026-11-17",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/finops-power-bi-dashboard/cover.webp",
+      "keywords": "FinOps Power BI 看板、Power BI、FinOps、云成本、Azure、DAX",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/finops-power-bi-dashboard/"
+      },
+      "wordCount": 4323
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/finops-power-bi-dashboard/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FinOps 云成本分析看板：从原始账单到决策四层",
+          "item": "https://ipowerbi.icu/blog/finops-power-bi-dashboard/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -103,7 +149,7 @@
     <div class="blog-wrap article-layout">
       <div class="prose">
 <p>FinOps Power BI 看板难的不是画图，是账单进到 Power BI 之前的那三步。直接拿 Azure 成本分析的截图拼一页，一周能做完，然后没人打开。它回答不了三个问题：这个月为什么涨、这笔钱该谁负责、下个月会是多少。</p>
-<p>这篇讲一套四层模型：账单、分摊、归属、决策。每层说清楚要什么数据、输出什么、最容易错在哪。之前做的 FinOps 看板，27 个业务单元、28 个 RLS 角色，结构就是在这四层上定下来的。想先看成品长什么样，<a href="../../portfolio/">案例</a> 页有；只想把账单接进来自己搭，往下看。</p>
+<p>这篇讲一套四层模型：账单、分摊、归属、决策。每层说清楚要什么数据、输出什么、最容易错在哪。之前做的 FinOps 看板，27 个业务单元、28 个 RLS 角色，结构就是在这四层上定下来的。想先看成品长什么样，<a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/">案例</a> 页有；只想把账单接进来自己搭，往下看。</p>
 <h2 id="一-账单层-先把数据搬对">一、账单层：先把数据搬对</h2>
 <p>看板的上限由账单层决定。这一层错了，后面三层全是错的。</p>
 <h3 id="要什么数据">要什么数据</h3>

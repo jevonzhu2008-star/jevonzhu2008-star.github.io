@@ -10,50 +10,96 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/blog/powerbi-ai-task-unit/">
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/powerbi-ai-task-unit/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/powerbi-ai-task-unit/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI AI 更新：AI 开始接任务 · Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="这周的五条 Power BI 和 Fabric 更新指向同一件事：AI 从写代码推进到接整件任务。Project Osmos 公开预览、Copilot 入口合并、SQLBI 改路线、两个人做出完整白板应用，以及一家只靠单个开发者的公司。生产变便宜了，验收和交接没有。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/powerbi-ai-task-unit/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/powerbi-ai-task-unit/cover.webp">
+<meta property="og:image:alt" content="从写 DAX 到接任务：这五条更新指向同一个方向">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-11-21">
+<meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI AI 更新：AI 开始接任务 · Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="这周的五条 Power BI 和 Fabric 更新指向同一件事：AI 从写代码推进到接整件任务。Project Osmos 公开预览、Copilot 入口合并、SQLBI 改路线、两个人做出完整白板应用，以及一家只靠单个开发者的公司。生产变便宜了，验收和交接没有。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/powerbi-ai-task-unit/cover.webp">
+<meta name="twitter:image:alt" content="从写 DAX 到接任务：这五条更新指向同一个方向">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
-<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Power BI AI 更新：AI 开始接任务",
-  "description": "这周的五条 Power BI 和 Fabric 更新指向同一件事：AI 从写代码推进到接整件任务。Project Osmos 公开预览、Copilot 入口合并、SQLBI 改路线、两个人做出完整白板应用，以及一家只靠单个开发者的公司。生产变便宜了，验收和交接没有。",
-  "datePublished": "2026-11-21",
-  "dateModified": "2026-11-21",
-  "inLanguage": "zh-CN",
-  "author": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "image": "https://ipowerbi.icu/blog/powerbi-ai-task-unit/cover.webp",
-  "keywords": "Power BI AI 更新、Power BI、Microsoft Fabric、AI、Project Osmos、Copilot",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ipowerbi.icu/blog/powerbi-ai-task-unit/"
-  },
-  "wordCount": 4676
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/powerbi-ai-task-unit/#article",
+      "headline": "Power BI AI 更新：AI 开始接任务",
+      "description": "这周的五条 Power BI 和 Fabric 更新指向同一件事：AI 从写代码推进到接整件任务。Project Osmos 公开预览、Copilot 入口合并、SQLBI 改路线、两个人做出完整白板应用，以及一家只靠单个开发者的公司。生产变便宜了，验收和交接没有。",
+      "datePublished": "2026-11-21",
+      "dateModified": "2026-11-21",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/powerbi-ai-task-unit/cover.webp",
+      "keywords": "Power BI AI 更新、Power BI、Microsoft Fabric、AI、Project Osmos、Copilot",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/powerbi-ai-task-unit/"
+      },
+      "wordCount": 4676
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/powerbi-ai-task-unit/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "从写 DAX 到接任务：这五条更新指向同一个方向",
+          "item": "https://ipowerbi.icu/blog/powerbi-ai-task-unit/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -168,7 +214,7 @@
 <p><strong>必学</strong>：把每件交给 AI 的事，写成可验收的任务——输入、规则、验收证据。这是 Osmos 这个词背后，唯一能直接搬进你自己工作流的东西。写不出验收规则，就别把事交出去。</p>
 <p><strong>可选</strong>：Microsoft Copilot。先看 license 和 entitlements，2027 年 1 月是计划不是承诺，现有的 Report Copilot 先别拆。SQLBI 12 月的存储引擎对比值得等，选模型时用得上。</p>
 <p><strong>观望</strong>：Project Osmos。公开预览，一个真实数据集能证明方向，证明不了稳定性。SQLBI 2027 年的三门课也一样，上完再看值不值。</p>
-<p><strong>现在就得改</strong>：别把整个环境留在个人账号下。这不在观望名单里。网关、服务账号、工作区管理员、版本库，四件事先做两件，也比不做强。这类治理和交接属于<a href="../../#services">服务</a>范围，手上公开的看板在<a href="../../portfolio/">案例</a>里能看到权限是怎么分层的，具体的可以直接从<a href="../../#contact">联系</a>页找我。</p>
+<p><strong>现在就得改</strong>：别把整个环境留在个人账号下。这不在观望名单里。网关、服务账号、工作区管理员、版本库，四件事先做两件，也比不做强。这类治理和交接属于<a href="../../#services">服务</a>范围，手上公开的看板在<a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/">案例</a>里能看到权限是怎么分层的，具体的可以直接从<a href="../../#contact">联系</a>页找我。</p>
 <p>AI 把「做得出来」变成了默认值。接下来值钱的，是「接得住」。</p>
       </div>
       <aside class="toc" aria-label="本页目录">

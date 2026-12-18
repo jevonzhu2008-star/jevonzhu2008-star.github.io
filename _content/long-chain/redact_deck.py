@@ -82,10 +82,57 @@ REPLACEMENTS: list[tuple[str, str]] = [
 ]
 
 META = """<meta name="description" content="智能问数长链任务分析实测：一次点击生成 54 页销售洞察汇报，含 5 个章节、23 页洞察、逐页 DAX 取数、结论归因与 24 页查询附录。品牌与经销商已脱敏。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/long-chain/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/long-chain/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/long-chain/">
+<meta property="og:type" content="article">
 <meta property="og:title" content="某教育硬件品牌 · 长链任务分析演示汇报">
 <meta property="og:description" content="一次点击跑完 54 页分析链：5 个章节、23 页洞察、34 条 DAX 取数、逐页核对提示、24 页查询附录。">
-<meta property="og:type" content="article">
+<meta property="og:url" content="https://ipowerbi.icu/long-chain/">
+<meta property="og:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jevon Zhu · Power BI 顾问：把数据做成决策">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-11-26">
+<meta property="article:author" content="Jevon Zhu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="某教育硬件品牌 · 长链任务分析演示汇报">
+<meta name="twitter:description" content="一次点击跑完 54 页分析链：5 个章节、23 页洞察、34 条 DAX 取数、逐页核对提示、24 页查询附录。">
+<meta name="twitter:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://ipowerbi.icu/long-chain/#webpage",
+      "url": "https://ipowerbi.icu/long-chain/",
+      "name": "某教育硬件品牌 · 长链任务分析演示汇报",
+      "description": "智能问数长链任务分析实测：一次点击生成 54 页销售洞察汇报，含 5 个章节、23 页洞察、逐页 DAX 取数、结论归因与 24 页查询附录。品牌与经销商已脱敏。",
+      "inLanguage": "zh-CN",
+      "isPartOf": { "@type": "WebSite", "@id": "https://ipowerbi.icu/#website", "url": "https://ipowerbi.icu/", "name": "Jevon Zhu · Power BI 顾问" },
+      "author": { "@type": "Person", "@id": "https://ipowerbi.icu/#person", "name": "Jevon Zhu", "url": "https://ipowerbi.icu/", "jobTitle": "Power BI 顾问" },
+      "about": { "@type": "Thing", "name": "智能问数长链任务分析" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://ipowerbi.icu/assets/og-cover.jpg", "width": 1200, "height": 630 },
+      "datePublished": "2026-11-26",
+      "dateModified": "2026-12-18"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/long-chain/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ipowerbi.icu/" },
+        { "@type": "ListItem", "position": 2, "name": "长链任务分析演示汇报", "item": "https://ipowerbi.icu/long-chain/" }
+      ]
+    }
+  ]
+}
+</script>
 """
 
 EXTRA_CSS = """

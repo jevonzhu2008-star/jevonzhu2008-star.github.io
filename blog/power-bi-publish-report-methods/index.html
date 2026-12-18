@@ -10,50 +10,96 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-publish-report-methods/">
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-publish-report-methods/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-bi-publish-report-methods/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI 发布报表：5 种方式与权限边界 · Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="Power BI 发布报表有五种方式：发布到 Web、共享、工作区应用、嵌入、分页报表。这篇讲清每种方式谁能看、查看者要不要许可证、能不能导出数据，以及发布到 Web 为什么不支持行级权限。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-publish-report-methods/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-publish-report-methods/cover.webp">
+<meta property="og:image:alt" content="Power BI 报表怎么发出去：5 种方式与权限边界">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI 发布报表：5 种方式与权限边界 · Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="Power BI 发布报表有五种方式：发布到 Web、共享、工作区应用、嵌入、分页报表。这篇讲清每种方式谁能看、查看者要不要许可证、能不能导出数据，以及发布到 Web 为什么不支持行级权限。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-publish-report-methods/cover.webp">
+<meta name="twitter:image:alt" content="Power BI 报表怎么发出去：5 种方式与权限边界">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=20261115-2">
-<link rel="stylesheet" href="../../assets/blog.css?v=20261201-1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Power BI 发布报表：5 种方式与权限边界",
-  "description": "Power BI 发布报表有五种方式：发布到 Web、共享、工作区应用、嵌入、分页报表。这篇讲清每种方式谁能看、查看者要不要许可证、能不能导出数据，以及发布到 Web 为什么不支持行级权限。",
-  "datePublished": "2026-12-08",
-  "dateModified": "2026-12-08",
-  "inLanguage": "zh-CN",
-  "author": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Jevon Zhu",
-    "url": "https://ipowerbi.icu/"
-  },
-  "image": "https://ipowerbi.icu/blog/power-bi-publish-report-methods/cover.webp",
-  "keywords": "Power BI 发布报表、Power BI、Power BI Service、权限、报表发布",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://ipowerbi.icu/blog/power-bi-publish-report-methods/"
-  },
-  "wordCount": 3470
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/power-bi-publish-report-methods/#article",
+      "headline": "Power BI 发布报表：5 种方式与权限边界",
+      "description": "Power BI 发布报表有五种方式：发布到 Web、共享、工作区应用、嵌入、分页报表。这篇讲清每种方式谁能看、查看者要不要许可证、能不能导出数据，以及发布到 Web 为什么不支持行级权限。",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/power-bi-publish-report-methods/cover.webp",
+      "keywords": "Power BI 发布报表、Power BI、Power BI Service、权限、报表发布",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/power-bi-publish-report-methods/"
+      },
+      "wordCount": 3470
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/power-bi-publish-report-methods/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Power BI 报表怎么发出去：5 种方式与权限边界",
+          "item": "https://ipowerbi.icu/blog/power-bi-publish-report-methods/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
