@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabric 实战笔记（5 篇）· Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="Fabric 近期更新速览与解读：入口、许可、权限和 Copilot 的变化，对做报表的人和正在选型的企业意味着什么。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/tag/fabric/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/tag/fabric/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/tag/fabric/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fabric 实战笔记（5 篇）· Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="Fabric 近期更新速览与解读：入口、许可、权限和 Copilot 的变化，对做报表的人和正在选型的企业意味着什么。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/tag/fabric/">
+<meta property="og:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fabric 实战笔记（5 篇）· Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="Fabric 近期更新速览与解读：入口、许可、权限和 Copilot 的变化，对做报表的人和正在选型的企业意味着什么。">
+<meta name="twitter:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../../assets/blog.css?v=20261218-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://ipowerbi.icu/blog/tag/fabric/#page",
+      "name": "Fabric 实战笔记 · Jevon Zhu · Power BI 笔记",
+      "description": "Fabric 近期更新速览与解读：入口、许可、权限和 Copilot 的变化，对做报表的人和正在选型的企业意味着什么。",
+      "url": "https://ipowerbi.icu/blog/tag/fabric/",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://ipowerbi.icu/blog/power-bi-license-pro-ppu-fabric-capacity/",
+            "name": "Power BI 授权怎么买：Pro、PPU、容量三档对照"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://ipowerbi.icu/blog/power-bi-consultant-skills-2026/",
+            "name": "只懂 Power BI 的顾问，2026 年只能接半档活"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://ipowerbi.icu/blog/fabric-four-updates/",
+            "name": "Fabric 这周四条更新：接入变简单，治理更难"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://ipowerbi.icu/blog/onelake-security-eventhouse-ga/",
+            "name": "OneLake 安全 GA：RLS 只定义一次，跨引擎生效"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://ipowerbi.icu/blog/get-data-redesign/",
+            "name": "Get Data 改版：386 条反馈里，24 人卡在同一处"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/tag/fabric/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "标签：Fabric",
+          "item": "https://ipowerbi.icu/blog/tag/fabric/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../../"><img src="../../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../../#services">服务</a><a href="../../../#site-ipowerbi">作品</a><a href="../../../#about">关于</a><a href="../../../blog/" aria-current="page">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../../#services">服务</a>
+<a href="../../../#site-ipowerbi">作品</a>
+<a href="../../../#about">关于</a>
+<a href="../../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <section class="blog-hero">
+    <div class="blog-wrap">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="../../../">首页</a><span class="sep" aria-hidden="true">/</span>
+        <a href="../../">博客</a><span class="sep" aria-hidden="true">/</span>
+        <span>标签：Fabric</span>
+      </nav>
+      <p class="blog-eyebrow">Tag<span>·</span>5 篇</p>
+      <h1 class="blog-title"><mark>Fabric</mark> 实战笔记</h1>
+      <p class="blog-lead">Fabric 近期更新速览与解读：入口、许可、权限和 Copilot 的变化，对做报表的人和正在选型的企业意味着什么。</p>
+      <div class="blog-hero-meta">
+        <span>最近更新 2026.12.14</span>
+        <span class="dot" aria-hidden="true"></span>
+        <a href="../../">查看全部文章</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blog-list">
+    <div class="blog-wrap">
+      <div class="post-grid">
+<article class="post-card post-card--lead" data-tags="Power BI|授权|Pro|PPU|Fabric">
+  <a class="post-card-link" href="../../../blog/power-bi-license-pro-ppu-fabric-capacity/">
+    <div class="post-card-media"><img src="../../../blog/power-bi-license-pro-ppu-fabric-capacity/cover.webp" alt="Power BI 授权怎么买：Pro、PPU、容量三档对照" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-12-14">2026.12.14</time><span class="sep" aria-hidden="true"></span><span>7 分钟</span></p>
+      <h2 class="post-card-title">Power BI 授权怎么买：Pro、PPU、容量三档对照</h2>
+      <p class="post-card-desc">Pro 14 美元、PPU 24、F64 容量约 5000 美元每月。按人数和共享范围，三套方案把年费算清。</p>
+      <ul class="post-tags"><li>Power BI</li><li>授权</li><li>Pro</li><li>PPU</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|顾问|Fabric|职业发展">
+  <a class="post-card-link" href="../../../blog/power-bi-consultant-skills-2026/">
+    <div class="post-card-media"><img src="../../../blog/power-bi-consultant-skills-2026/cover.webp" alt="只懂 Power BI 的顾问，2026 年只能接半档活" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-30">2026.11.30</time><span class="sep" aria-hidden="true"></span><span>7 分钟</span></p>
+      <h2 class="post-card-title">只懂 Power BI 的顾问，2026 年只能接半档活</h2>
+      <p class="post-card-desc">只懂 Power BI 能活，但只能接半档活。2026 年的顾问护城河多了一圈：平台、成本、上下文。</p>
+      <ul class="post-tags"><li>Power BI</li><li>顾问</li><li>Fabric</li><li>职业发展</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Fabric|Power BI|数据治理|企业架构">
+  <a class="post-card-link" href="../../../blog/fabric-four-updates/">
+    <div class="post-card-media"><img src="../../../blog/fabric-four-updates/cover.webp" alt="Fabric 这周四条更新：接入变简单，治理更难" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-10">2026.11.10</time><span class="sep" aria-hidden="true"></span><span>9 分钟</span></p>
+      <h2 class="post-card-title">Fabric 这周四条更新：接入变简单，治理更难</h2>
+      <p class="post-card-desc">Fabric 四条更新全在拆边界：跨租户共享、私有链路、SQL 池统一。接入变简单了，治理反而更贵。</p>
+      <ul class="post-tags"><li>Fabric</li><li>Power BI</li><li>数据治理</li><li>企业架构</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|Fabric|OneLake|RLS|数据安全">
+  <a class="post-card-link" href="../../../blog/onelake-security-eventhouse-ga/">
+    <div class="post-card-media"><img src="../../../blog/onelake-security-eventhouse-ga/cover.webp" alt="OneLake 安全 GA：RLS 只定义一次，跨引擎生效" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-06">2026.11.06</time><span class="sep" aria-hidden="true"></span><span>8 分钟</span></p>
+      <h2 class="post-card-title">OneLake 安全 GA：RLS 只定义一次，跨引擎生效</h2>
+      <p class="post-card-desc">OneLake 安全 GA：权限定义一次，引擎共用。但建外部表不等于授权，这条边界要先弄清。</p>
+      <ul class="post-tags"><li>Power BI</li><li>Fabric</li><li>OneLake</li><li>RLS</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|Power Query|Get Data|微软|Fabric">
+  <a class="post-card-link" href="../../../blog/get-data-redesign/">
+    <div class="post-card-media"><img src="../../../blog/get-data-redesign/cover.webp" alt="Get Data 改版：386 条反馈里，24 人卡在同一处" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-05">2026.11.05</time><span class="sep" aria-hidden="true"></span><span>9 分钟</span></p>
+      <h2 class="post-card-title">Get Data 改版：386 条反馈里，24 人卡在同一处</h2>
+      <p class="post-card-desc">新版 Get Data 方向对了，但四个坑还没填完。现在该不该切过去？分三种情况说清楚，最后一种可以直接忽略。</p>
+      <ul class="post-tags"><li>Power BI</li><li>Power Query</li><li>Get Data</li><li>微软</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+      </div>
+      <nav class="tag-dir" aria-label="相关标签">
+        <p class="tag-dir-title">相关标签</p>
+        <ul class="tag-dir-list"><li><a href="../power-bi/">Power BI<span class="n">35</span></a></li><li><a href="../onelake/">OneLake<span class="n">4</span></a></li><li><a href="../power-query/">Power Query<span class="n">4</span></a></li><li><a href="../rls/">RLS<span class="n">2</span></a></li><li><a href="../data-governance/">数据治理<span class="n">2</span></a></li></ul>
+      </nav>
+      <p class="tag-dir-back"><a href="../../">← 返回全部文章</a></p>
+    </div>
+  </section>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../../">首页</a>
+        <a href="../../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../../assets/stats.js" defer></script>
+</body>
+</html>

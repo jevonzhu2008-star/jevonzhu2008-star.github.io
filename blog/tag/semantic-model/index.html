@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语义模型 实战笔记（8 篇）· Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="语义模型设计笔记：星型模型、度量值分层、日期表、增量刷新、RLS 与模型治理。口径收在模型里，报表和 AI 才都算得对。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/tag/semantic-model/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/tag/semantic-model/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/tag/semantic-model/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="语义模型 实战笔记（8 篇）· Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="语义模型设计笔记：星型模型、度量值分层、日期表、增量刷新、RLS 与模型治理。口径收在模型里，报表和 AI 才都算得对。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/tag/semantic-model/">
+<meta property="og:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="语义模型 实战笔记（8 篇）· Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="语义模型设计笔记：星型模型、度量值分层、日期表、增量刷新、RLS 与模型治理。口径收在模型里，报表和 AI 才都算得对。">
+<meta name="twitter:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../../assets/blog.css?v=20261218-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://ipowerbi.icu/blog/tag/semantic-model/#page",
+      "name": "语义模型 实战笔记 · Jevon Zhu · Power BI 笔记",
+      "description": "语义模型设计笔记：星型模型、度量值分层、日期表、增量刷新、RLS 与模型治理。口径收在模型里，报表和 AI 才都算得对。",
+      "url": "https://ipowerbi.icu/blog/tag/semantic-model/",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://ipowerbi.icu/blog/self-service-bi-myth/",
+            "name": "自助 BI 是个伪命题：为什么业务自己做报表最后都回到 IT"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://ipowerbi.icu/blog/power-bi-copilot-review/",
+            "name": "Power BI Copilot 实测：能替你做多少分析？"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://ipowerbi.icu/blog/fabric-five-updates-entry-foundation/",
+            "name": "Fabric 五件事：入口在换，地基在搬"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://ipowerbi.icu/blog/power-bi-semantic-model-design/",
+            "name": "Power BI 语义模型怎么建才不乱：星型模型落地清单"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://ipowerbi.icu/blog/fabric-ignite-2026-semantic-model/",
+            "name": "五条 Ignite 更新：语义模型成了 AI 的入口"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "url": "https://ipowerbi.icu/blog/power-bi-project-maintenance-cost/",
+            "name": "Power BI 项目真正的成本，不在开发，在维护"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "url": "https://ipowerbi.icu/blog/ai-ask-data-semantic-model/",
+            "name": "智能问数让 AI 直连数据库？我建议你别这么做"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "url": "https://ipowerbi.icu/blog/semantic-model-open-both-ends/",
+            "name": "语义模型两头被打开：这 5 条更新指向同一件事"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/tag/semantic-model/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "标签：语义模型",
+          "item": "https://ipowerbi.icu/blog/tag/semantic-model/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../../"><img src="../../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../../#services">服务</a><a href="../../../#site-ipowerbi">作品</a><a href="../../../#about">关于</a><a href="../../../blog/" aria-current="page">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../../#services">服务</a>
+<a href="../../../#site-ipowerbi">作品</a>
+<a href="../../../#about">关于</a>
+<a href="../../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <section class="blog-hero">
+    <div class="blog-wrap">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="../../../">首页</a><span class="sep" aria-hidden="true">/</span>
+        <a href="../../">博客</a><span class="sep" aria-hidden="true">/</span>
+        <span>标签：语义模型</span>
+      </nav>
+      <p class="blog-eyebrow">Tag<span>·</span>8 篇</p>
+      <h1 class="blog-title"><mark>语义模型</mark>实战笔记</h1>
+      <p class="blog-lead">语义模型设计笔记：星型模型、度量值分层、日期表、增量刷新、RLS 与模型治理。口径收在模型里，报表和 AI 才都算得对。</p>
+      <div class="blog-hero-meta">
+        <span>最近更新 2026.12.17</span>
+        <span class="dot" aria-hidden="true"></span>
+        <a href="../../">查看全部文章</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blog-list">
+    <div class="blog-wrap">
+      <div class="post-grid">
+<article class="post-card post-card--lead" data-tags="Power BI|自助 BI|语义模型|数据治理|BI 咨询">
+  <a class="post-card-link" href="../../../blog/self-service-bi-myth/">
+    <div class="post-card-media"><img src="../../../blog/self-service-bi-myth/cover.webp" alt="自助 BI 是个伪命题：为什么业务自己做报表最后都回到 IT" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-12-17">2026.12.17</time><span class="sep" aria-hidden="true"></span><span>7 分钟</span></p>
+      <h2 class="post-card-title">自助 BI 是个伪命题：为什么业务自己做报表最后都回到 IT</h2>
+      <p class="post-card-desc">自助 BI 不是把工具发给业务就完事。口径不统一、模型不可信，自助只会放大混乱，最后还是回到 IT。</p>
+      <ul class="post-tags"><li>Power BI</li><li>自助 BI</li><li>语义模型</li><li>数据治理</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|Copilot|AI 分析|语义模型|DAX">
+  <a class="post-card-link" href="../../../blog/power-bi-copilot-review/">
+    <div class="post-card-media"><img src="../../../blog/power-bi-copilot-review/cover.webp" alt="Power BI Copilot 实测：能替你做多少分析？" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-12-16">2026.12.16</time><span class="sep" aria-hidden="true"></span><span>9 分钟</span></p>
+      <h2 class="post-card-title">Power BI Copilot 实测：能替你做多少分析？</h2>
+      <p class="post-card-desc">Copilot 能查数、写摘要、搭报表页草稿，前提是语义模型干净。哪些能用、哪些要人兜底，一次讲清。</p>
+      <ul class="post-tags"><li>Power BI</li><li>Copilot</li><li>AI 分析</li><li>语义模型</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|Microsoft Fabric|语义模型|Copilot|OneLake">
+  <a class="post-card-link" href="../../../blog/fabric-five-updates-entry-foundation/">
+    <div class="post-card-media"><img src="../../../blog/fabric-five-updates-entry-foundation/cover.webp" alt="Fabric 五件事：入口在换，地基在搬" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-12-05">2026.12.05</time><span class="sep" aria-hidden="true"></span><span>8 分钟</span></p>
+      <h2 class="post-card-title">Fabric 五件事：入口在换，地基在搬</h2>
+      <p class="post-card-desc">五条更新看着各讲各的：App、Copilot、OneLake、Ossie、Gateway。合起来是一次定位调整——入口越做越轻，语义层这块地基越做越重，而且第一次开始能搬。</p>
+      <ul class="post-tags"><li>Power BI</li><li>Microsoft Fabric</li><li>语义模型</li><li>Copilot</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|语义模型|星型模型|数据建模">
+  <a class="post-card-link" href="../../../blog/power-bi-semantic-model-design/">
+    <div class="post-card-media"><img src="../../../blog/power-bi-semantic-model-design/cover.webp" alt="Power BI 语义模型怎么建才不乱：星型模型落地清单" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-12-02">2026.12.02</time><span class="sep" aria-hidden="true"></span><span>7 分钟</span></p>
+      <h2 class="post-card-title">Power BI 语义模型怎么建才不乱：星型模型落地清单</h2>
+      <p class="post-card-desc">语义模型乱，多半不是 DAX 的错。先分事实表和维度表，再定关系和命名，最后用 10 项清单自检。</p>
+      <ul class="post-tags"><li>Power BI</li><li>语义模型</li><li>星型模型</li><li>数据建模</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|Microsoft Fabric|语义模型|AI Agent|Ignite 2026">
+  <a class="post-card-link" href="../../../blog/fabric-ignite-2026-semantic-model/">
+    <div class="post-card-media"><img src="../../../blog/fabric-ignite-2026-semantic-model/cover.webp" alt="五条 Ignite 更新：语义模型成了 AI 的入口" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-28">2026.11.28</time><span class="sep" aria-hidden="true"></span><span>10 分钟</span></p>
+      <h2 class="post-card-title">五条 Ignite 更新：语义模型成了 AI 的入口</h2>
+      <p class="post-card-desc">Ignite 2026 那天 Fabric 发了五篇博客，讲性能、IQ、Apps、客户数和数据库。合起来是一个动作：把 Fabric 改成给 agent 供上下文的底座。语义模型没被替代，它成了 AI 的入口。</p>
+      <ul class="post-tags"><li>Power BI</li><li>Microsoft Fabric</li><li>语义模型</li><li>AI Agent</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|项目维护|语义模型">
+  <a class="post-card-link" href="../../../blog/power-bi-project-maintenance-cost/">
+    <div class="post-card-media"><img src="../../../blog/power-bi-project-maintenance-cost/cover.webp" alt="Power BI 项目真正的成本，不在开发，在维护" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-27">2026.11.27</time><span class="sep" aria-hidden="true"></span><span>7 分钟</span></p>
+      <h2 class="post-card-title">Power BI 项目真正的成本，不在开发，在维护</h2>
+      <p class="post-card-desc">Power BI 项目真正的成本在上线之后。口径、文档、版本、告警，四件事决定它能活几年。</p>
+      <ul class="post-tags"><li>Power BI</li><li>项目维护</li><li>语义模型</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|语义模型|AI 问数">
+  <a class="post-card-link" href="../../../blog/ai-ask-data-semantic-model/">
+    <div class="post-card-media"><img src="../../../blog/ai-ask-data-semantic-model/cover.webp" alt="智能问数让 AI 直连数据库？我建议你别这么做" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-26">2026.11.26</time><span class="sep" aria-hidden="true"></span><span>5 分钟</span></p>
+      <h2 class="post-card-title">智能问数让 AI 直连数据库？我建议你别这么做</h2>
+      <p class="post-card-desc">AI 直连库做问数，演示很惊艳，上生产就是事故。语义模型不是包袱，是权限、口径和可解释性的底座。</p>
+      <ul class="post-tags"><li>Power BI</li><li>语义模型</li><li>AI 问数</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|语义模型|Direct Lake|Microsoft Fabric|MCP">
+  <a class="post-card-link" href="../../../blog/semantic-model-open-both-ends/">
+    <div class="post-card-media"><img src="../../../blog/semantic-model-open-both-ends/cover.webp" alt="语义模型两头被打开：这 5 条更新指向同一件事" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-12">2026.11.12</time><span class="sep" aria-hidden="true"></span><span>11 分钟</span></p>
+      <h2 class="post-card-title">语义模型两头被打开：这 5 条更新指向同一件事</h2>
+      <p class="post-card-desc">语义模型正从计算中心变成契约层。五条更新看同一个方向：下面管好 Delta 文件，上面守住访问边界。</p>
+      <ul class="post-tags"><li>Power BI</li><li>语义模型</li><li>Direct Lake</li><li>Microsoft Fabric</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+      </div>
+      <nav class="tag-dir" aria-label="相关标签">
+        <p class="tag-dir-title">相关标签</p>
+        <ul class="tag-dir-list"><li><a href="../power-bi/">Power BI<span class="n">35</span></a></li><li><a href="../microsoft-fabric/">Microsoft Fabric<span class="n">7</span></a></li><li><a href="../copilot/">Copilot<span class="n">5</span></a></li><li><a href="../dax/">DAX<span class="n">10</span></a></li><li><a href="../onelake/">OneLake<span class="n">4</span></a></li><li><a href="../bi-consulting/">BI 咨询<span class="n">2</span></a></li></ul>
+      </nav>
+      <p class="tag-dir-back"><a href="../../">← 返回全部文章</a></p>
+    </div>
+  </section>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../../">首页</a>
+        <a href="../../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../../assets/stats.js" defer></script>
+</body>
+</html>

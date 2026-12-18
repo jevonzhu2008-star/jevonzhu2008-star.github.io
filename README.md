@@ -80,10 +80,11 @@ python redact_deck.py <智能问数导出的原始汇报.html>
 
 1. 每篇文章生成 `blog/<slug>/index.html`，Markdown 转 HTML，代码块、表格、图片、目录都排好。
 2. 正文图片和封面转 WebP（宽 ≤1280，质量 82/85），放进 `blog/<slug>/img/`；源图没变就跳过。
-3. 重建 `blog/index.html` 和 `sitemap.xml`，并更新首页 `BLOG:START` / `BLOG:END` 之间的「最近写的」三张卡。
-4. 文章被删掉时，清掉 `blog/` 下对应的旧目录（清单记在 `blog/.manifest.json`）。
+3. 生成标签聚合页 `blog/tag/<slug>/index.html`：篇数 ≥ 2 的标签才单独成页（`TAG_MIN_POSTS`），slug 与导语在 `sync_site.py` 的 `TAG_SLUGS` / `TAG_INTROS` 里维护；新标签先在 `TAG_SLUGS` 登记英文 slug。文章头部的标签、博客索引底部的「按标签浏览」和标签页的「相关标签」都链到这些聚合页。
+4. 重建 `blog/index.html` 和 `sitemap.xml`（含标签页），并更新首页 `BLOG:START` / `BLOG:END` 之间的「最近写的」三张卡。
+5. 文章被删掉时，清掉 `blog/` 下对应的旧目录（清单记在 `blog/.manifest.json`）；标签篇数跌破门槛时清掉对应标签页。
 
-文章地址：`https://ipowerbi.icu/blog/<slug>/`。slug 优先用 frontmatter 的 `slug`，其次 `plan_topic`，老文章在脚本的 `SLUG_MAP` 里写死。不想让某篇上站时，删掉或改名它的 `article.md` 再跑一次即可。
+文章地址：`https://ipowerbi.icu/blog/<slug>/`，标签页地址：`https://ipowerbi.icu/blog/tag/<slug>/`。slug 优先用 frontmatter 的 `slug`，其次 `plan_topic`，老文章在脚本的 `SLUG_MAP` 里写死。不想让某篇上站时，删掉或改名它的 `article.md` 再跑一次即可。
 
 文章页的内链会做一次映射：正文里的 `/services/`、`/contact/` 等栏目路径改到首页对应锚点，避免生成死链。
 

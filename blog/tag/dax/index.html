@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAX 实战笔记（10 篇）· Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="DAX 实战笔记：度量值与筛选上下文、同比环比与 YTD、性能优化和 AI 写 DAX 的验收方法，附可直接复制的公式。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/tag/dax/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/tag/dax/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/tag/dax/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DAX 实战笔记（10 篇）· Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="DAX 实战笔记：度量值与筛选上下文、同比环比与 YTD、性能优化和 AI 写 DAX 的验收方法，附可直接复制的公式。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/tag/dax/">
+<meta property="og:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DAX 实战笔记（10 篇）· Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="DAX 实战笔记：度量值与筛选上下文、同比环比与 YTD、性能优化和 AI 写 DAX 的验收方法，附可直接复制的公式。">
+<meta name="twitter:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../../assets/blog.css?v=20261218-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://ipowerbi.icu/blog/tag/dax/#page",
+      "name": "DAX 实战笔记 · Jevon Zhu · Power BI 笔记",
+      "description": "DAX 实战笔记：度量值与筛选上下文、同比环比与 YTD、性能优化和 AI 写 DAX 的验收方法，附可直接复制的公式。",
+      "url": "https://ipowerbi.icu/blog/tag/dax/",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://ipowerbi.icu/blog/power-bi-copilot-review/",
+            "name": "Power BI Copilot 实测：能替你做多少分析？"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://ipowerbi.icu/blog/tableau-to-power-bi-migration/",
+            "name": "从 Tableau 迁到 Power BI：对照表与真实成本"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://ipowerbi.icu/blog/power-bi-date-table-guide/",
+            "name": "Power BI 日期表怎么建：三种建法对照与踩坑清单"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://ipowerbi.icu/blog/dax-filter-context-examples/",
+            "name": "DAX 筛选上下文：5 个例子讲透计算逻辑"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://ipowerbi.icu/blog/excel-to-power-bi-migration/",
+            "name": "把 Excel 报表迁到 Power BI：迁移清单与避坑指南"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "url": "https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/",
+            "name": "同比环比 YTD 在 DAX 里怎么写：一份可复制的公式模板"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "url": "https://ipowerbi.icu/blog/power-bi-row-level-security/",
+            "name": "Power BI 行级权限：静态角色与动态角色两套写法"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "url": "https://ipowerbi.icu/blog/finops-power-bi-dashboard/",
+            "name": "FinOps 云成本分析看板：从原始账单到决策四层"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "url": "https://ipowerbi.icu/blog/dax-performance-optimization/",
+            "name": "DAX 度量值跑得慢？先定位，再改这 6 处"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "url": "https://ipowerbi.icu/blog/ai-dax-acceptance/",
+            "name": "AI 写 DAX 已经及格，难的是验收"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/tag/dax/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "标签：DAX",
+          "item": "https://ipowerbi.icu/blog/tag/dax/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../../"><img src="../../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../../#services">服务</a><a href="../../../#site-ipowerbi">作品</a><a href="../../../#about">关于</a><a href="../../../blog/" aria-current="page">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../../#services">服务</a>
+<a href="../../../#site-ipowerbi">作品</a>
+<a href="../../../#about">关于</a>
+<a href="../../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <section class="blog-hero">
+    <div class="blog-wrap">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="../../../">首页</a><span class="sep" aria-hidden="true">/</span>
+        <a href="../../">博客</a><span class="sep" aria-hidden="true">/</span>
+        <span>标签：DAX</span>
+      </nav>
+      <p class="blog-eyebrow">Tag<span>·</span>10 篇</p>
+      <h1 class="blog-title"><mark>DAX</mark> 实战笔记</h1>
+      <p class="blog-lead">DAX 实战笔记：度量值与筛选上下文、同比环比与 YTD、性能优化和 AI 写 DAX 的验收方法，附可直接复制的公式。</p>
+      <div class="blog-hero-meta">
+        <span>最近更新 2026.12.16</span>
+        <span class="dot" aria-hidden="true"></span>
+        <a href="../../">查看全部文章</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blog-list">
+    <div class="blog-wrap">
+      <div class="post-grid">
+<article class="post-card post-card--lead" data-tags="Power BI|Copilot|AI 分析|语义模型|DAX">
+  <a class="post-card-link" href="../../../blog/power-bi-copilot-review/">
+    <div class="post-card-media"><img src="../../../blog/power-bi-copilot-review/cover.webp" alt="Power BI Copilot 实测：能替你做多少分析？" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-12-16">2026.12.16</time><span class="sep" aria-hidden="true"></span><span>9 分钟</span></p>
+      <h2 class="post-card-title">Power BI Copilot 实测：能替你做多少分析？</h2>
+      <p class="post-card-desc">Copilot 能查数、写摘要、搭报表页草稿，前提是语义模型干净。哪些能用、哪些要人兜底，一次讲清。</p>
+      <ul class="post-tags"><li>Power BI</li><li>Copilot</li><li>AI 分析</li><li>语义模型</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|Tableau|迁移|DAX|数据可视化">
+  <a class="post-card-link" href="../../../blog/tableau-to-power-bi-migration/">
+    <div class="post-card-media"><img src="../../../blog/tableau-to-power-bi-migration/cover.webp" alt="从 Tableau 迁到 Power BI：对照表与真实成本" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-12-15">2026.12.15</time><span class="sep" aria-hidden="true"></span><span>12 分钟</span></p>
+      <h2 class="post-card-title">从 Tableau 迁到 Power BI：对照表与真实成本</h2>
+      <p class="post-card-desc">Tableau 搬 Power BI 不是格式转换。LOD、表计算、交互都要重写，先看对照表再算人力账。</p>
+      <ul class="post-tags"><li>Power BI</li><li>Tableau</li><li>迁移</li><li>DAX</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|DAX|日期表|时间智能">
+  <a class="post-card-link" href="../../../blog/power-bi-date-table-guide/">
+    <div class="post-card-media"><img src="../../../blog/power-bi-date-table-guide/cover.webp" alt="Power BI 日期表怎么建：三种建法对照与踩坑清单" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-12-10">2026.12.10</time><span class="sep" aria-hidden="true"></span><span>12 分钟</span></p>
+      <h2 class="post-card-title">Power BI 日期表怎么建：三种建法对照与踩坑清单</h2>
+      <p class="post-card-desc">日期表是时间智能的地基。三种建法怎么选、标记日期表何时必要、财年与周编号的坑，一篇讲清。</p>
+      <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>日期表</li><li>时间智能</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|DAX|筛选上下文|数据分析">
+  <a class="post-card-link" href="../../../blog/dax-filter-context-examples/">
+    <div class="post-card-media"><img src="../../../blog/dax-filter-context-examples/cover.webp" alt="DAX 筛选上下文：5 个例子讲透计算逻辑" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-12-09">2026.12.09</time><span class="sep" aria-hidden="true"></span><span>10 分钟</span></p>
+      <h2 class="post-card-title">DAX 筛选上下文：5 个例子讲透计算逻辑</h2>
+      <p class="post-card-desc">度量值算错、占比不对、切片器失灵，多半是筛选上下文。5 个例子从行上下文讲到上下文转换。</p>
+      <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>筛选上下文</li><li>数据分析</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|Excel|DAX|Power Query">
+  <a class="post-card-link" href="../../../blog/excel-to-power-bi-migration/">
+    <div class="post-card-media"><img src="../../../blog/excel-to-power-bi-migration/cover.webp" alt="把 Excel 报表迁到 Power BI：迁移清单与避坑指南" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-24">2026.11.24</time><span class="sep" aria-hidden="true"></span><span>8 分钟</span></p>
+      <h2 class="post-card-title">把 Excel 报表迁到 Power BI：迁移清单与避坑指南</h2>
+      <p class="post-card-desc">先给结论：值得迁的是重复出报表那部分活，不是表格。附清单、公式翻译和 7 个要改的习惯。</p>
+      <ul class="post-tags"><li>Power BI</li><li>Excel</li><li>DAX</li><li>Power Query</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|DAX|时间智能|同比|环比">
+  <a class="post-card-link" href="../../../blog/dax-yoy-ytd-formulas/">
+    <div class="post-card-media"><img src="../../../blog/dax-yoy-ytd-formulas/cover.webp" alt="同比环比 YTD 在 DAX 里怎么写：一份可复制的公式模板" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-19">2026.11.19</time><span class="sep" aria-hidden="true"></span><span>9 分钟</span></p>
+      <h2 class="post-card-title">同比环比 YTD 在 DAX 里怎么写：一份可复制的公式模板</h2>
+      <p class="post-card-desc">同比环比算错，九成不是公式问题，是日期表。六套度量值模板，复制就能用。</p>
+      <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>时间智能</li><li>同比</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|RLS|行级权限|DAX|安全">
+  <a class="post-card-link" href="../../../blog/power-bi-row-level-security/">
+    <div class="post-card-media"><img src="../../../blog/power-bi-row-level-security/cover.webp" alt="Power BI 行级权限：静态角色与动态角色两套写法" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-18">2026.11.18</time><span class="sep" aria-hidden="true"></span><span>7 分钟</span></p>
+      <h2 class="post-card-title">Power BI 行级权限：静态角色与动态角色两套写法</h2>
+      <p class="post-card-desc">RLS 配错，泄露的不是报表，是数据。静态角色、动态角色两套写法与 6 个失效原因，一次讲清。</p>
+      <ul class="post-tags"><li>Power BI</li><li>RLS</li><li>行级权限</li><li>DAX</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|FinOps|云成本|Azure|DAX">
+  <a class="post-card-link" href="../../../blog/finops-power-bi-dashboard/">
+    <div class="post-card-media"><img src="../../../blog/finops-power-bi-dashboard/cover.webp" alt="FinOps 云成本分析看板：从原始账单到决策四层" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-17">2026.11.17</time><span class="sep" aria-hidden="true"></span><span>11 分钟</span></p>
+      <h2 class="post-card-title">FinOps 云成本分析看板：从原始账单到决策四层</h2>
+      <p class="post-card-desc">云成本看板不是账单复读机。账单、分摊、归属、决策四层，每层要什么数据、哪里最容易错，一次讲清。</p>
+      <ul class="post-tags"><li>Power BI</li><li>FinOps</li><li>云成本</li><li>Azure</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|DAX|性能优化|DAX Studio|VertiPaq">
+  <a class="post-card-link" href="../../../blog/dax-performance-optimization/">
+    <div class="post-card-media"><img src="../../../blog/dax-performance-optimization/cover.webp" alt="DAX 度量值跑得慢？先定位，再改这 6 处" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-17">2026.11.17</time><span class="sep" aria-hidden="true"></span><span>8 分钟</span></p>
+      <h2 class="post-card-title">DAX 度量值跑得慢？先定位，再改这 6 处</h2>
+      <p class="post-card-desc">DAX 慢，多半不是公式写法，是没定位。6 个技巧，每个给前后对比。</p>
+      <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>性能优化</li><li>DAX Studio</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|DAX|SQLBI|AI">
+  <a class="post-card-link" href="../../../blog/ai-dax-acceptance/">
+    <div class="post-card-media"><img src="../../../blog/ai-dax-acceptance/cover.webp" alt="AI 写 DAX 已经及格，难的是验收" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-11-07">2026.11.07</time><span class="sep" aria-hidden="true"></span><span>8 分钟</span></p>
+      <h2 class="post-card-title">AI 写 DAX 已经及格，难的是验收</h2>
+      <p class="post-card-desc">SQLBI 两周连发三条：模型基准、MCP 装库、AI 写作课，外加 Direct Lake 计算列。AI 写 DAX 已经及格，真正难的是验收——读得懂、装得对、出了问题兜得住。</p>
+      <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>SQLBI</li><li>AI</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+      </div>
+      <nav class="tag-dir" aria-label="相关标签">
+        <p class="tag-dir-title">相关标签</p>
+        <ul class="tag-dir-list"><li><a href="../power-bi/">Power BI<span class="n">35</span></a></li><li><a href="../time-intelligence/">时间智能<span class="n">2</span></a></li><li><a href="../semantic-model/">语义模型<span class="n">8</span></a></li><li><a href="../copilot/">Copilot<span class="n">5</span></a></li><li><a href="../power-query/">Power Query<span class="n">4</span></a></li><li><a href="../ai/">AI<span class="n">2</span></a></li></ul>
+      </nav>
+      <p class="tag-dir-back"><a href="../../">← 返回全部文章</a></p>
+    </div>
+  </section>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../../">首页</a>
+        <a href="../../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../../assets/stats.js" defer></script>
+</body>
+</html>
