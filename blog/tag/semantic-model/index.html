@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>语义模型 实战笔记（8 篇）· Jevon Zhu · Power BI 笔记</title>
+<title>语义模型 实战笔记（9 篇）· Jevon Zhu · Power BI 笔记</title>
 <meta name="description" content="语义模型设计笔记：星型模型、度量值分层、日期表、增量刷新、RLS 与模型治理。口径收在模型里，报表和 AI 才都算得对。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/tag/semantic-model/">
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/tag/semantic-model/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="语义模型 实战笔记（8 篇）· Jevon Zhu · Power BI 笔记">
+<meta property="og:title" content="语义模型 实战笔记（9 篇）· Jevon Zhu · Power BI 笔记">
 <meta property="og:description" content="语义模型设计笔记：星型模型、度量值分层、日期表、增量刷新、RLS 与模型治理。口径收在模型里，报表和 AI 才都算得对。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/tag/semantic-model/">
 <meta property="og:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="语义模型 实战笔记（8 篇）· Jevon Zhu · Power BI 笔记">
+<meta name="twitter:title" content="语义模型 实战笔记（9 篇）· Jevon Zhu · Power BI 笔记">
 <meta name="twitter:description" content="语义模型设计笔记：星型模型、度量值分层、日期表、增量刷新、RLS 与模型治理。口径收在模型里，报表和 AI 才都算得对。">
 <meta name="twitter:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -55,48 +55,54 @@
           {
             "@type": "ListItem",
             "position": 1,
+            "url": "https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/",
+            "name": "AI 问数有四条入口，能不能问对全看语义模型"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
             "url": "https://ipowerbi.icu/blog/self-service-bi-myth/",
             "name": "自助 BI 是个伪命题：为什么业务自己做报表最后都回到 IT"
           },
           {
             "@type": "ListItem",
-            "position": 2,
+            "position": 3,
             "url": "https://ipowerbi.icu/blog/power-bi-copilot-review/",
             "name": "Power BI Copilot 实测：能替你做多少分析？"
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 4,
             "url": "https://ipowerbi.icu/blog/fabric-five-updates-entry-foundation/",
             "name": "Fabric 五件事：入口在换，地基在搬"
           },
           {
             "@type": "ListItem",
-            "position": 4,
+            "position": 5,
             "url": "https://ipowerbi.icu/blog/power-bi-semantic-model-design/",
             "name": "Power BI 语义模型怎么建才不乱：星型模型落地清单"
           },
           {
             "@type": "ListItem",
-            "position": 5,
+            "position": 6,
             "url": "https://ipowerbi.icu/blog/fabric-ignite-2026-semantic-model/",
             "name": "五条 Ignite 更新：语义模型成了 AI 的入口"
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 7,
             "url": "https://ipowerbi.icu/blog/power-bi-project-maintenance-cost/",
             "name": "Power BI 项目真正的成本，不在开发，在维护"
           },
           {
             "@type": "ListItem",
-            "position": 7,
+            "position": 8,
             "url": "https://ipowerbi.icu/blog/ai-ask-data-semantic-model/",
             "name": "智能问数让 AI 直连数据库？我建议你别这么做"
           },
           {
             "@type": "ListItem",
-            "position": 8,
+            "position": 9,
             "url": "https://ipowerbi.icu/blog/semantic-model-open-both-ends/",
             "name": "语义模型两头被打开：这 5 条更新指向同一件事"
           }
@@ -160,11 +166,11 @@
         <a href="../../">博客</a><span class="sep" aria-hidden="true">/</span>
         <span>标签：语义模型</span>
       </nav>
-      <p class="blog-eyebrow">Tag<span>·</span>8 篇</p>
+      <p class="blog-eyebrow">Tag<span>·</span>9 篇</p>
       <h1 class="blog-title"><mark>语义模型</mark>实战笔记</h1>
       <p class="blog-lead">语义模型设计笔记：星型模型、度量值分层、日期表、增量刷新、RLS 与模型治理。口径收在模型里，报表和 AI 才都算得对。</p>
       <div class="blog-hero-meta">
-        <span>最近更新 2026.12.17</span>
+        <span>最近更新 2026.12.19</span>
         <span class="dot" aria-hidden="true"></span>
         <a href="../../">查看全部文章</a>
       </div>
@@ -174,7 +180,19 @@
   <section class="blog-list">
     <div class="blog-wrap">
       <div class="post-grid">
-<article class="post-card post-card--lead" data-tags="Power BI|自助 BI|语义模型|数据治理|BI 咨询">
+<article class="post-card post-card--lead" data-tags="Power BI|语义模型|Microsoft Fabric|Copilot|Direct Lake">
+  <a class="post-card-link" href="../../../blog/semantic-model-ai-readiness-four-ways/">
+    <div class="post-card-media"><img src="../../../blog/semantic-model-ai-readiness-four-ways/cover.webp" alt="AI 问数有四条入口，能不能问对全看语义模型" loading="lazy" decoding="async"></div>
+    <div class="post-card-body">
+      <p class="post-card-meta"><time datetime="2026-12-19">2026.12.19</time><span class="sep" aria-hidden="true"></span><span>11 分钟</span></p>
+      <h2 class="post-card-title">AI 问数有四条入口，能不能问对全看语义模型</h2>
+      <p class="post-card-desc">微软一次给出四个 AI 问数入口，都通向同一个语义模型。入口变多不稀奇，稀奇的是模型里的名字、关系、权限没理顺时，入口越多，错答案传得越快。</p>
+      <ul class="post-tags"><li>Power BI</li><li>语义模型</li><li>Microsoft Fabric</li><li>Copilot</li></ul>
+      <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+<article class="post-card" data-tags="Power BI|自助 BI|语义模型|数据治理|BI 咨询">
   <a class="post-card-link" href="../../../blog/self-service-bi-myth/">
     <div class="post-card-media"><img src="../../../blog/self-service-bi-myth/cover.webp" alt="自助 BI 是个伪命题：为什么业务自己做报表最后都回到 IT" loading="lazy" decoding="async"></div>
     <div class="post-card-body">
@@ -273,7 +291,7 @@
       </div>
       <nav class="tag-dir" aria-label="相关标签">
         <p class="tag-dir-title">相关标签</p>
-        <ul class="tag-dir-list"><li><a href="../power-bi/">Power BI<span class="n">35</span></a></li><li><a href="../microsoft-fabric/">Microsoft Fabric<span class="n">7</span></a></li><li><a href="../copilot/">Copilot<span class="n">5</span></a></li><li><a href="../dax/">DAX<span class="n">10</span></a></li><li><a href="../onelake/">OneLake<span class="n">4</span></a></li><li><a href="../bi-consulting/">BI 咨询<span class="n">2</span></a></li></ul>
+        <ul class="tag-dir-list"><li><a href="../power-bi/">Power BI<span class="n">36</span></a></li><li><a href="../microsoft-fabric/">Microsoft Fabric<span class="n">8</span></a></li><li><a href="../copilot/">Copilot<span class="n">6</span></a></li><li><a href="../direct-lake/">Direct Lake<span class="n">3</span></a></li><li><a href="../dax/">DAX<span class="n">10</span></a></li><li><a href="../onelake/">OneLake<span class="n">4</span></a></li></ul>
       </nav>
       <p class="tag-dir-back"><a href="../../">← 返回全部文章</a></p>
     </div>

@@ -34,8 +34,9 @@
     "powerbi-ai-task-unit",
     "sap-bw-powerbi-connection",
     "self-service-bi-myth",
+    "semantic-model-ai-readiness-four-ways",
     "semantic-model-open-both-ends",
     "tableau-to-power-bi-migration"
   ],
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
 }

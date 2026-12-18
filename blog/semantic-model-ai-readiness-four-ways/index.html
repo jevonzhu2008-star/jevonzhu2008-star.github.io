@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI 语义模型：AI 问数的地基 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="微软给出四个 AI 问数入口，都吃同一个 Power BI 语义模型。本文结合 AI readiness 清单、OAP 正式可用、Direct Lake 空行与数据仓库调优，讲清入口扩张之前地基要补什么。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BI 语义模型：AI 问数的地基 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="微软给出四个 AI 问数入口，都吃同一个 Power BI 语义模型。本文结合 AI readiness 清单、OAP 正式可用、Direct Lake 空行与数据仓库调优，讲清入口扩张之前地基要补什么。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/cover.webp">
+<meta property="og:image:alt" content="AI 问数有四条入口，能不能问对全看语义模型">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:author" content="Jevon Zhu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI 语义模型：AI 问数的地基 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="微软给出四个 AI 问数入口，都吃同一个 Power BI 语义模型。本文结合 AI readiness 清单、OAP 正式可用、Direct Lake 空行与数据仓库调优，讲清入口扩张之前地基要补什么。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/cover.webp">
+<meta name="twitter:image:alt" content="AI 问数有四条入口，能不能问对全看语义模型">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/#article",
+      "headline": "Power BI 语义模型：AI 问数的地基",
+      "description": "微软给出四个 AI 问数入口，都吃同一个 Power BI 语义模型。本文结合 AI readiness 清单、OAP 正式可用、Direct Lake 空行与数据仓库调优，讲清入口扩张之前地基要补什么。",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/cover.webp",
+      "keywords": "Power BI 语义模型、Power BI、语义模型、Microsoft Fabric、Copilot、Direct Lake",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/"
+      },
+      "wordCount": 4547
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI 问数有四条入口，能不能问对全看语义模型",
+          "item": "https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>AI 问数有四条入口，能不能问对全看语义模型</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-19">2026 年 12 月 19 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>11 分钟读完</span>
+        </p>
+        <h1 class="article-title">AI 问数有四条入口，能不能问对全看语义模型</h1>
+        <p class="article-lead">微软一次给出四个 AI 问数入口，都通向同一个语义模型。入口变多不稀奇，稀奇的是模型里的名字、关系、权限没理顺时，入口越多，错答案传得越快。</p>
+        <ul class="post-tags"><li><a href="../../blog/tag/power-bi/">Power BI</a></li><li><a href="../../blog/tag/semantic-model/">语义模型</a></li><li><a href="../../blog/tag/microsoft-fabric/">Microsoft Fabric</a></li><li><a href="../../blog/tag/copilot/">Copilot</a></li><li><a href="../../blog/tag/direct-lake/">Direct Lake</a></li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="AI 问数有四条入口，能不能问对全看语义模型" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>语义模型正在从「报表背后的东西」变成「AI 面前的那层东西」。微软 Fabric 团队 12 月中旬连发两篇，把 Power BI 语义模型放到了自然语言问数的正中间——它带的不只是数据，还有度量值、关系、描述和权限规则。同一时期，Power BI 博客宣布工作区出站访问保护（OAP）正式可用，SQLBI 拆了 Direct Lake 空行的坑，Fabric 数据仓库的系列文章写了怎么按层调性能。</p>
+<p>五条消息看起来分散，合起来说的是同一件事：<strong>入口和边界在扩，地基还是那几样。</strong></p>
+<h2 id="入口在变多-四条路通向同一个模型">入口在变多：四条路通向同一个模型</h2>
+<p>微软 Fabric 博客 12 月 15 日的文章列了四条把语义模型接进对话式体验的路：Microsoft 365 Copilot、Fabric data agent、Copilot in Power BI、Fabric IQ MCP server。四条共享同一套底座，区别在于服务谁、接在哪里。</p>
+<p>官方举的例子很具体：「上个季度营收怎么变的？」要答对，不只是找到营收列。系统得知道哪个度量值定义了营收、哪个日历定义了「上个季度」、数据和产品及地区怎么关联、提问的人能看到什么。</p>
+<p>这些正是语义模型装的东西。度量值、关系、描述、安全规则，集中在一个可复用的业务层里。</p>
+<p>两条路原文展开了。Microsoft 365 Copilot Chat 可以在用户已经在用的对话里找到相关 Power BI 内容，用底层语义模型回答，而且沿用用户现有的访问权限——不会把租户里所有模型向所有人开放。Fabric data agent 适合圈定范围的场景，比如一个专做销售业绩的 agent：它连语义模型和其他受支持的 Fabric 数据源，用模型元数据和配置好的指令理解问题，生成 DAX 查询、执行，再用自然语言给出结果。团队可以调指令、改示例查询、测试后再发布。</p>
+<p>入口数量不是重点。重点是四个入口吃的是同一个语义模型。模型质量被放大的次数，跟着入口数量一起涨。</p>
+<h2 id="入口开得越顺-模型的毛病暴露得越快">入口开得越顺，模型的毛病暴露得越快</h2>
+<p>Fabric 博客 12 月 16 日的文章，讲的是作者在客户项目里的观察：语义模型没准备好就开 Copilot 的团队，经常得到前后不一致的答案，用户很快就会不再信任结果。</p>
+<p>原因不难理解。报告作者在设计时做一次的选择，在对话里每问一次都要重新解一次：哪个度量值定义 revenue、哪个日历定义「上个季度」、「client」和「account」是不是同一个东西。</p>
+<p>名字是第一道关。一个人看不懂的表名、列名、度量值，Copilot 也看不懂。把 CustNo 改成 Customer Number，有人问客户的时候 Copilot 才有个清楚的对应。</p>
+<p>答错的时候，人很容易想去加更多 AI 指令。微软的建议相反：先在语义模型里解决。额外的指令纠正不了错误的关系，也纠正不了不合适的聚合。</p>
+<p>文章给出的顺序是：模型结构，然后业务含义（命名、描述、同义词），最后才是 AI 专用设置，每一阶段都拿真实用户问题测。清单里有几条值得抄下来：星型模型、显式度量值、可读且唯一的命名、表和列和度量值的描述与同义词；AI data schema 只留业务相关字段，把键、排序辅助列、ETL 列排除；Verified answers 把可信视觉对象绑到常见触发短语上；上线前用真实问题对照已验证的结果做测试和审批。</p>
+<p>这份清单里没有一条是新东西，全是建模规范本来就该做的事。AI 没有发明新的建模标准，它只是把旧标准变成了一票否决。以前列名难懂，业务忍一忍就过去了；现在 Copilot 会直接答错。</p>
+<img alt="入口开得越顺，模型的毛病暴露得越快" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="模型往外连得越远-边界越要收紧">模型往外连得越远，边界越要收紧</h2>
+<p>语义模型既然要服务更多入口，它连出去的口子就得管。Power BI 博客 11 月 24 日宣布，工作区出站访问保护（OAP）对 Power BI 语义模型和交互式报表正式可用。</p>
+<p>OAP 给工作区管理员两个开关：限制语义模型能访问哪些数据源，限制交互式报表能查询其他工作区里的哪些语义模型。</p>
+<p>默认规则是：报表总能查询自己工作区的模型。跨工作区，报表所在工作区的管理员要加一条 Power BI Semantic Model 例外。注意，例外按工作区生效，不针对单份报表。两个方向也各管各的——在报表工作区允许报表连模型，不等于在模型工作区允许模型连数据源。</p>
+<p>有两个特例原文专门点了。第一，同工作区里的 lakehouse 或 warehouse 也可能需要例外，因为 SQL 和 ADLS Gen2 连接即使目的地在同一个工作区，也算外部连接。第二，OAP 只管到语义模型的连接，管不了浏览器里发出的请求，比如 ImageURL 或自定义视觉对象——那得靠防火墙和本地网络的其他控制。</p>
+<p>我做过的一个 FinOps 看板，27 个业务单元、28 个 RLS 角色。RLS 管的是「谁能看到哪些行」，OAP 管的是「模型能出去拿什么、报表能进来连谁」。AI 入口一多，模型还会被 data agent 或 MCP server 调起来，边界就从建模问题变成了配置问题。例外按工作区生效，意味着工作区怎么划分，直接决定权限好不好管。</p>
+<h2 id="再往下看一层-direct-lake-里的空白行">再往下看一层：Direct Lake 里的空白行</h2>
+<p>入口和边界都在语义模型这一层，模型下面的地基是湖。SQLBI 12 月 14 日的文章拆了 Direct Lake 的一个坑。</p>
+<p>在 Direct Lake 里，关系一端（one-side）的列，VALUES 会包含空白行——即使事实表里每个键都能匹配上。它会出现在 slicer 里，但带销售度量值的矩阵看不到它。</p>
+<p>打开「Assume referential integrity」能把空白行从 VALUES 和 slicer 里清掉，可它在 Direct Lake 里的行为和 DirectQuery 不一样。它不做 INNER JOIN，也不隐藏事实表里没匹配上的行：矩阵里没匹配的行照样显示为空白，只是用户在 slicer 里选不到空白了。</p>
+<p>根子在 OneLake 不强制关系完整性。Direct Lake 的 framing 只拷贝指向 Delta 表当前版本的元数据指针，不拷数据，也不校验键。所以湖里就算有重复键，或者一端有空白键（Import 模式下是不允许的），framing 照样成功。第一个用到这条关系的查询才会失败，不用这条关系的查询还能继续跑。更麻烦的是「Keep your Direct Lake data up to date」可以在湖里数据变化后几秒内重新 framing，报表可能没经过显式刷新就变了，或者突然开始报错。</p>
+<p>修法原文给了：在维度里加一个 Unknown member。</p>
+<p>Import 模式在刷新时会校验关系键，Direct Lake 把这步省了，换来的是速度和不复制数据——代价是校验责任挪给了建模的人和湖里的数据管道。这个坑和 AI 问数是一条线上的：关系不干净，DAX 查出来的空行或报错，会原样出现在 Copilot 的答案里。</p>
+<img alt="再往下看一层：Direct Lake 里的空白行" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="湖仓底座-先量-再调">湖仓底座：先量，再调</h2>
+<p>离 AI 最远的一条是 Fabric 数据仓库的 medallion 系列第五篇（11 月 23 日）。它讲的是怎么定位性能问题。</p>
+<p>核心观点一句话：先测量，再调真正慢的那一层。慢看板不一定是 Gold 层的错。原因可能是刷新后还没热起来的缓存、Silver 里超大的字符串列，或者 Bronze 加载产生的成千上万个小文件。</p>
+<p>Fabric Data Warehouse 默认管理缓存、统计信息、compaction 和 V-Order，不用像传统数仓那样管索引和分布。调优因此从准确的测量开始。</p>
+<p>每个仓库和 SQL analytics endpoint 都有 queryinsights 架构下的视图，保留 30 天历史。exec_requests_history 看单条查询，long_running_queries 和 frequently_run_queries 找反复出现的模式，sql_pool_insights 看仓库资源压力。原文提醒：不要用第一次运行判断查询慢不慢——第一次可能要从 OneLake 载入缓存、创建统计信息或恢复计算资源。看 data_scanned_remote_storage_mb 列：非零说明查到了 OneLake，零说明完全由缓存提供。</p>
+<p>操作上有三件事：给 pipeline 语句按层打标签，才能分开筛 Bronze 加载、Silver 转换和 Gold 刷新；比较重复运行而不是首次运行；很多查询一起变慢时去看 sql_pool_insights，那是池的压力，和单条写坏了的查询不是一回事。各层的杠杆也不同：Bronze 看摄入方式，从 ADLS 加载用 COPY INTO，文件控制在 100 MB 到 1 GB；Silver 看数据类型和统计信息；Gold 看表布局和查询形态。原文的说法很直：没看过 query insights，你就是在猜。</p>
+<p>这条看起来离 AI 最远，其实是同一栋楼的最底层。Direct Lake 直接读 OneLake 里的 Delta 表，数据在 Bronze、Silver、Gold 里的形状决定模型查得有多快。缓存冷启动、小文件、超大字符串列，最后都会表现成「AI 答得慢」。</p>
+<img alt="湖仓底座：先量，再调" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="横向比较-五条放在一起看">横向比较：五条放在一起看</h2>
+<p>三条来自微软官方博客，一条来自 SQLBI，一条来自 Fabric 数仓系列。时间从 11 月下旬排到 12 月中旬。覆盖的东西不一样，主角却是同一个：语义模型和它下面的数据层。AI 在这里是新来的消费端，不是新地基。</p>
+<p>没有哪条直接否定另一条，但有几处张力值得看见。</p>
+<p>官方在增加入口——四条路通向同一个模型。工程师侧的观察却在说：模型没准备好就开 Copilot，用户很快就不信了。入口越多，对模型质量的放大越明显。</p>
+<p>OAP 给治理加了新开关，它自己也划了边界：管得到报表到模型的连接，管不到浏览器里发出的请求。别把它当成万能门锁。</p>
+<p>Direct Lake 用 framing 不校验键换来了轻和快，代价是校验责任被挪到别处，而这个别处就是建模的人和湖里的管道。性能那篇讲的是同一个逻辑：默认交给引擎，但调优要先量再动手，别凭感觉。</p>
+<p>单看每一条，是功能更新或技巧。合起来看，语义模型的位置变了：从报表的中间层，变成 AI 的业务层、治理的执行点、湖仓的上层。它的质量不再只决定报表好不好看，而是决定答案对不对、权限守不守、性能稳不稳。</p>
+<h2 id="我的判断">我的判断</h2>
+<p>值得跟，但现在动手的重点不是接 AI，是把地基补上。</p>
+<p><strong>语义模型 AI readiness：必做。</strong> 不管上不上 Copilot，星型模型、显式度量值、可读命名、描述和同义词、AI data schema 清理，这些都该做。它们是建模债，Copilot 只是让债主上门得更快。做完拿真实问题测一轮，看错几个、错在哪。</p>
+<p><strong>Direct Lake 空白行：必查。</strong> 用 Direct Lake 的模型，先去湖里检查键有没有重复、一端有没有空白键，维度里补 Unknown member。别等业务在 slicer 里点出一个空白再来查。</p>
+<p><strong>OAP：可选，建议评估。</strong> 多工作区、多团队、报表要对外发布的租户值得开。先把工作区边界画清楚，再配例外——例外按工作区生效，划得乱，治理就乱。</p>
+<p><strong>数仓调优：按需。</strong> 慢的时候先看 query insights，给 pipeline 按层打标签，再决定调 Bronze、Silver 还是 Gold。</p>
+<p><strong>四条 AI 入口：按场景。</strong> 已经在用 Microsoft 365 Copilot 的组织走第一条，需要圈定业务域的团队考虑 Fabric data agent。先把模型准备好再开。</p>
+<p>需要梳理语义模型或做上线前体检，可以看<a href="../../#services">咨询服务</a>；更多建模和 AI 分析的文章在<a href="../../blog/">博客</a>；想直接聊你的场景，<a href="../../#contact">联系我</a>。</p>
+<p>AI 问数没有让建模变得不重要。恰恰相反，它把建模里那些以前没人较真的细节，变成了每天的答案。</p>
+<img alt="我的判断" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#入口在变多-四条路通向同一个模型">入口在变多：四条路通向同一个模型</a></li><li><a href="#入口开得越顺-模型的毛病暴露得越快">入口开得越顺，模型的毛病暴露得越快</a></li><li><a href="#模型往外连得越远-边界越要收紧">模型往外连得越远，边界越要收紧</a></li><li><a href="#再往下看一层-direct-lake-里的空白行">再往下看一层：Direct Lake 里的空白行</a></li><li><a href="#湖仓底座-先量-再调">湖仓底座：先量，再调</a></li><li><a href="#横向比较-五条放在一起看">横向比较：五条放在一起看</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/semantic-model-open-both-ends/"><strong>语义模型两头被打开：这 5 条更新指向同一件事</strong><span class="related-meta">2026 年 11 月 12 日 · 11 分钟</span></a></li>
+          <li><a href="../../blog/fabric-five-updates-entry-foundation/"><strong>Fabric 五件事：入口在换，地基在搬</strong><span class="related-meta">2026 年 12 月 5 日 · 8 分钟</span></a></li>
+          <li><a href="../../blog/power-bi-directquery-storage-mode/"><strong>Power BI DirectQuery 区别：三种模式对比</strong><span class="related-meta">2026 年 12 月 7 日 · 10 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/bi-project-requirements-failure/"><span class="dir">← 上一篇</span><strong>90% 的 BI 项目死在需求阶段，问题出在三件事</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>
