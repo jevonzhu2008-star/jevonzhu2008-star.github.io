@@ -44,13 +44,13 @@
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/tag/power-bi/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -97,6 +97,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ipowerbi.icu/blog/tag/bi-consulting/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ipowerbi.icu/blog/tag/direct-lake/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -105,12 +111,6 @@
   <url>
     <loc>https://ipowerbi.icu/blog/tag/ai/</loc>
     <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ipowerbi.icu/blog/tag/bi-consulting/</loc>
-    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -139,6 +139,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ipowerbi.icu/blog/tag/tag-d281bf/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ipowerbi.icu/blog/tag/data-governance/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
@@ -155,6 +161,16 @@
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ipowerbi.icu/blog/dashboard-cockpit-design/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/dashboard-cockpit-design/cover.webp</image:loc>
+      <image:title>别再做满屏 KPI 卡片的驾驶舱了</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/</loc>

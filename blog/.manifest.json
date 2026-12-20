@@ -4,6 +4,7 @@
     "ai-dax-acceptance",
     "bi-project-requirements-failure",
     "chengdu-power-bi-data-sources",
+    "dashboard-cockpit-design",
     "dax-filter-context-examples",
     "dax-performance-optimization",
     "dax-yoy-ytd-formulas",
@@ -38,5 +39,5 @@
     "semantic-model-open-both-ends",
     "tableau-to-power-bi-migration"
   ],
-  "updated": "2026-12-19"
+  "updated": "2026-12-21"
 }
