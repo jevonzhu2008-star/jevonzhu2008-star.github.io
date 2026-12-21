@@ -1,6 +1,7 @@
 {
   "slugs": [
     "ai-ask-data-semantic-model",
+    "ai-bi-engineer-career",
     "ai-dax-acceptance",
     "bi-project-requirements-failure",
     "chengdu-power-bi-data-sources",
@@ -39,5 +40,5 @@
     "semantic-model-open-both-ends",
     "tableau-to-power-bi-migration"
   ],
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
 }

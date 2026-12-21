@@ -44,13 +44,13 @@
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/tag/power-bi/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -97,6 +97,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ipowerbi.icu/blog/tag/ai/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ipowerbi.icu/blog/tag/bi-consulting/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -105,12 +111,6 @@
   <url>
     <loc>https://ipowerbi.icu/blog/tag/direct-lake/</loc>
     <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ipowerbi.icu/blog/tag/ai/</loc>
-    <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -161,6 +161,22 @@
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ipowerbi.icu/blog/tag/tag-68fb7d/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ipowerbi.icu/blog/ai-bi-engineer-career/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/blog/ai-bi-engineer-career/cover.webp</image:loc>
+      <image:title>AI 会让 BI 工程师失业吗？我的判断</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ipowerbi.icu/blog/dashboard-cockpit-design/</loc>
