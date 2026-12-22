@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI 外包报价：5 个拆项和三档预算 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="Power BI 外包报价没有统一价，别按页面一口价谈。本文把报价拆成数据源、页面、权限、语义模型、维护五项，给出三档参考预算、一份可对照的报价单结构和四个常见坑，帮你判断一份报价是否合理。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/power-bi-outsourcing-quote/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/power-bi-outsourcing-quote/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-bi-outsourcing-quote/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BI 外包报价：5 个拆项和三档预算 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="Power BI 外包报价没有统一价，别按页面一口价谈。本文把报价拆成数据源、页面、权限、语义模型、维护五项，给出三档参考预算、一份可对照的报价单结构和四个常见坑，帮你判断一份报价是否合理。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-outsourcing-quote/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-outsourcing-quote/cover.webp">
+<meta property="og:image:alt" content="Power BI 报表外包怎么报价：拆解一份真实报价单">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:author" content="Jevon Zhu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI 外包报价：5 个拆项和三档预算 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="Power BI 外包报价没有统一价，别按页面一口价谈。本文把报价拆成数据源、页面、权限、语义模型、维护五项，给出三档参考预算、一份可对照的报价单结构和四个常见坑，帮你判断一份报价是否合理。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-outsourcing-quote/cover.webp">
+<meta name="twitter:image:alt" content="Power BI 报表外包怎么报价：拆解一份真实报价单">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/power-bi-outsourcing-quote/#article",
+      "headline": "Power BI 外包报价：5 个拆项和三档预算",
+      "description": "Power BI 外包报价没有统一价，别按页面一口价谈。本文把报价拆成数据源、页面、权限、语义模型、维护五项，给出三档参考预算、一份可对照的报价单结构和四个常见坑，帮你判断一份报价是否合理。",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/power-bi-outsourcing-quote/cover.webp",
+      "keywords": "Power BI 外包报价、Power BI、外包报价、报表开发、BI 咨询、报价单",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/power-bi-outsourcing-quote/"
+      },
+      "wordCount": 2747
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/power-bi-outsourcing-quote/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Power BI 报表外包怎么报价：拆解一份真实报价单",
+          "item": "https://ipowerbi.icu/blog/power-bi-outsourcing-quote/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>Power BI 报表外包怎么报价：拆解一份真实报价单</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-23">2026 年 12 月 23 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>7 分钟读完</span>
+        </p>
+        <h1 class="article-title">Power BI 报表外包怎么报价：拆解一份真实报价单</h1>
+        <p class="article-lead">Power BI 外包报价不是一口价。拆开数据源、页面、权限、模型、维护五项，给三档参考预算。</p>
+        <ul class="post-tags"><li><a href="../../blog/tag/power-bi/">Power BI</a></li><li>外包报价</li><li>报表开发</li><li><a href="../../blog/tag/bi-consulting/">BI 咨询</a></li><li>报价单</li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="Power BI 报表外包怎么报价：拆解一份真实报价单" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>先给结论：Power BI 外包报价不该是一口价。合理的报价单会把费用拆成五项——数据源接入、页面开发、权限、语义模型、交付后维护——每项写清数量和单价，最后才是合计。两份报价差三倍，往往不是谁更便宜，是范围根本不一样。先对齐范围，再比价格。</p>
+<h2 id="为什么-power-bi-外包报价不能按页面一口价">为什么 Power BI 外包报价不能按页面一口价</h2>
+<p>最常见的谈法：「一张报表页面多少钱？」这个问法方便，也最容易被坑。</p>
+<p>同样是五页报表，成本可能差三倍：</p>
+<ul>
+<li>数据在 Excel 里，还是分散在 ERP、CRM、财务系统三个库里；</li>
+<li>只有总部一个角色看，还是 27 个业务单元、28 个 RLS 角色各看各的；</li>
+<li>只要汇总页，还是每页都要钻到合同级明细；</li>
+<li>交付即结束，还是要管一年的数据刷新和口径调整。</li>
+</ul>
+<p>按页面报价，上面四项全被抹平了。接的人只能按最乐观的情况报，后面再一句「这个不在范围内」往上加。最后总价未必低，过程还很难看。</p>
+<p>所以报价单的第一页应该不是价格，是范围。范围写不出来，价格就没法谈。</p>
+<img alt="为什么 Power BI 外包报价不能按页面一口价" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="power-bi-外包报价的五个拆项">Power BI 外包报价的五个拆项</h2>
+<p>下面这份拆解按我做项目预算时的结构整理，数字是参考区间，不是某个客户的合同价。每一项都写清「算什么、为什么单列、报价时要问什么」。</p>
+<h3 id="1-数据源接入">1. 数据源接入</h3>
+<p><strong>做什么：</strong> 接几个源、什么类型（Excel/CSV、SQL Server、MySQL、Oracle、SAP BW、各类 SaaS API）、要不要建网关、有没有现成的清洗层。</p>
+<p><strong>为什么单列：</strong> 数据源是工作量波动最大的一项。一个干净的 SQL 视图和一套要自己写接口的 API，差的是几倍的人天。</p>
+<p><strong>注意什么：</strong> 让供应方在报价里写明「每个源的接入方式和预估人天」，并确认源系统的账号、权限、接口文档谁来提供。源数据质量问题严重、需要顺带清洗的，单独列为数据准备项，别塞进报表开发里。</p>
+<h3 id="2-页面开发">2. 页面开发</h3>
+<p><strong>做什么：</strong> 首页/导航、汇总页、分析页、明细页各几页，每页有多少视觉对象、是否需要书签、钻取、What-if 参数。</p>
+<p><strong>为什么单列：</strong> 一页信息密集的分析页，工作量可能是一页汇总卡片的 3 到 5 倍。只按页数算，等于默认它们一样。</p>
+<p><strong>注意什么：</strong> 报价单附页面清单，每页一句话写清「给谁看、回答什么决定」。页面数量在合同里封顶，超出走变更单。</p>
+<h3 id="3-权限">3. 权限</h3>
+<p><strong>做什么：</strong> 不设权限、按部门静态角色、动态 RLS（行级权限）、OLS（列级权限）、要不要外部共享和嵌入。</p>
+<p><strong>为什么单列：</strong> 权限是最容易被低估的一项。加角色不等于多加几行配置，还要设计权限表、写 DAX、逐角色测试。我之前做的 FinOps 看板，27 个业务单元、28 个 RLS 角色，光权限设计和验证就是独立的一块工作量。</p>
+<p><strong>注意什么：</strong> 报价时把角色数量和权限类型写死。动态 RLS 要写明由谁维护那张权限映射表，否则上线后每次人员变动都来找你。</p>
+<h3 id="4-语义模型与指标口径">4. 语义模型与指标口径</h3>
+<p><strong>做什么：</strong> 星型模型设计、表关系、日期表、度量值数量和复杂度（同比、环比、YTD、排名、累计）、口径确认。</p>
+<p><strong>为什么单列：</strong> 报表会改，模型错了要推倒重来。口径确认还要业务方参加，是一块跑不掉的时间。</p>
+<p><strong>注意什么：</strong> 报价单要求写明「包含多少个度量值、口径由谁签字确认」。度量值超过约定数量按变更算。模型设计规范可以看<a href="../../blog/">博客</a>里的方法文章。</p>
+<h3 id="5-交付后维护">5. 交付后维护</h3>
+<p><strong>做什么：</strong> 质保期、数据刷新监控、口径调整、小改动、用户答疑。</p>
+<p><strong>为什么单列：</strong> 交付不是终点。数据源改字段、业务改组织、有人要新加一列——这些都会发生。不含维护的报价，是把问题留到后面按小时计费。</p>
+<p><strong>注意什么：</strong> 明确质保期（常见 30 天）和质保范围；质保到期后，按年签维护包，或者按人天结算。</p>
+<img alt="Power BI 外包报价的五个拆项" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="三档预算区间和报价单结构">三档预算区间和报价单结构</h2>
+<p>下面是我做预算时会用的参考区间，不是行业调研数据，具体项目还要看数据底子和交付周期。按人天单价 1500-3000 元估算：</p>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>典型范围</th>
+<th>人天</th>
+<th>参考总价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>轻量</td>
+<td>1-2 个数据源，3-5 页，权限简单，单人使用</td>
+<td>5-10 人天</td>
+<td>1.5-3 万</td>
+</tr>
+<tr>
+<td>标准</td>
+<td>2-4 个数据源，5-10 页，静态或简单动态 RLS，多部门使用</td>
+<td>12-25 人天</td>
+<td>4-8 万</td>
+</tr>
+<tr>
+<td>复杂</td>
+<td>5 个以上数据源，10 页以上，动态 RLS、口径治理，含培训上线</td>
+<td>30 人天起</td>
+<td>10 万起</td>
+</tr>
+</tbody>
+</table>
+<p>维护一般按项目总价的 10%-20% 一年，也可以按人天单独结算。</p>
+<p>一份能看的报价单，至少要有这几块：</p>
+<table>
+<thead>
+<tr>
+<th>板块</th>
+<th>必须写清</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目范围</td>
+<td>数据源清单、页面清单、权限角色数、度量值数量</td>
+</tr>
+<tr>
+<td>交付物</td>
+<td>报表文件、模型文档、指标字典、培训场次</td>
+</tr>
+<tr>
+<td>费用明细</td>
+<td>按五项拆的人天和单价，合计</td>
+</tr>
+<tr>
+<td>不含内容</td>
+<td>数据治理、数据平台建设、许可证费用、范围外的变更</td>
+</tr>
+<tr>
+<td>付款节点</td>
+<td>预付、阶段验收、上线、质保结束</td>
+</tr>
+<tr>
+<td>验收标准</td>
+<td>每个页面和口径对着什么核对，由谁签字</td>
+</tr>
+</tbody>
+</table>
+<p>不含内容这一栏特别重要。把「不含」写清楚，比把「含」写漂亮更能看出供应方的经验。</p>
+<p>具体交付范围可以参考<a href="../../#services">服务</a>页，做过的类型在<a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/">案例</a>页有说明。</p>
+<img alt="三档预算区间和报价单结构" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="报价前该做的五个步骤">报价前该做的五个步骤</h2>
+<ol>
+<li><strong>先开一次需求会。</strong> 问清楚这张报表支持什么决定、谁每天用、现在怎么做的。直接发一个 Excel 让人填指标，通常填不回来。</li>
+<li><strong>盘数据源。</strong> 列出每个源的系统、表、账号、更新频率、负责人。数据拿不到，报价就是猜测。</li>
+<li><strong>做一个小样验证。</strong> 用真实数据做一页核心页面，验证连接和性能，再估剩下的人天。跳过这步的低价最危险。</li>
+<li><strong>拆项估人天。</strong> 按上面五项分别估，留 15%-20% 的缓冲。</li>
+<li><strong>写范围和变更规则。</strong> 范围外怎么报价、变更谁签字，在合同里说好。</li>
+</ol>
+<img alt="报价前该做的五个步骤" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="报价单里最常见的四个坑">报价单里最常见的四个坑</h2>
+<ul>
+<li><strong>只写总价，没有拆项。</strong> 相比价格时只能比数字，后面任何调整都没法谈。</li>
+<li><strong>范围写「按需」。</strong> 「按业务需要调整页面」等于没写，双方理解一定不同。</li>
+<li><strong>漏掉维护。</strong> 上线后数据刷新失败、口径要调，才发现没人管。</li>
+<li><strong>把数据治理算进报表报价。</strong> 源系统字段混乱、重复、缺失，那是数据治理项目，报表美化解决不了。</li>
+</ul>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>Power BI 外包报价一般多少钱？</strong></p>
+<p>轻量项目参考 1.5-3 万，标准项目 4-8 万，复杂项目 10 万起。实际价格取决于数据源、页面、权限、模型和维护五项，先让供应方拆项再比总价。</p>
+<p><strong>按人天还是按项目包干？</strong></p>
+<p>范围清楚、需求稳定，优先按项目包干，预算可控。需求没定型、探索性强的阶段，按人天更诚实。常见做法是前期需求探明按人天，开发阶段按项目包干。</p>
+<p><strong>为什么有的报价特别便宜？</strong></p>
+<p>要么范围写得窄，要么维护和权限没算进去，要么是拿你的项目练手。拿到低价报价先做一件事：逐项对照范围清单，看它漏了什么。</p>
+<p><strong>可以只买模型不做页面吗？</strong></p>
+<p>可以。语义模型和报表开发可以分开报价，但两部分最好由同一方做完，或者由模型方出指标文档。模型和页面分给两家、又没人管口径，后面扯皮最多。</p>
+<h2 id="我的判断">我的判断</h2>
+<p>预算在 3 万以下，别急着做「全公司报表平台」。挑一个业务单元、一个核心问题做透，再往外扩。范围小的项目更容易验收，也更容易看出合作方靠不靠谱。</p>
+<p>按项目包干还是按人天，看需求定没定：页面、数据源、角色数能写清楚，就包干；还在探索，就按人天，别硬压一口价。</p>
+<p>最后一句：报价单贵不贵，不看总价，看拆项。五项都写清楚、不含内容也写明白的那份，哪怕贵一点，通常也是后面最省心的那份。有具体场景拿不准，从<a href="../../#contact">联系</a>页发过来，我按这个框架帮你拆一遍。</p>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#为什么-power-bi-外包报价不能按页面一口价">为什么 Power BI 外包报价不能按页面一口价</a></li><li><a href="#power-bi-外包报价的五个拆项">Power BI 外包报价的五个拆项</a></li><li><a href="#三档预算区间和报价单结构">三档预算区间和报价单结构</a></li><li><a href="#报价前该做的五个步骤">报价前该做的五个步骤</a></li><li><a href="#报价单里最常见的四个坑">报价单里最常见的四个坑</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/dashboard-cockpit-design/"><strong>别再做满屏 KPI 卡片的驾驶舱了</strong><span class="related-meta">2026 年 12 月 21 日 · 6 分钟</span></a></li>
+          <li><a href="../../blog/bi-project-requirements-failure/"><strong>90% 的 BI 项目死在需求阶段，问题出在三件事</strong><span class="related-meta">2026 年 12 月 18 日 · 6 分钟</span></a></li>
+          <li><a href="../../blog/self-service-bi-myth/"><strong>自助 BI 是个伪命题：为什么业务自己做报表最后都回到 IT</strong><span class="related-meta">2026 年 12 月 17 日 · 7 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/ai-bi-engineer-career/"><span class="dir">← 上一篇</span><strong>AI 会让 BI 工程师失业吗？我的判断</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>

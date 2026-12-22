@@ -26,6 +26,7 @@
     "power-bi-gateway-troubleshooting",
     "power-bi-incremental-refresh",
     "power-bi-license-pro-ppu-fabric-capacity",
+    "power-bi-outsourcing-quote",
     "power-bi-paginated-reports-guide",
     "power-bi-project-maintenance-cost",
     "power-bi-publish-report-methods",
@@ -40,5 +41,5 @@
     "semantic-model-open-both-ends",
     "tableau-to-power-bi-migration"
   ],
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
 }
