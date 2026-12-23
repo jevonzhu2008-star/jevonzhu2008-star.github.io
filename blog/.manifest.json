@@ -19,6 +19,7 @@
     "finops-power-bi-dashboard",
     "get-data-redesign",
     "onelake-security-eventhouse-ga",
+    "power-bi-consultant-how-to-choose",
     "power-bi-consultant-skills-2026",
     "power-bi-copilot-review",
     "power-bi-date-table-guide",
@@ -41,5 +42,5 @@
     "semantic-model-open-both-ends",
     "tableau-to-power-bi-migration"
   ],
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }
