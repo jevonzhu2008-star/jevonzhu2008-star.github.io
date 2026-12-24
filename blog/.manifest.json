@@ -4,6 +4,7 @@
     "ai-bi-engineer-career",
     "ai-dax-acceptance",
     "bi-project-requirements-failure",
+    "chengdu-power-bi-corporate-training",
     "chengdu-power-bi-data-sources",
     "dashboard-cockpit-design",
     "dax-filter-context-examples",
@@ -42,5 +43,5 @@
     "semantic-model-open-both-ends",
     "tableau-to-power-bi-migration"
   ],
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
 }
