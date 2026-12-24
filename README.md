@@ -21,6 +21,8 @@
 
 ```
 index.html            页面结构（文案、链接都在这里）
+power-bi-consultant/  通用服务页：Power BI 顾问 / 专家 / 开发者分别指什么、服务清单、FAQ（全国可远程）
+power-bi-report-development/  报表制作页：能做哪些报表、流程与周期、报价三档、交付物、FAQ
 chengdu-power-bi-consultant/  面向「成都 Power BI 顾问」搜索词的落地页（服务、合作方式、FAQ、结构化数据）
 llms.txt              给大模型 / AI 搜索的站点摘要（llmstxt.org 格式），含关键事实、主要页面与联系方式
 llms-full.txt         完整站点文本（身份、服务、方法、FAQ、全部文章清单），供 AI 直接引用
@@ -30,10 +32,11 @@ blog/index.html       文章列表，按标签筛选
 blog/<slug>/          单篇文章，图片已转 WebP
 404.html              GitHub Pages 的 404 页，与首页同一套视觉
 robots.txt            允许所有搜索引擎与 AI 爬虫抓取（显式列出 OpenAI / Anthropic / Perplexity / 豆包 / 百度等），并指向 sitemap
-sitemap.xml           站点地图（首页 + 成都 Power BI 顾问 + 作品集 + 博客全部文章）
+sitemap.xml           站点地图（首页 + 三个落地页 + 作品集 + 博客全部文章）
 ca8fb82aa608eb6566678430c4a768a8.txt   IndexNow 密钥，Bing 主动推送验证用
 scripts/indexnow.ps1  上线后把 URL 推给 Bing / Yandex
 assets/site.css       全部样式
+assets/lp.css         三个落地页共用的结构样式（.lp-*，依赖 site.css 的变量与导航/联系区）
 assets/blog.css       博客与首页「最近写的」样式
 assets/site.js        入场动画、导航高亮、移动端菜单、宣传片播放
 assets/blog.js        博客的标签筛选、目录跟随、阅读进度
@@ -156,7 +159,11 @@ npx wrangler deploy
 
 - `robots.txt` 用 `*` 放行全部抓取，并显式列出 OpenAI（OAI-SearchBot / ChatGPT-User / GPTBot）、Anthropic（ClaudeBot / Claude-SearchBot / Claude-User）、Perplexity、Google/Bing、Apple、字节（Bytespider）、百度、搜狗、神马、360 等爬虫，统一 `Allow: /`。
 - `llms.txt` 是站点摘要（关键事实、主要页面、服务、联系方式）；`llms-full.txt` 是完整文本，适合被整段引用。文章清单和篇数由 `sync_site.py` 自动同步。
-- `chengdu-power-bi-consultant/` 是「成都 Power BI 顾问」这个词的专用落地页：一句话定义、事实表、服务与交付物、合作方式、可核验作品、FAQ（`FAQPage`）和 `ProfessionalService`（地址、坐标、电话、服务区域、服务目录）。首页首屏、页脚和所有博客页脚都链到它。
+- 三个落地页共用 `assets/lp.css`，各自带 `FAQPage` + `BreadcrumbList` + `Service`/`ProfessionalService`：
+  - `power-bi-consultant/` — 通用词「Power BI 顾问 / 专家 / 开发者」，含四个角色的区别解释、服务清单、FAQ；首页首屏与所有博客页脚链到它。
+  - `power-bi-report-development/` — 「Power BI 报表制作 / 报表开发 / 外包」，含六类报表、流程周期、三档报价区间、交付物清单。
+  - `chengdu-power-bi-consultant/` — 「成都 Power BI 顾问」，含本地合作方式与地址坐标。
+- 首页标题用「Power BI 顾问 · 报表制作专家 Jevon Zhu｜成都 · 全国可远程」，覆盖不带城市的模糊词；服务区的 6 项在不同页面用同一套口径描述。
 - 首页与博客里的事实（电话、微信、地址、年限、作品数）要和落地页保持一致；改一处时一起改。博客正文里的 `/portfolio/` 链接统一改写到作品集地址，不再产生 404。
 
 剩下的是在各站长平台登记，都要用你自己的账号，做一次即可：

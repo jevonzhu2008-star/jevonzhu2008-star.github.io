@@ -33,6 +33,28 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ipowerbi.icu/power-bi-consultant/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/assets/og-cover.jpg</image:loc>
+      <image:title>Power BI 顾问与专家 Jevon Zhu</image:title>
+      <image:caption>Power BI 顾问、报表制作专家与开发者：服务、角色区别与常见问题</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://ipowerbi.icu/power-bi-report-development/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ipowerbi.icu/assets/og-cover.jpg</image:loc>
+      <image:title>Power BI 报表制作与开发</image:title>
+      <image:caption>Power BI 报表制作与开发：流程、周期、报价与案例</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://ipowerbi.icu/chengdu-power-bi-consultant/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>

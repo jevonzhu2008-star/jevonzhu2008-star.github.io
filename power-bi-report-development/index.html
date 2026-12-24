@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI 报表制作与开发｜周期、报价方式与公开案例 · Jevon Zhu</title>
+<meta name="description" content="Power BI 报表制作与开发：把 Excel、ERP、数据库和云账单做成有人用的 Power BI 报表。10 年经验，世界 500 强公司 BI 开发者。交付流程、报价三档、周期 2–4 周与公开案例一页说清；成都可线下，全国可远程。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="applicable-device" content="pc,mobile">
+<link rel="canonical" href="https://ipowerbi.icu/power-bi-report-development/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/power-bi-report-development/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/power-bi-report-development/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Power BI 报表制作与开发｜周期、报价方式与公开案例 · Jevon Zhu">
+<meta property="og:description" content="Power BI 报表制作与开发：交付流程、报价三档、周期 2–4 周与公开案例；成都可线下，全国可远程。">
+<meta property="og:url" content="https://ipowerbi.icu/power-bi-report-development/">
+<meta property="og:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Power BI 报表制作与开发">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BI 报表制作与开发｜周期、报价方式与公开案例 · Jevon Zhu">
+<meta name="twitter:description" content="Power BI 报表制作与开发：交付流程、报价三档、周期 2–4 周与公开案例；成都可线下，全国可远程。">
+<meta name="twitter:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<meta name="twitter:image:alt" content="Power BI 报表制作与开发">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ipowerbi.icu/#person",
+      "name": "Jevon Zhu",
+      "alternateName": ["朱惊宏", "人人都爱PowerBI"],
+      "jobTitle": "Power BI 顾问 · 开发者",
+      "description": "常驻成都的 Power BI 顾问与报表开发专家，10 年 Power BI 报表制作、语义模型与培训经验，世界 500 强公司 BI 开发者。",
+      "url": "https://ipowerbi.icu/",
+      "image": "https://ipowerbi.icu/assets/about-portrait-960.webp",
+      "telephone": "+86-18608138487",
+      "email": "zhujh1164@163.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "天府大道北段 18 号",
+        "addressLocality": "成都",
+        "addressRegion": "四川",
+        "addressCountry": "CN"
+      },
+      "knowsAbout": ["Power BI", "Power BI 报表制作", "DAX", "语义模型", "Microsoft Fabric", "Databricks", "SAP BW", "FinOps", "Power Query", "SQL", "数据可视化", "行级权限 RLS"],
+      "sameAs": [
+        "https://space.bilibili.com/510565383",
+        "https://github.com/jevonzhu2008-star",
+        "https://juejin.cn/user/269856677304026/posts",
+        "https://www.zhihu.com/people/jevon-91-87",
+        "https://ipowerbi.icu/AIA-PowerBI-Portfolio/",
+        "https://ipowerbi.mysxl.cn/"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://ipowerbi.icu/power-bi-report-development/#service",
+      "name": "Power BI 报表制作与开发",
+      "alternateName": ["Power BI 报表开发", "Power BI 报表外包", "Power BI 看板制作"],
+      "description": "Power BI 报表制作、报表开发与外包：经营分析看板、财务与 FinOps 云成本看板、销售与渠道分析、生产与运营监控、管理驾驶舱，以及 Excel / Tableau 报表迁移到 Power BI。",
+      "url": "https://ipowerbi.icu/power-bi-report-development/",
+      "image": "https://ipowerbi.icu/assets/og-cover.jpg",
+      "serviceType": ["Power BI 报表制作", "Power BI 报表开发", "Power BI 报表外包", "Power BI 看板制作", "Power BI 报表迁移"],
+      "provider": { "@id": "https://ipowerbi.icu/#person" },
+      "areaServed": [
+        { "@type": "Country", "name": "中国" },
+        { "@type": "City", "name": "成都" }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Power BI 报表制作服务",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "经营分析看板", "description": "销售、利润、渠道、客户等经营指标看板，支持钻取到明细。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "财务与 FinOps 云成本看板", "description": "云账单、资源标签和工单对齐到业务单元，预算 vs 实际、RI/SP 节省与 SLA 追踪。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "生产与运营监控看板", "description": "工厂与运维场景的实时或按日监控报表。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "管理驾驶舱", "description": "面向管理层的汇报型看板，一屏一结论。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Excel / Tableau 报表迁移 Power BI", "description": "现有 Excel 工作簿或 Tableau 工作簿迁移到 Power BI，保留口径并重做模型。" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "多部门带权限报表", "description": "行级权限（RLS）配置，同一张报表不同部门各看各的数据。" } }
+        ]
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ipowerbi.icu/power-bi-report-development/#webpage",
+      "url": "https://ipowerbi.icu/power-bi-report-development/",
+      "name": "Power BI 报表制作与开发｜周期、报价方式与公开案例 · Jevon Zhu",
+      "description": "Power BI 报表制作与开发：把 Excel、ERP、数据库和云账单做成有人用的 Power BI 报表。交付流程、报价三档、周期 2–4 周与公开案例。",
+      "isPartOf": { "@id": "https://ipowerbi.icu/#website" },
+      "about": { "@id": "https://ipowerbi.icu/power-bi-report-development/#service" },
+      "mainEntity": { "@id": "https://ipowerbi.icu/power-bi-report-development/#service" },
+      "breadcrumb": { "@id": "https://ipowerbi.icu/power-bi-report-development/#breadcrumb" },
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/power-bi-report-development/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ipowerbi.icu/" },
+        { "@type": "ListItem", "position": 2, "name": "Power BI 报表制作与开发", "item": "https://ipowerbi.icu/power-bi-report-development/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ipowerbi.icu/power-bi-report-development/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Power BI 报表制作多少钱？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "国内项目制常见按人天估算，参考单价 1500–3000 元/人天，按范围分三档：轻量（1–2 个数据源、3–5 页、权限简单）5–10 人天，约 1.5–3 万元；标准（2–4 个数据源、5–10 页、静态或简单动态 RLS、多部门使用）12–25 人天，约 4–8 万元；复杂（5 个以上数据源、10 页以上、动态 RLS、口径治理、含培训上线）30 人天起，10 万元起。维护一般按项目总价的 10%–20% 一年，或按人天单独结算。以上是参考区间，不是报价，具体以书面范围说明为准。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "做一套 Power BI 报表要多久？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "单一业务域的看板，数据源就绪后通常 2 到 4 周出第一版；跨系统、多业务单元的项目按数据链路长度算，常见是 6 到 10 周。排期主要看数据源的可用程度和需要对齐的部门数量。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Power BI 报表外包给个人还是公司？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "多团队、超大型实施或需要厂商背书时，咨询公司更合适；单业务域报表、语义模型、DAX 调优、内训或报表体检，找个人顾问通常更直接：需求到谁手里就是谁做，沟通链短，按段交付更灵活。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "已有 Excel 报表能改成 Power BI 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。常见做法是保留原有用 Excel 算出来的口径，把数据源接进 Power Query 和语义模型，再重做展示层；原来靠手工复制的环节改成自动刷新。Tableau 工作簿也可以迁移到 Power BI，逐页对照重建。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "报表做完了没人用怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "没人用通常不是报表不好看，而是上线前没确认谁用它做什么决定。常见的补救是先做一次使用情况检查，再和业务方重新确认指标和页面，或者直接做一次报表体检，把问题清单和改进顺序列出来。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "数据安全怎么保证？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "开工前把数据边界写进约定：用哪种访问方式、哪些字段需要脱敏、哪些人能看到结果。能在你的环境里做就在你的环境里做；需要带走样本时，只取脱敏后的部分。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "成都能上门吗？外地怎么合作？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "常驻成都，成都及周边可上门沟通、调研和培训；其他城市远程完成，按周演示，需求和验收通过视频会议。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么开始第一次沟通？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "加微信 DoctorJevon，或打电话 186 0813 8487、发邮件到 zhujh1164@163.com。先说清你手上是什么数据、想让谁拿它做什么决定，再谈排期和报价。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../assets/lp.css?v=20261224-1">
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav" id="nav">
+  <a class="wordmark" href="../"><img class="wordmark-avatar" src="../assets/avatar-96.png" srcset="../assets/avatar-192.png 2x" alt="" width="26" height="26">JEVON ZHU</a>
+  <nav class="nav-links" aria-label="页面导航">
+    <a href="#types">能做什么报表</a>
+    <a href="#process">流程与周期</a>
+    <a href="#price">报价</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+  <a class="nav-cta" href="#contact">联系</a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="打开菜单">
+    <span class="nav-toggle-bar" aria-hidden="true"></span>
+    <span class="nav-toggle-bar" aria-hidden="true"></span>
+  </button>
+  <div class="nav-drawer" id="nav-drawer">
+    <nav aria-label="移动端导航">
+      <a href="#types">能做什么报表</a>
+      <a href="#process">流程与周期</a>
+      <a href="#price">报价与预算</a>
+      <a href="#deliverables">交付物</a>
+      <a href="#proof">公开案例</a>
+      <a href="#faq">常见问题</a>
+      <a href="../power-bi-consultant/">Power BI 顾问</a>
+      <a href="../">首页</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="lp-hero">
+    <div class="wrap">
+      <nav class="lp-crumb" aria-label="面包屑">
+        <a href="../">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Power BI 报表制作与开发</span>
+      </nav>
+
+      <p class="lp-kicker">Power BI 报表制作 · 报表开发 · 外包</p>
+      <h1 class="lp-h1">Power BI 报表制作<br>与开发</h1>
+      <p class="lp-lead">把 Excel、ERP、数据库和云账单里的数据，做成有人用的 Power BI 报表。10 年经验，世界 500 强公司 BI 开发者；成都可线下，全国可远程。</p>
+      <div class="lp-actions">
+        <a class="btn" href="#contact">说说你的报表 <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">看 14 块公开看板</a>
+      </div>
+
+      <div class="lp-answer">
+        <h2>一句话认识</h2>
+        <p><strong>Power BI 报表制作（也叫 Power BI 报表开发、Power BI 外包）是把企业的数据源接入 Power BI，经过清洗和建模，做成可交互的看板与报表。</strong>Jevon Zhu 是常驻成都的 Power BI 顾问与报表开发专家，有 10 年 Power BI 报表制作经验，现为世界 500 强公司 BI 开发者。可以整套外包，也可以只做语义模型、报表迁移或性能优化，交付后一并培训使用者。</p>
+      </div>
+
+      <dl class="lp-facts">
+        <div><dt>做什么</dt><dd>报表制作与开发<small>看板、语义模型、DAX、权限、培训</small></dd></div>
+        <div><dt>从业经验</dt><dd>10 年 Power BI<small>世界 500 强公司 BI 开发者</small></dd></div>
+        <div><dt>首版周期</dt><dd>2–4 周<small>单一业务域，数据源就绪后</small></dd></div>
+        <div><dt>报价方式</dt><dd>按范围拆项<small>数据源、页面、权限、模型、维护五项</small></dd></div>
+        <div><dt>交付行业</dt><dd>6 个行业<small>消费品、电子制造、工厂、网络教育、金融、矿业</small></dd></div>
+        <div><dt>公开作品</dt><dd>14 块看板 · 18 集教程<small>另有 54 页长链分析演示</small></dd></div>
+        <div><dt>服务范围</dt><dd>成都可线下<small>全国可远程</small></dd></div>
+        <div><dt>联系</dt><dd><a href="tel:18608138487">186 0813 8487</a><small>微信 DoctorJevon</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="lp-section" id="types">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>能做什么样的<br>Power BI 报表</h2>
+        <p>下面六类是最常做的事。每一类都做过真实项目，交付后由业务团队自己日常使用。</p>
+      </div>
+      <ol class="lp-cards">
+        <li class="lp-card">
+          <span class="lp-card-no">01</span>
+          <h3>经营分析看板</h3>
+          <p>销售、利润、渠道、客户等经营指标，从汇总钻到明细；每月经营会直接拿它复盘。公开的 54 页长链分析演示就是一次销售洞察汇报。</p>
+          <p class="lp-deliver">适合：月度/季度经营会 · 常见 5–10 页</p>
+        </li>
+        <li class="lp-card">
+          <span class="lp-card-no">02</span>
+          <h3>财务与 FinOps 云成本看板</h3>
+          <p>云账单、资源标签和工单对齐到业务单元与服务，做预算 vs 实际、RI/SP 节省和 SLA 追踪。作品集里有四份完整模型。</p>
+          <p class="lp-deliver">适合：多云账号、财务月结 · 含成本归集口径</p>
+        </li>
+        <li class="lp-card">
+          <span class="lp-card-no">03</span>
+          <h3>生产与运营监控看板</h3>
+          <p>工厂、运维场景的按日或近实时监控：产量、设备、工单、异常。数据源多变时先做中转层，再做增量刷新控制负载。</p>
+          <p class="lp-deliver">适合：工厂、运维团队 · 支持大屏与移动端</p>
+        </li>
+        <li class="lp-card">
+          <span class="lp-card-no">04</span>
+          <h3>管理驾驶舱</h3>
+          <p>面向管理层的汇报型看板：一屏一结论，不堆满屏 KPI 卡片；按角色设计入口，手机、平板、会议室大屏都能直接打开。</p>
+          <p class="lp-deliver">适合：高管与事业部负责人 · 一页一个主题</p>
+        </li>
+        <li class="lp-card">
+          <span class="lp-card-no">05</span>
+          <h3>Excel / Tableau 报表迁移</h3>
+          <p>保留原有用 Excel 算出来的口径，把数据源接进 Power Query 和语义模型，再重做展示层；Tableau 工作簿逐页对照重建。</p>
+          <p class="lp-deliver">适合：手工 Excel 报表、Tableau 迁移 · 附对照表</p>
+        </li>
+        <li class="lp-card">
+          <span class="lp-card-no">06</span>
+          <h3>多部门带权限报表</h3>
+          <p>行级权限（RLS）写在语义模型里，同一张报表不同部门、不同角色各看各的数据；权限规则有文档，不靠口口相传。</p>
+          <p class="lp-deliver">适合：多业务单元共用一张报表 · 静态或动态 RLS</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-section" id="process">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>怎么做、要多久</h2>
+        <p>报表不是把数据画出来，而是让人愿意用它做决定。固定走四步，按周演示，交付后一并培训。</p>
+      </div>
+      <ol class="lp-steps">
+        <li>
+          <span class="lp-step-no">01 · 需求与口径</span>
+          <h3>先问清楚要做什么决定</h3>
+          <p>确认谁用这张报表、要回答什么问题，梳理数据源和指标口径，写成一页范围说明再开工。</p>
+          <p class="lp-cost"><strong>跳过这步：</strong>做出来的是好看的数据展示页，不是决策工具。</p>
+        </li>
+        <li>
+          <span class="lp-step-no">02 · 取数与建模</span>
+          <h3>把数据整理成能建模的样子</h3>
+          <p>梳理数据源、做增量抽取、按 ODS 到 ADS 分层，再按业务域搭星型语义模型。</p>
+          <p class="lp-cost"><strong>跳过这步：</strong>每次加需求都从源头重跑，改一个口径要一周。</p>
+        </li>
+        <li>
+          <span class="lp-step-no">03 · 制作与发布</span>
+          <h3>按周交付能用的一版</h3>
+          <p>先出能看的第一版，每周演示、按反馈迭代；确认后配置刷新、发布与权限。</p>
+          <p class="lp-cost"><strong>周期：</strong>单一业务域 2–4 周出第一版；跨系统项目常见 6–10 周。</p>
+        </li>
+        <li>
+          <span class="lp-step-no">04 · 交付与培训</span>
+          <h3>交出去，并且让人会用</h3>
+          <p>培训使用者、留下文档和口径说明，度量值集中在语义模型里管，改口径只改一处。</p>
+          <p class="lp-cost"><strong>跳过这步：</strong>交付即终点，半年后只有一个人能维护。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-section" id="price">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>Power BI 报表制作<br>怎么报价</h2>
+        <p>不按页面一口价，按范围拆成五项——数据源接入、页面开发、权限、语义模型、交付后维护——每项写清人天和单价，最后才是合计。</p>
+      </div>
+      <div class="lp-tiers">
+        <div class="lp-tier">
+          <span class="lp-tier-name">轻量</span>
+          <h3>1–2 个数据源，3–5 页</h3>
+          <p class="lp-tier-price">1.5–3 万</p>
+          <p>权限简单、单人使用。适合先把一块业务的数据看起来，或验证一个想法。</p>
+          <p class="lp-tier-meta">5–10 人天 · 参考周期 2–3 周</p>
+        </div>
+        <div class="lp-tier">
+          <span class="lp-tier-name">标准</span>
+          <h3>2–4 个数据源，5–10 页</h3>
+          <p class="lp-tier-price">4–8 万</p>
+          <p>静态或简单动态 RLS，多部门使用。最常见的一档，含模型文档与使用者培训。</p>
+          <p class="lp-tier-meta">12–25 人天 · 参考周期 3–6 周</p>
+        </div>
+        <div class="lp-tier">
+          <span class="lp-tier-name">复杂</span>
+          <h3>5 个以上数据源，10 页以上</h3>
+          <p class="lp-tier-price">10 万起</p>
+          <p>动态 RLS、口径治理，含培训上线。适合集团、多业务单元或跨系统链路。</p>
+          <p class="lp-tier-meta">30 人天起 · 参考周期 6–10 周</p>
+        </div>
+      </div>
+      <p class="lp-note">以上按人天单价 1500–3000 元估算，是行业参考区间，不是报价；维护一般按项目总价的 10%–20% 一年，也可以按人天单独结算。拆项方式与报价单应写清的板块见<a href="../blog/power-bi-outsourcing-quote/">《Power BI 外包报价：5 个拆项和三档预算》</a>。</p>
+    </div>
+  </section>
+
+  <section class="lp-section" id="deliverables">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>一套报表交付什么</h2>
+        <p>不只是几个文件。交付时这些东西一并给到，团队才接得住。</p>
+      </div>
+      <ul class="lp-checks">
+        <li><strong>Power BI 报表文件</strong>：可编辑的工程文件（.pbix / PBIP），不是只有一张截图。</li>
+        <li><strong>语义模型</strong>：星型模型、表关系、度量值分层与命名规范。</li>
+        <li><strong>指标字典与口径说明</strong>：每个指标的算法、来源表和负责人。</li>
+        <li><strong>发布与权限配置</strong>：刷新计划、工作区与行级权限（RLS）规则。</li>
+        <li><strong>使用者培训</strong>：按岗位讲怎么用、怎么筛、怎么导出。</li>
+        <li><strong>验收清单与改进建议</strong>：验收标准写进范围说明，后续按段升级。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lp-section" id="proof">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>不用听我说，<br>这些都能当场点开</h2>
+        <p>公开看板、演示汇报、教程与文章都在线，点开就能核验水平。</p>
+      </div>
+      <div class="lp-proof">
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">
+          <span class="lp-num">01</span>
+          <span><strong>14 块公开看板</strong><span>FinOps 云财务、运维监控与视频教学三条产品线，随便翻</span></span>
+        </a>
+        <a href="../long-chain/">
+          <span class="lp-num">02</span>
+          <span><strong>54 页长链分析演示</strong><span>一次提问生成的完整销售洞察汇报，逐页附 DAX 取数</span></span>
+        </a>
+        <a href="https://space.bilibili.com/510565383" target="_blank" rel="noopener">
+          <span class="lp-num">03</span>
+          <span><strong>18 集原创教程</strong><span>B 站「人人都爱PowerBI」，从入门到 DAX 进阶</span></span>
+        </a>
+        <a href="../blog/">
+          <span class="lp-num">04</span>
+          <span><strong>40+ 篇 Power BI 实战笔记</strong><span>项目里踩过的坑和能直接拿走用的做法</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="faq">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>常见问题</h2>
+        <p>把报表外包出去之前，最常被问到的几个问题。</p>
+      </div>
+      <div class="lp-faq">
+        <details open>
+          <summary>Power BI 报表制作多少钱？</summary>
+          <p class="lp-a">国内项目制常见按人天估算，参考单价 1500–3000 元/人天，按范围分三档：轻量 5–10 人天约 1.5–3 万元；标准 12–25 人天约 4–8 万元；复杂 30 人天起 10 万元起。维护一般按项目总价的 10%–20% 一年，或按人天单独结算。以上是参考区间，具体以书面范围说明为准。</p>
+        </details>
+        <details>
+          <summary>做一套 Power BI 报表要多久？</summary>
+          <p class="lp-a">单一业务域的看板，数据源就绪后通常 2 到 4 周出第一版；跨系统、多业务单元的项目按数据链路长度算，常见是 6 到 10 周。排期主要看数据源的可用程度和需要对齐的部门数量。</p>
+        </details>
+        <details>
+          <summary>Power BI 报表外包给个人还是公司？</summary>
+          <p class="lp-a">多团队、超大型实施或需要厂商背书时，咨询公司更合适；单业务域报表、语义模型、DAX 调优、内训或报表体检，找个人顾问通常更直接：需求到谁手里就是谁做，沟通链短，按段交付更灵活。</p>
+        </details>
+        <details>
+          <summary>已有 Excel 报表能改成 Power BI 吗？</summary>
+          <p class="lp-a">可以。常见做法是保留原有用 Excel 算出来的口径，把数据源接进 Power Query 和语义模型，再重做展示层；原来靠手工复制的环节改成自动刷新。Tableau 工作簿也可以迁移到 Power BI，逐页对照重建。可以看<a href="../blog/excel-to-power-bi-migration/">《Excel 迁移 Power BI：清单与避坑指南》</a>和<a href="../blog/tableau-to-power-bi-migration/">《Tableau 迁移 Power BI：对照表与真实成本》</a>。</p>
+        </details>
+        <details>
+          <summary>报表做完了没人用怎么办？</summary>
+          <p class="lp-a">没人用通常不是报表不好看，而是上线前没确认谁用它做什么决定。常见的补救是先做一次使用情况检查，再和业务方重新确认指标和页面，或者直接做一次报表体检，把问题清单和改进顺序列出来。</p>
+        </details>
+        <details>
+          <summary>数据安全怎么保证？</summary>
+          <p class="lp-a">开工前把数据边界写进约定：用哪种访问方式、哪些字段需要脱敏、哪些人能看到结果。能在你的环境里做就在你的环境里做；需要带走样本时，只取脱敏后的部分。</p>
+        </details>
+        <details>
+          <summary>成都能上门吗？外地怎么合作？</summary>
+          <p class="lp-a">常驻成都，成都及周边可上门沟通、调研和培训；其他城市远程完成，按周演示，需求和验收通过视频会议。成都本地服务见<a href="../chengdu-power-bi-consultant/">成都 Power BI 顾问</a>。</p>
+        </details>
+        <details>
+          <summary>怎么开始第一次沟通？</summary>
+          <p class="lp-a">加微信 DoctorJevon，或打电话 <a href="tel:18608138487">186 0813 8487</a>、发邮件到 <a href="mailto:zhujh1164@163.com">zhujh1164@163.com</a>。先说清你手上是什么数据、想让谁拿它做什么决定，再谈排期和报价。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="reading">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>延伸阅读</h2>
+        <p>报价、选型、迁移、上线后的常见坑，都写成了文章。</p>
+      </div>
+      <div class="lp-related">
+        <a href="../blog/power-bi-outsourcing-quote/">
+          <strong>Power BI 外包报价：5 个拆项和三档预算</strong>
+          <span>报价逻辑</span>
+        </a>
+        <a href="../blog/excel-to-power-bi-migration/">
+          <strong>Excel 迁移 Power BI：清单与避坑指南</strong>
+          <span>报表迁移</span>
+        </a>
+        <a href="../blog/tableau-to-power-bi-migration/">
+          <strong>Tableau 迁移 Power BI：对照表与真实成本</strong>
+          <span>报表迁移</span>
+        </a>
+        <a href="../blog/dashboard-cockpit-design/">
+          <strong>管理驾驶舱设计：别再堆满屏 KPI 卡片</strong>
+          <span>看板设计</span>
+        </a>
+        <a href="../blog/power-bi-row-level-security/">
+          <strong>Power BI 行级权限（RLS）配置指南</strong>
+          <span>权限</span>
+        </a>
+        <a href="../blog/power-bi-report-nobody-uses/">
+          <strong>Power BI 报表没人用？问题出在上线前</strong>
+          <span>交付之后</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing lp-closing" id="contact">
+    <div class="wrap">
+      <h2>聊聊你的报表</h2>
+      <p class="closing-note">报表制作、报表迁移、用户培训、咨询，都可以直接找我。第一次沟通先把问题说清楚——你手上是什么数据、想让谁拿它做什么决定，再谈排期和报价。</p>
+      <ul class="closing-facts">
+        <li>成都可约线下，全国可远程</li>
+        <li>数据源就绪后 2–4 周出第一版</li>
+        <li>交付后一并培训使用者</li>
+      </ul>
+      <div class="contact-body">
+        <dl class="contact-ways">
+          <div>
+            <dt>电话</dt>
+            <dd><a href="tel:18608138487">186 0813 8487</a></dd>
+          </div>
+          <div>
+            <dt>邮件</dt>
+            <dd><a href="mailto:zhujh1164@163.com?subject=Power%20BI%20%E6%8A%A5%E8%A1%A8%E5%88%B6%E4%BD%9C%E5%92%A8%E8%AF%A2">zhujh1164@163.com</a></dd>
+          </div>
+          <div>
+            <dt>微信</dt>
+            <dd class="contact-wechat">
+              <span>DoctorJevon</span>
+              <button class="copy-btn" type="button" data-copy="DoctorJevon" aria-label="复制微信号 DoctorJevon">复制</button>
+              <span class="copy-status sr-only" role="status" aria-live="polite"></span>
+            </dd>
+          </div>
+        </dl>
+
+        <a class="contact-qr" href="../assets/wechat-qr.webp" target="_blank" rel="noopener" data-track="wechat_qr">
+          <span>微信</span>
+          <img src="../assets/wechat-qr.webp" alt="Jevon Zhu 的微信二维码，扫码添加好友" width="144" height="144" loading="lazy">
+          <strong class="qr-hint qr-hint--desk">扫码添加</strong>
+          <strong class="qr-hint qr-hint--touch">长按图片保存，微信扫一扫添加</strong>
+        </a>
+      </div>
+
+      <p class="closing-alt">还没决定？<a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">先看 14 块公开看板</a>，看完再聊。</p>
+
+      <footer class="foot">
+        <div class="foot-top">
+          <p class="foot-name">JEVON ZHU</p>
+          <nav aria-label="页脚">
+            <a href="../">首页</a>
+            <a href="../power-bi-consultant/">Power BI 顾问</a>
+            <a href="../chengdu-power-bi-consultant/">成都 Power BI 顾问</a>
+            <a href="../blog/">博客</a>
+            <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+          </nav>
+        </div>
+        <p class="foot-copy">© 2026 Jevon Zhu · Power BI 报表制作与开发 · 成都 Power BI 报表顾问 · 全国可远程 · 成都高新区天府大道北段 18 号</p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="../assets/site.js?v=20261218-1"></script>
+<script src="../assets/stats.js" defer></script>
+</body>
+</html>
