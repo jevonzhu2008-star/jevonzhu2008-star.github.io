@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成都 Power BI 顾问 Jevon Zhu｜报表开发、语义模型与培训</title>
+<meta name="description" content="成都 Power BI 顾问 Jevon Zhu：10 年 Power BI 报表开发经验，世界 500 强公司 BI 开发者。提供报表开发、语义模型与 DAX 建模、企业培训、FinOps 云成本分析与 Fabric / Databricks 接入；成都及周边可线下，全国可远程。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="geo.region" content="CN-SC">
+<meta name="geo.placename" content="成都">
+<meta name="geo.position" content="30.5728;104.0668">
+<meta name="ICBM" content="30.5728, 104.0668">
+<link rel="canonical" href="https://ipowerbi.icu/chengdu-power-bi-consultant/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/chengdu-power-bi-consultant/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/chengdu-power-bi-consultant/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="成都 Power BI 顾问 Jevon Zhu｜报表开发、语义模型与培训">
+<meta property="og:description" content="成都 Power BI 顾问 Jevon Zhu：10 年 Power BI 报表开发经验，世界 500 强公司 BI 开发者。成都可线下，全国可远程。">
+<meta property="og:url" content="https://ipowerbi.icu/chengdu-power-bi-consultant/">
+<meta property="og:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="成都 Power BI 顾问 Jevon Zhu">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="成都 Power BI 顾问 Jevon Zhu｜报表开发、语义模型与培训">
+<meta name="twitter:description" content="成都 Power BI 顾问 Jevon Zhu：10 年 Power BI 报表开发经验，世界 500 强公司 BI 开发者。成都可线下，全国可远程。">
+<meta name="twitter:image" content="https://ipowerbi.icu/assets/og-cover.jpg">
+<meta name="twitter:image:alt" content="成都 Power BI 顾问 Jevon Zhu">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ipowerbi.icu/#person",
+      "name": "Jevon Zhu",
+      "alternateName": ["朱惊宏", "人人都爱PowerBI"],
+      "jobTitle": "Power BI 顾问",
+      "description": "常驻成都的 Power BI 顾问，10 年 Power BI 报表开发、语义模型与培训经验，世界 500 强公司 BI 开发者。",
+      "url": "https://ipowerbi.icu/",
+      "image": "https://ipowerbi.icu/assets/about-portrait-960.webp",
+      "telephone": "+86-18608138487",
+      "email": "zhujh1164@163.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "天府大道北段 18 号",
+        "addressLocality": "成都",
+        "addressRegion": "四川",
+        "addressCountry": "CN"
+      },
+      "knowsAbout": [
+        "Power BI",
+        "DAX",
+        "语义模型",
+        "Microsoft Fabric",
+        "Databricks",
+        "SAP BW",
+        "SAP ERP",
+        "FinOps",
+        "Power Query",
+        "SQL",
+        "数据可视化",
+        "行级权限 RLS"
+      ],
+      "knowsLanguage": ["zh-CN"],
+      "sameAs": [
+        "https://space.bilibili.com/510565383",
+        "https://github.com/jevonzhu2008-star",
+        "https://juejin.cn/user/269856677304026/posts",
+        "https://www.zhihu.com/people/jevon-91-87",
+        "https://ipowerbi.icu/AIA-PowerBI-Portfolio/",
+        "https://ipowerbi.mysxl.cn/"
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://ipowerbi.icu/chengdu-power-bi-consultant/#service",
+      "name": "Jevon Zhu · 成都 Power BI 顾问",
+      "alternateName": "成都 Power BI 报表开发与咨询",
+      "description": "成都 Power BI 顾问 Jevon Zhu 提供 Power BI 报表开发与交付、语义模型与 DAX 建模、企业培训与团队赋能、FinOps 云成本分析、Databricks 与 Microsoft Fabric 湖仓平台搭建，以及报表体检与咨询。",
+      "url": "https://ipowerbi.icu/chengdu-power-bi-consultant/",
+      "image": "https://ipowerbi.icu/assets/og-cover.jpg",
+      "telephone": "+86-18608138487",
+      "email": "zhujh1164@163.com",
+      "priceRange": "按项目范围报价",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "天府大道北段 18 号",
+        "addressLocality": "成都",
+        "addressRegion": "四川",
+        "addressCountry": "CN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.5728,
+        "longitude": 104.0668
+      },
+      "areaServed": [
+        { "@type": "City", "name": "成都" },
+        { "@type": "AdministrativeArea", "name": "四川省" },
+        { "@type": "Country", "name": "中国" }
+      ],
+      "founder": { "@id": "https://ipowerbi.icu/#person" },
+      "employee": { "@id": "https://ipowerbi.icu/#person" },
+      "knowsAbout": [
+        "Power BI 报表开发",
+        "语义模型",
+        "DAX",
+        "Microsoft Fabric",
+        "Databricks",
+        "SAP BW",
+        "FinOps",
+        "Power Query",
+        "行级权限"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "成都 Power BI 顾问服务",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Power BI 报表开发与交付",
+              "description": "从需求梳理、数据接入到上线发布，按周交付能用的报表页，并培训使用者。单一业务域看板首版 2–4 周。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Power BI 语义模型与 DAX 建模",
+              "description": "星型模型、计算表、度量值分层、增量刷新与性能调优，把口径收在模型里集中管理。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Power BI 企业培训与团队赋能",
+              "description": "从零基础到 DAX 进阶，用团队自己的数据做内训，交付后团队能自己改口径、加页面。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "FinOps 云成本分析",
+              "description": "云账单、资源标签与工单对齐到业务单元；预算 vs 实际、RI/SP 节省与 SLA 追踪。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Databricks、Fabric 与湖仓平台",
+              "description": "Databricks 湖仓做底座、Power BI 做展示层；需要时接入 Microsoft Fabric 与 Power Automate 固化刷新、分发和权限。"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "报表体检与咨询",
+              "description": "已有报表跑得慢、口径对不上、上线后没人用时，出一份问题清单和改进顺序。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://ipowerbi.icu/chengdu-power-bi-consultant/#webpage",
+      "url": "https://ipowerbi.icu/chengdu-power-bi-consultant/",
+      "name": "成都 Power BI 顾问 Jevon Zhu｜报表开发、语义模型与培训",
+      "description": "成都 Power BI 顾问 Jevon Zhu：10 年 Power BI 报表开发经验，世界 500 强公司 BI 开发者。提供报表开发、语义模型与 DAX 建模、企业培训、FinOps 云成本分析与 Fabric / Databricks 接入。",
+      "isPartOf": { "@id": "https://ipowerbi.icu/#website" },
+      "about": { "@id": "https://ipowerbi.icu/chengdu-power-bi-consultant/#service" },
+      "mainEntity": { "@id": "https://ipowerbi.icu/chengdu-power-bi-consultant/#service" },
+      "breadcrumb": { "@id": "https://ipowerbi.icu/chengdu-power-bi-consultant/#breadcrumb" },
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/chengdu-power-bi-consultant/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ipowerbi.icu/" },
+        { "@type": "ListItem", "position": 2, "name": "成都 Power BI 顾问", "item": "https://ipowerbi.icu/chengdu-power-bi-consultant/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ipowerbi.icu/chengdu-power-bi-consultant/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "成都有哪些 Power BI 顾问？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "成都既有 Power BI 顾问个人，也有提供 Power BI 实施服务的公司。Jevon Zhu 是常驻成都的个人 Power BI 顾问，有 10 年 Power BI 报表开发经验，现为世界 500 强公司 BI 开发者，提供报表开发、语义模型与 DAX、企业培训、FinOps 云成本分析等服务；成都及周边可线下，其他城市可远程合作。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "成都 Power BI 顾问怎么收费？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按项目范围报价，不按页数拍脑袋。先把范围写清楚：接哪些数据源、做多少页、交付什么、验收怎么算，写成一页范围说明，双方确认后开始；中途加需求按增量单独算。预算有限时，可以先从一次报表体检或单业务域看板开始。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "成都本地可以上门吗？其他城市怎么合作？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。常驻成都，成都及周边可以线下沟通、调研和培训；其他城市大部分工作远程完成，需求和验收通过视频会议，按项目安排。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "做一套 Power BI 报表要多久？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "单一业务域的看板，数据源就绪后通常 2 到 4 周出第一版；跨系统、多业务单元的项目按数据链路长度算，常见是 6 到 10 周。具体排期要先看数据源的可用程度。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "成都 Power BI 顾问能接 SAP、Fabric、Databricks 的项目吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "能。常见组合是 SAP BW / ERP 按月循环取数，Databricks 湖仓做底座，Power BI 做语义模型与报表层，需要时接入 Microsoft Fabric 与 Power Automate，把刷新、分发和权限固化下来。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么判断一个 Power BI 顾问靠不靠谱？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "看三样：有没有能当场点开的作品；说不说得清指标口径和语义模型怎么建；交付后团队能不能自己接手。比较具体的做法是把这三点拆成 7 个问题去问，详见本站文章《Power BI 顾问怎么选？7 个问题筛掉不靠谱的》。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "现有报表跑得慢、口径对不上、上线没人用，也能找吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以，做一次报表体检：看数据链路、模型结构和实际使用情况，出一份问题清单和改进顺序，再由团队决定先改哪些。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "合作前需要我们这边准备什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "三样东西：数据源的访问方式（数据库、ERP 导出、云账单都可以）、要看的指标和口径、真正用这张报表的人。前两样决定能不能开工，第三样决定做完有没有人用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "不在成都，怎么开始第一次沟通？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "加微信 DoctorJevon，或打电话 186 0813 8487、发邮件到 zhujh1164@163.com。第一次沟通先把问题说清楚：你手上是什么数据、想让谁拿它做什么决定，再谈排期和报价。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=20261218-1">
+<style>
+  /* 落地页专用：复用 site.css 的变量、导航、按钮、联系区与页脚 */
+  .lp-hero { padding: 64px 0 8px; }
+
+  .lp-crumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 24px;
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+  .lp-crumb a { color: var(--muted); text-decoration: none; }
+  .lp-crumb a:hover { color: var(--ink); }
+  .lp-crumb span[aria-current] { color: var(--ink); }
+
+  .lp-kicker {
+    display: block;
+    margin-bottom: 0.5em;
+    font-family: var(--latin);
+    font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .lp-kicker::before {
+    content: "";
+    display: inline-block;
+    width: 26px;
+    height: 3px;
+    margin-right: 10px;
+    border-radius: 2px;
+    background: var(--accent);
+    vertical-align: middle;
+  }
+
+  .lp-h1 {
+    font-family: var(--cjk);
+    font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .lp-lead {
+    margin-top: 22px;
+    max-width: 36em;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  .lp-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+
+  .lp-answer {
+    margin-top: 44px;
+    max-width: 62em;
+    padding: 26px 28px;
+    background: var(--soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--r) var(--r) 0;
+  }
+  .lp-answer h2 {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  .lp-answer p { margin-top: 10px; font-size: var(--fs-body); line-height: 1.8; }
+  .lp-answer strong { font-weight: 700; }
+
+  .lp-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin: 22px 0 0;
+    background: rgba(20, 20, 19, 0.1);
+    border-radius: var(--r);
+    overflow: hidden;
+  }
+  .lp-facts > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 22px;
+    background: var(--bg);
+  }
+  .lp-facts dt {
+    font-size: var(--fs-mini);
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .lp-facts dd { font-size: 1.02rem; font-weight: 600; line-height: 1.5; }
+  .lp-facts dd small { display: block; margin-top: 2px; font-size: var(--fs-small); font-weight: 400; color: var(--muted); }
+
+  .lp-section { padding: 88px 0 0; scroll-margin-top: 68px; }
+
+  .lp-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 20px 48px;
+    align-items: end;
+    margin-bottom: 36px;
+  }
+  .lp-head h2 {
+    font-size: var(--fs-head);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .lp-head p {
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .lp-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .lp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 24px 22px;
+    background: var(--soft);
+    border-radius: var(--r);
+  }
+  .lp-card-no {
+    font-family: var(--latin);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+  .lp-card h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
+  .lp-card p { font-size: 0.98rem; line-height: 1.75; color: var(--ink-soft); }
+  .lp-card .lp-deliver {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(20, 20, 19, 0.1);
+    font-size: var(--fs-small);
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .lp-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    counter-reset: step;
+  }
+  .lp-steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 22px;
+    border-radius: var(--r);
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px rgba(20, 20, 19, 0.1);
+  }
+  .lp-steps .lp-step-no {
+    font-family: var(--latin);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+  .lp-steps h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
+  .lp-steps p { font-size: 0.95rem; line-height: 1.7; color: var(--ink-soft); }
+  .lp-steps .lp-cost { color: var(--muted); font-size: var(--fs-small); }
+  .lp-steps .lp-cost strong { color: var(--ink); font-weight: 600; }
+
+  .lp-coop {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .lp-coop li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 26px 24px;
+    border-radius: var(--r);
+    background: var(--soft);
+  }
+  .lp-coop h3 { font-size: 1.2rem; font-weight: 700; }
+  .lp-coop p { font-size: 0.98rem; line-height: 1.75; color: var(--ink-soft); }
+  .lp-coop .lp-tag {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: var(--r-control);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: var(--fs-mini);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .lp-proof {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .lp-proof a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 22px 24px;
+    border-radius: var(--r);
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px rgba(20, 20, 19, 0.12);
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .lp-proof a:hover { background: var(--soft); box-shadow: inset 0 0 0 1px rgba(20, 20, 19, 0.24); }
+  .lp-proof .lp-num {
+    flex: none;
+    font-family: var(--latin);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+  .lp-proof strong { display: block; font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
+  .lp-proof span { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--muted); }
+
+  .lp-quotes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .lp-quotes figure {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px 22px;
+    border-radius: var(--r);
+    background: var(--soft);
+  }
+  .lp-quotes blockquote { font-size: 0.98rem; line-height: 1.75; color: var(--ink); }
+  .lp-quotes figcaption { margin-top: auto; font-size: var(--fs-small); color: var(--muted); }
+  .lp-quotes .lp-ctx { display: block; margin-bottom: 4px; font-size: var(--fs-mini); color: var(--faint); }
+
+  .lp-faq { display: grid; gap: 10px; }
+  .lp-faq details {
+    border-radius: var(--r);
+    background: var(--soft);
+    padding: 0 24px;
+  }
+  .lp-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    font-size: var(--fs-body);
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+    list-style: none;
+  }
+  .lp-faq summary::-webkit-details-marker { display: none; }
+  .lp-faq summary::after {
+    content: "+";
+    flex: none;
+    font-family: var(--latin);
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--muted);
+    transition: transform 0.2s var(--ease);
+  }
+  .lp-faq details[open] summary::after { transform: rotate(45deg); }
+  .lp-faq .lp-a { padding: 0 0 22px; font-size: 0.98rem; line-height: 1.8; color: var(--ink-soft); }
+  .lp-faq .lp-a a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+  .lp-related { display: grid; gap: 0; border-top: 1px solid rgba(20, 20, 19, 0.12); }
+  .lp-related a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 20px 2px;
+    border-bottom: 1px solid rgba(20, 20, 19, 0.12);
+    color: inherit;
+    text-decoration: none;
+    transition: padding-left 0.2s var(--ease);
+  }
+  .lp-related a:hover { padding-left: 10px; }
+  .lp-related strong { font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
+  .lp-related span { font-size: var(--fs-small); color: var(--muted); white-space: nowrap; }
+
+  .lp-closing { margin-top: 88px; }
+
+  @media (max-width: 1080px) {
+    .lp-head { grid-template-columns: 1fr; align-items: start; }
+    .lp-cards, .lp-coop, .lp-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 720px) {
+    .lp-hero { padding-top: 40px; }
+    .lp-section { padding-top: 64px; }
+    .lp-cards, .lp-coop, .lp-quotes, .lp-steps, .lp-facts, .lp-proof { grid-template-columns: 1fr; }
+    .lp-answer { padding: 22px 20px; }
+    .lp-actions .btn { width: 100%; }
+    .lp-faq details { padding: 0 18px; }
+    .lp-closing { margin-top: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav" id="nav">
+  <a class="wordmark" href="../"><img class="wordmark-avatar" src="../assets/avatar-96.png" srcset="../assets/avatar-192.png 2x" alt="" width="26" height="26">JEVON ZHU</a>
+  <nav class="nav-links" aria-label="页面导航">
+    <a href="#services">服务</a>
+    <a href="#faq">常见问题</a>
+    <a href="../blog/">博客</a>
+  </nav>
+  <a class="nav-cta" href="#contact">联系</a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="打开菜单">
+    <span class="nav-toggle-bar" aria-hidden="true"></span>
+    <span class="nav-toggle-bar" aria-hidden="true"></span>
+  </button>
+  <div class="nav-drawer" id="nav-drawer">
+    <nav aria-label="移动端导航">
+      <a href="#services">服务</a>
+      <a href="#method">做报表的方法</a>
+      <a href="#cooperation">成都怎么合作</a>
+      <a href="#proof">可核验的作品</a>
+      <a href="#faq">常见问题</a>
+      <a href="../blog/">博客</a>
+      <a href="../">首页</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="lp-hero">
+    <div class="wrap">
+      <nav class="lp-crumb" aria-label="面包屑">
+        <a href="../">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">成都 Power BI 顾问</span>
+      </nav>
+
+      <p class="lp-kicker">成都 · Power BI 顾问 · 10 年经验</p>
+      <h1 class="lp-h1">成都 Power BI 顾问<br>Jevon Zhu</h1>
+      <p class="lp-lead">给财务、信息中心和业务负责人做 Power BI 报表：口径先统一，上线就有人用。常驻成都，成都及周边可线下，全国可远程。</p>
+      <div class="lp-actions">
+        <a class="btn" href="#contact">聊聊你的报表 <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">看 14 块公开看板</a>
+      </div>
+
+      <div class="lp-answer">
+        <h2>一句话认识</h2>
+        <p><strong>Jevon Zhu 是常驻成都的 Power BI 顾问</strong>，有 10 年 Power BI 报表开发经验，现为世界 500 强公司 BI 开发者。他为企业提供 Power BI 报表开发与交付、语义模型与 DAX 建模、企业培训、FinOps 云成本分析，以及 SAP BW / ERP、Databricks、Microsoft Fabric 的数据接入与平台搭建。服务覆盖成都及四川，其他城市可远程合作。</p>
+      </div>
+
+      <dl class="lp-facts">
+        <div><dt>常驻地</dt><dd>四川成都<small>高新区天府大道北段 18 号</small></dd></div>
+        <div><dt>服务范围</dt><dd>成都及四川可线下<small>全国可远程</small></dd></div>
+        <div><dt>从业经验</dt><dd>10 年 Power BI<small>世界 500 强公司 BI 开发者</small></dd></div>
+        <div><dt>交付行业</dt><dd>6 个行业<small>消费品、电子制造、工厂、网络教育、金融、矿业</small></dd></div>
+        <div><dt>首版周期</dt><dd>2–4 周<small>单一业务域，数据源就绪后</small></dd></div>
+        <div><dt>公开作品</dt><dd>14 块看板 · 18 集教程<small>另有 54 页长链分析演示</small></dd></div>
+        <div><dt>服务方式</dt><dd>完整项目或按段做<small>报表体检、DAX 调优、内训均可单独接</small></dd></div>
+        <div><dt>联系</dt><dd><a href="tel:18608138487">186 0813 8487</a><small>微信 DoctorJevon</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="lp-section" id="services">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>成都 Power BI 顾问<br>能帮上忙的事</h2>
+        <p>可以接完整项目，也可以只补最难的那一段。每一项都写清楚交付什么、大概多久。</p>
+      </div>
+      <ol class="lp-cards">
+        <li class="lp-card">
+          <span class="lp-card-no">01</span>
+          <h3>Power BI 报表开发与交付</h3>
+          <p>从需求梳理、数据接入到上线发布，按周交付能用的报表页。消费品、电子制造、工厂、金融、矿业都做过，交付后一并培训使用者。</p>
+          <p class="lp-deliver">交付：可交互报表、发布与权限配置、使用者培训 · 单一业务域首版 2–4 周</p>
+        </li>
+        <li class="lp-card">
+          <span class="lp-card-no">02</span>
+          <h3>语义模型与 DAX 建模</h3>
+          <p>星型模型、计算表、度量值分层、增量刷新与性能调优。把复杂口径收在模型里，改口径不用翻遍每一页；模型结构也决定 Copilot 能不能用对。</p>
+          <p class="lp-deliver">交付：语义模型、度量值规范、口径说明文档</p>
+        </li>
+        <li class="lp-card">
+          <span class="lp-card-no">03</span>
+          <h3>企业培训与团队赋能</h3>
+          <p>从零基础到 DAX 进阶，按团队现有数据讲，不套模板。B 站「人人都爱PowerBI」有 18 集原创教程，可以先看再决定。</p>
+          <p class="lp-deliver">交付：按岗位定制的内训、练习与答疑</p>
+        </li>
+        <li class="lp-card">
+          <span class="lp-card-no">04</span>
+          <h3>FinOps 云成本分析</h3>
+          <p>把云账单、资源标签和工单对齐到业务单元与服务，做预算 vs 实际、RI/SP 节省和 SLA 追踪。作品集里有四份完整模型。</p>
+          <p class="lp-deliver">交付：云成本看板、成本归集口径</p>
+        </li>
+        <li class="lp-card">
+          <span class="lp-card-no">05</span>
+          <h3>Databricks、Fabric 与湖仓平台</h3>
+          <p>Databricks 湖仓做底座，Power BI 做展示层；需要时接入 Microsoft Fabric 与 Power Automate，把刷新、分发和权限固化下来。</p>
+          <p class="lp-deliver">交付：数据链路、语义模型直连、刷新与权限方案</p>
+        </li>
+        <li class="lp-card">
+          <span class="lp-card-no">06</span>
+          <h3>报表体检与咨询</h3>
+          <p>已有报表跑得慢、口径对不上、上线后没人用，可以做一次体检，出一份问题清单和改进顺序，再由团队决定先改哪些。</p>
+          <p class="lp-deliver">交付：问题清单、改进顺序与建议方案</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-section" id="method">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>做报表的方法</h2>
+        <p>报表不是把数据画出来，而是让人愿意用它做决定。十年下来固定走这四步——每一步都有人跳过，代价都在上线之后才付。</p>
+      </div>
+      <ol class="lp-steps">
+        <li>
+          <span class="lp-step-no">01</span>
+          <h3>先问清楚要做什么决定</h3>
+          <p>报表的起点不是数据，是使用者要回答的问题。先做用户调研和 KPI 评估，再决定这一页该长什么样。</p>
+          <p class="lp-cost"><strong>跳过这步：</strong>做出来的是好看的数据展示页，不是决策工具。</p>
+        </li>
+        <li>
+          <span class="lp-step-no">02</span>
+          <h3>把数据整理成能建模的样子</h3>
+          <p>梳理数据源、做增量抽取、按 ODS 到 ADS 分层。脏活先做完，后面的模型才站得住。</p>
+          <p class="lp-cost"><strong>跳过这步：</strong>每次加需求都从源头重跑，改一个口径要一周。</p>
+        </li>
+        <li>
+          <span class="lp-step-no">03</span>
+          <h3>按业务域搭星型模型</h3>
+          <p>先设计后搭建，维度和事实分开，计算表与度量值集中管理，让模型能继续长。</p>
+          <p class="lp-cost"><strong>跳过这步：</strong>报表越加越慢，同一个指标在两块报表里算出两个数，开会先对半小时账。</p>
+        </li>
+        <li>
+          <span class="lp-step-no">04</span>
+          <h3>交出去，并且让人会用</h3>
+          <p>上线只是开始。培训、文档、后续的技能升级跟上，报表才会真的被用起来。</p>
+          <p class="lp-cost"><strong>跳过这步：</strong>交付即终点。没人会改、没人敢改，半年后只有你一个人能维护。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-section" id="cooperation">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>在成都，怎么合作</h2>
+        <p>常驻成都，成都及周边能上门；其他城市远程推进，验收通过视频会议。</p>
+      </div>
+      <ul class="lp-coop">
+        <li>
+          <span class="lp-tag">成都及周边 · 线下</span>
+          <h3>可以上门沟通和培训</h3>
+          <p>需求调研、现场看数据和内训都可以约线下。地址在成都高新区天府大道北段 18 号，成都市区及周边按项目安排上门。</p>
+        </li>
+        <li>
+          <span class="lp-tag">其他城市 · 远程</span>
+          <h3>大部分工作远程完成</h3>
+          <p>需求澄清、按周演示和验收通过视频会议进行；数据和报表在约定好的环境里做，需要带走样本时只取脱敏后的部分。</p>
+        </li>
+        <li>
+          <span class="lp-tag">合作方式 · 灵活</span>
+          <h3>完整项目，或只做一段</h3>
+          <p>可以从 2–4 周的单业务域看板开始，也可以只做语义模型、DAX 性能优化、报表体检或两天内训，先解决最卡的那一段。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lp-section" id="proof">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>不用听我说，<br>这些都能当场点开</h2>
+        <p>作品、教程、演示和客户原话都公开在线，点开就能核验。</p>
+      </div>
+      <div class="lp-proof">
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">
+          <span class="lp-num">01</span>
+          <span><strong>14 块公开看板</strong><span>FinOps 云财务、运维监控与视频教学三条产品线，随便翻</span></span>
+        </a>
+        <a href="../long-chain/">
+          <span class="lp-num">02</span>
+          <span><strong>54 页长链分析演示</strong><span>一次提问生成的完整销售洞察汇报，逐页附 DAX 取数</span></span>
+        </a>
+        <a href="https://space.bilibili.com/510565383" target="_blank" rel="noopener">
+          <span class="lp-num">03</span>
+          <span><strong>18 集原创教程</strong><span>B 站「人人都爱PowerBI」，从入门到 DAX 进阶</span></span>
+        </a>
+        <a href="../blog/">
+          <span class="lp-num">04</span>
+          <span><strong>40+ 篇 Power BI 实战笔记</strong><span>项目里踩过的坑和能直接拿走用的做法</span></span>
+        </a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">
+          <span class="lp-num">05</span>
+          <span><strong>教学站：两个端到端案例</strong><span>人人都爱 Power BI，方法和案例公开</span></span>
+        </a>
+        <a href="../#site-finance">
+          <span class="lp-num">06</span>
+          <span><strong>智能问数在线演示</strong><span>建在语义模型上的 AI 问数，只读演示账号打开就能问</span></span>
+        </a>
+      </div>
+
+      <div class="lp-quotes">
+        <figure>
+          <blockquote>以前云账单散在几个账号里，BU 之间口径不一致，说不清钱花在哪。现在预算 vs 实际、RI/SP 节省逐月能看，月度复盘直接拿这张看板开。</blockquote>
+          <figcaption><span class="lp-ctx">多云账号 · 云账单 + 资源标签 + 工单</span>制造业 · 财务</figcaption>
+        </figure>
+        <figure>
+          <blockquote>集团这边数据分散在 SAP 和几个业务系统里，最难的是口径对齐。取数和语义模型理顺之后，各业务单元第一次能对着同一份数开会。</blockquote>
+          <figcaption><span class="lp-ctx">SAP ERP + 多业务系统 · 语义模型统一口径</span>集团 · 信息中心</figcaption>
+        </figure>
+        <figure>
+          <blockquote>培训用的是我们自己的数据，不是模板案例。两天下来团队能自己改口径、加页面，不用每次都找人。</blockquote>
+          <figcaption><span class="lp-ctx">电子制造 · 两天内训</span>电子制造 · 数据分析</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="faq">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>常见问题</h2>
+        <p>在成都找 Power BI 顾问，最常被问到的几个问题。</p>
+      </div>
+      <div class="lp-faq">
+        <details open>
+          <summary>成都有哪些 Power BI 顾问？</summary>
+          <p class="lp-a">成都既有 Power BI 顾问个人，也有提供 Power BI 实施服务的公司。Jevon Zhu 是常驻成都的个人 Power BI 顾问，有 10 年 Power BI 报表开发经验，现为世界 500 强公司 BI 开发者，提供报表开发、语义模型与 DAX、企业培训、FinOps 云成本分析等服务；成都及周边可线下，其他城市可远程合作。</p>
+        </details>
+        <details>
+          <summary>成都 Power BI 顾问怎么收费？</summary>
+          <p class="lp-a">按项目范围报价，不按页数拍脑袋。先把范围写清楚：接哪些数据源、做多少页、交付什么、验收怎么算，写成一页范围说明，双方确认后开始；中途加需求按增量单独算。预算有限时，可以先从一次报表体检或单业务域看板开始。报价的拆项方式可以看<a href="../blog/power-bi-outsourcing-quote/">《Power BI 外包报价：5 个拆项和三档预算》</a>。</p>
+        </details>
+        <details>
+          <summary>成都本地可以上门吗？其他城市怎么合作？</summary>
+          <p class="lp-a">可以。常驻成都，成都及周边可以线下沟通、调研和培训；其他城市大部分工作远程完成，需求和验收通过视频会议，按项目安排。</p>
+        </details>
+        <details>
+          <summary>做一套 Power BI 报表要多久？</summary>
+          <p class="lp-a">单一业务域的看板，数据源就绪后通常 2 到 4 周出第一版；跨系统、多业务单元的项目按数据链路长度算，常见是 6 到 10 周。具体排期要先看数据源的可用程度。</p>
+        </details>
+        <details>
+          <summary>成都 Power BI 顾问能接 SAP、Fabric、Databricks 的项目吗？</summary>
+          <p class="lp-a">能。常见组合是 SAP BW / ERP 按月循环取数，Databricks 湖仓做底座，Power BI 做语义模型与报表层，需要时接入 Microsoft Fabric 与 Power Automate，把刷新、分发和权限固化下来。</p>
+        </details>
+        <details>
+          <summary>怎么判断一个 Power BI 顾问靠不靠谱？</summary>
+          <p class="lp-a">看三样：有没有能当场点开的作品；说不说得清指标口径和语义模型怎么建；交付后团队能不能自己接手。比较具体的做法是把这三点拆成 7 个问题去问，详见<a href="../blog/power-bi-consultant-how-to-choose/">《Power BI 顾问怎么选？7 个问题筛掉不靠谱的》</a>。</p>
+        </details>
+        <details>
+          <summary>现有报表跑得慢、口径对不上、上线没人用，也能找吗？</summary>
+          <p class="lp-a">可以，做一次报表体检：看数据链路、模型结构和实际使用情况，出一份问题清单和改进顺序，再由团队决定先改哪些。</p>
+        </details>
+        <details>
+          <summary>合作前需要我们这边准备什么？</summary>
+          <p class="lp-a">三样东西：数据源的访问方式（数据库、ERP 导出、云账单都可以）、要看的指标和口径、真正用这张报表的人。前两样决定能不能开工，第三样决定做完有没有人用。</p>
+        </details>
+        <details>
+          <summary>不在成都，怎么开始第一次沟通？</summary>
+          <p class="lp-a">加微信 DoctorJevon，或打电话 <a href="tel:18608138487">186 0813 8487</a>、发邮件到 <a href="mailto:zhujh1164@163.com">zhujh1164@163.com</a>。第一次沟通先把问题说清楚：你手上是什么数据、想让谁拿它做什么决定，再谈排期和报价。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="reading">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>延伸阅读</h2>
+        <p>先自己判断，再决定要不要聊。</p>
+      </div>
+      <div class="lp-related">
+        <a href="../blog/power-bi-consultant-how-to-choose/">
+          <strong>Power BI 顾问怎么选？7 个问题筛掉不靠谱的</strong>
+          <span>选型清单</span>
+        </a>
+        <a href="../blog/power-bi-outsourcing-quote/">
+          <strong>Power BI 外包报价：5 个拆项和三档预算</strong>
+          <span>报价逻辑</span>
+        </a>
+        <a href="../blog/power-bi-consultant-skills-2026/">
+          <strong>Power BI 顾问能力：2026 年要补的四层</strong>
+          <span>能力模型</span>
+        </a>
+        <a href="../blog/chengdu-power-bi-data-sources/">
+          <strong>成都 Power BI 开发：四类数据源接入指南</strong>
+          <span>本地项目</span>
+        </a>
+        <a href="../blog/power-bi-project-maintenance-cost/">
+          <strong>Power BI 项目维护成本：开发只是首付</strong>
+          <span>长期成本</span>
+        </a>
+        <a href="../blog/power-bi-report-nobody-uses/">
+          <strong>Power BI 报表没人用？问题出在上线前</strong>
+          <span>交付之后</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing lp-closing" id="contact">
+    <div class="wrap">
+      <h2>聊聊你的报表</h2>
+      <p class="closing-note">报表开发、用户培训、咨询，都可以直接找我。第一次沟通先把问题说清楚——你手上是什么数据、想让谁拿它做什么决定，再谈排期和报价。</p>
+      <ul class="closing-facts">
+        <li>成都可约线下，其他城市远程</li>
+        <li>数据源就绪后 2–4 周出第一版</li>
+        <li>交付后一并培训使用者</li>
+      </ul>
+      <div class="contact-body">
+        <dl class="contact-ways">
+          <div>
+            <dt>电话</dt>
+            <dd><a href="tel:18608138487">186 0813 8487</a></dd>
+          </div>
+          <div>
+            <dt>邮件</dt>
+            <dd><a href="mailto:zhujh1164@163.com?subject=Power%20BI%20%E9%A1%B9%E7%9B%AE%E5%92%A8%E8%AF%A2">zhujh1164@163.com</a></dd>
+          </div>
+          <div>
+            <dt>微信</dt>
+            <dd class="contact-wechat">
+              <span>DoctorJevon</span>
+              <button class="copy-btn" type="button" data-copy="DoctorJevon" aria-label="复制微信号 DoctorJevon">复制</button>
+              <span class="copy-status sr-only" role="status" aria-live="polite"></span>
+            </dd>
+          </div>
+        </dl>
+
+        <a class="contact-qr" href="../assets/wechat-qr.webp" target="_blank" rel="noopener" data-track="wechat_qr">
+          <span>微信</span>
+          <img src="../assets/wechat-qr.webp" alt="Jevon Zhu 的微信二维码，扫码添加好友" width="144" height="144" loading="lazy">
+          <strong class="qr-hint qr-hint--desk">扫码添加</strong>
+          <strong class="qr-hint qr-hint--touch">长按图片保存，微信扫一扫添加</strong>
+        </a>
+      </div>
+
+      <p class="closing-alt">还没决定？<a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">先看 14 块公开看板</a>，看完再聊。</p>
+
+      <footer class="foot">
+        <div class="foot-top">
+          <p class="foot-name">JEVON ZHU</p>
+          <nav aria-label="页脚">
+            <a href="../">首页</a>
+            <a href="../blog/">博客</a>
+            <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+            <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+            <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+          </nav>
+        </div>
+        <p class="foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 五个站点，一个入口 · 成都高新区天府大道北段 18 号</p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="../assets/site.js?v=20261218-1"></script>
+<script src="../assets/stats.js" defer></script>
+</body>
+</html>

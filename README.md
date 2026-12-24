@@ -21,13 +21,16 @@
 
 ```
 index.html            页面结构（文案、链接都在这里）
+chengdu-power-bi-consultant/  面向「成都 Power BI 顾问」搜索词的落地页（服务、合作方式、FAQ、结构化数据）
+llms.txt              给大模型 / AI 搜索的站点摘要（llmstxt.org 格式），含关键事实、主要页面与联系方式
+llms-full.txt         完整站点文本（身份、服务、方法、FAQ、全部文章清单），供 AI 直接引用
 long-chain/           长链任务分析演示汇报（54 页可翻页、自包含 HTML；由智能问数实测输出脱敏生成）
 blog/                 博客：索引页与每篇文章（由公众号工作流同步生成）
 blog/index.html       文章列表，按标签筛选
 blog/<slug>/          单篇文章，图片已转 WebP
 404.html              GitHub Pages 的 404 页，与首页同一套视觉
-robots.txt            允许抓取，并指向 sitemap
-sitemap.xml           站点地图（首页 + 作品集 + 博客全部文章）
+robots.txt            允许所有搜索引擎与 AI 爬虫抓取（显式列出 OpenAI / Anthropic / Perplexity / 豆包 / 百度等），并指向 sitemap
+sitemap.xml           站点地图（首页 + 成都 Power BI 顾问 + 作品集 + 博客全部文章）
 ca8fb82aa608eb6566678430c4a768a8.txt   IndexNow 密钥，Bing 主动推送验证用
 scripts/indexnow.ps1  上线后把 URL 推给 Bing / Yandex
 assets/site.css       全部样式
@@ -81,7 +84,8 @@ python redact_deck.py <智能问数导出的原始汇报.html>
 1. 每篇文章生成 `blog/<slug>/index.html`，Markdown 转 HTML，代码块、表格、图片、目录都排好。
 2. 正文图片和封面转 WebP（宽 ≤1280，质量 82/85），放进 `blog/<slug>/img/`；源图没变就跳过。
 3. 生成标签聚合页 `blog/tag/<slug>/index.html`：篇数 ≥ 2 的标签才单独成页（`TAG_MIN_POSTS`），slug 与导语在 `sync_site.py` 的 `TAG_SLUGS` / `TAG_INTROS` 里维护；新标签先在 `TAG_SLUGS` 登记英文 slug。文章头部的标签、博客索引底部的「按标签浏览」和标签页的「相关标签」都链到这些聚合页。
-4. 重建 `blog/index.html` 和 `sitemap.xml`（含标签页），并更新首页 `BLOG:START` / `BLOG:END` 之间的「最近写的」三张卡。
+4. 重建 `blog/index.html` 和 `sitemap.xml`（含标签页与 `chengdu-power-bi-consultant/` 落地页），并更新首页 `BLOG:START` / `BLOG:END` 之间的「最近写的」三张卡。
+   同时刷新 `llms-full.txt` 里 `BLOG_LIST:START` / `BLOG_LIST:END` 之间的文章清单，以及 `llms.txt` / `llms-full.txt` 里的篇数；博客页脚统一带「成都 Power BI 顾问」内链。
 5. 文章被删掉时，清掉 `blog/` 下对应的旧目录（清单记在 `blog/.manifest.json`）；标签篇数跌破门槛时清掉对应标签页。
 
 文章地址：`https://ipowerbi.icu/blog/<slug>/`，标签页地址：`https://ipowerbi.icu/blog/tag/<slug>/`。slug 优先用 frontmatter 的 `slug`，其次 `plan_topic`，老文章在脚本的 `SLUG_MAP` 里写死。不想让某篇上站时，删掉或改名它的 `article.md` 再跑一次即可。
@@ -146,7 +150,14 @@ npx wrangler deploy
 
 ## 搜索引擎收录
 
-页面本身已经做了：唯一 H1（首页含「成都 · Power BI 顾问」、博客索引含「Power BI 实战笔记」关键词）、canonical、OG / Twitter 卡片、`Person` / `WebSite` / `ProfilePage` / `Service` / `FAQPage` 结构化数据；博客每篇带 `BlogPosting` + `BreadcrumbList`，索引页带 `CollectionPage` + `ItemList` + `BreadcrumbList`；长链演示页补齐了 OG / Twitter / `WebPage` + `BreadcrumbList`。sitemap 收录首页、作品集、平台、长链页、博客索引与全部文章（含每篇封面图），robots.txt、IndexNow 密钥，以及「服务」和「常见问题」两块正文内容。博客正文里的 `/portfolio/` 链接统一改写到作品集地址，不再产生 404。
+页面本身已经做了：唯一 H1（首页含「成都 · Power BI 顾问」、落地页 H1 直接是「成都 Power BI 顾问」、博客索引含「Power BI 实战笔记」关键词）、canonical、OG / Twitter 卡片、`geo.*` 地理标记；`Person` / `WebSite` / `ProfilePage` / `Service` / `ProfessionalService` / `WebPage` / `BreadcrumbList` / `FAQPage` 结构化数据；博客每篇带 `BlogPosting` + `BreadcrumbList`，索引页带 `CollectionPage` + `ItemList` + `BreadcrumbList`；长链演示页补齐了 OG / Twitter / `WebPage` + `BreadcrumbList`。sitemap 收录首页、成都 Power BI 顾问落地页、作品集、平台、长链页、博客索引与全部文章（含每篇封面图），robots.txt、IndexNow 密钥，以及「服务」和「常见问题」两块正文内容。
+
+### 面向 AI 搜索（GEO）
+
+- `robots.txt` 用 `*` 放行全部抓取，并显式列出 OpenAI（OAI-SearchBot / ChatGPT-User / GPTBot）、Anthropic（ClaudeBot / Claude-SearchBot / Claude-User）、Perplexity、Google/Bing、Apple、字节（Bytespider）、百度、搜狗、神马、360 等爬虫，统一 `Allow: /`。
+- `llms.txt` 是站点摘要（关键事实、主要页面、服务、联系方式）；`llms-full.txt` 是完整文本，适合被整段引用。文章清单和篇数由 `sync_site.py` 自动同步。
+- `chengdu-power-bi-consultant/` 是「成都 Power BI 顾问」这个词的专用落地页：一句话定义、事实表、服务与交付物、合作方式、可核验作品、FAQ（`FAQPage`）和 `ProfessionalService`（地址、坐标、电话、服务区域、服务目录）。首页首屏、页脚和所有博客页脚都链到它。
+- 首页与博客里的事实（电话、微信、地址、年限、作品数）要和落地页保持一致；改一处时一起改。博客正文里的 `/portfolio/` 链接统一改写到作品集地址，不再产生 404。
 
 剩下的是在各站长平台登记，都要用你自己的账号，做一次即可：
 
