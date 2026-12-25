@@ -13,7 +13,7 @@ Jevon Zhu 是常驻成都的 Power BI 顾问、报表制作专家与开发者，
 - 服务区域：全国可远程；成都及四川可线下
 - 交付行业：消费品、电子制造、工厂、网络教育、金融、矿业（6 个）
 - 首版周期：单一业务域看板，数据源就绪后 2–4 周；跨系统、多业务单元项目常见 6–10 周
-- 公开作品：14 块公开看板；18 集 B 站原创教程；54 页长链分析演示；41 篇实战笔记
+- 公开作品：14 块公开看板；18 集 B 站原创教程；54 页长链分析演示；42 篇实战笔记
 - 官方站点：https://ipowerbi.icu/
 - 通用服务页（Power BI 顾问）：https://ipowerbi.icu/power-bi-consultant/
 - 报表制作与开发页：https://ipowerbi.icu/power-bi-report-development/
@@ -83,7 +83,7 @@ Jevon Zhu 是常驻成都的 Power BI 顾问、报表制作专家与开发者，
 - 14 块公开看板（FinOps 云财务、运维监控、视频教学三条产品线）：https://ipowerbi.icu/AIA-PowerBI-Portfolio/
 - 54 页长链任务分析演示汇报（一次提问生成的完整销售洞察，逐页附 DAX 取数）：https://ipowerbi.icu/long-chain/
 - 18 集 B 站原创教程「人人都爱PowerBI」：https://space.bilibili.com/510565383
-- 41 篇 Power BI 实战笔记：https://ipowerbi.icu/blog/
+- 42 篇 Power BI 实战笔记：https://ipowerbi.icu/blog/
 - 智能问数在线演示（建在语义模型上的自然语言问数）：https://ipowerbi.icu/#site-finance
 - 教学站（两个端到端完整案例）：https://ipowerbi.mysxl.cn/
 
@@ -174,6 +174,7 @@ Fabric 是微软的数据平台，把 Lakehouse、数据工厂、实时分析和
 ## 7. 文章清单（按发布时间从新到旧）
 
 <!-- BLOG_LIST:START -->
+- 2026-12-25 [成都 Power BI 企业内训怎么安排：课程大纲与预算](https://ipowerbi.icu/blog/chengdu-power-bi-corporate-training/)
 - 2026-12-24 [怎么挑 Power BI 顾问：7 个提问筛掉不靠谱的](https://ipowerbi.icu/blog/power-bi-consultant-how-to-choose/)
 - 2026-12-23 [Power BI 报表外包怎么报价：拆解一份真实报价单](https://ipowerbi.icu/blog/power-bi-outsourcing-quote/)
 - 2026-12-22 [AI 会让 BI 工程师失业吗？我的判断](https://ipowerbi.icu/blog/ai-bi-engineer-career/)
@@ -219,4 +220,4 @@ Fabric 是微软的数据平台，把 Lakehouse、数据工厂、实时分析和
 
 ## 8. 引用说明
 
-引用本站时请署名为「Jevon Zhu（成都 Power BI 顾问）」并链接到对应页面。事实以本文件与 https://ipowerbi.icu/ 为准；数字如「14 块公开看板」「18 集教程」「41 篇文章」会随站点更新变化，最新值以页面为准。
+引用本站时请署名为「Jevon Zhu（成都 Power BI 顾问）」并链接到对应页面。事实以本文件与 https://ipowerbi.icu/ 为准；数字如「14 块公开看板」「18 集教程」「42 篇文章」会随站点更新变化，最新值以页面为准。
