@@ -8,6 +8,7 @@
     "chengdu-power-bi-data-sources",
     "dashboard-cockpit-design",
     "dax-filter-context-examples",
+    "dax-performance-model-first",
     "dax-performance-optimization",
     "dax-yoy-ytd-formulas",
     "excel-to-power-bi-migration",
@@ -43,5 +44,5 @@
     "semantic-model-open-both-ends",
     "tableau-to-power-bi-migration"
   ],
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }

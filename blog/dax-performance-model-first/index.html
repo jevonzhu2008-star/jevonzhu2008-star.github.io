@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAX 性能优化：先看清模型再动函数 · Jevon Zhu · Power BI 笔记</title>
+<meta name="description" content="四条 DAX 与性能线索：全文搜索进预览、模型导出工具升级、空日期与空白行、DAX Studio 更新。合起来是一句话：优化 DAX 之前，先把模型看清楚，再谈函数怎么写。">
+<meta name="author" content="Jevon Zhu">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://ipowerbi.icu/blog/dax-performance-model-first/">
+<link rel="alternate" hreflang="zh-CN" href="https://ipowerbi.icu/blog/dax-performance-model-first/">
+<link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/dax-performance-model-first/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DAX 性能优化：先看清模型再动函数 · Jevon Zhu · Power BI 笔记">
+<meta property="og:description" content="四条 DAX 与性能线索：全文搜索进预览、模型导出工具升级、空日期与空白行、DAX Studio 更新。合起来是一句话：优化 DAX 之前，先把模型看清楚，再谈函数怎么写。">
+<meta property="og:url" content="https://ipowerbi.icu/blog/dax-performance-model-first/">
+<meta property="og:image" content="https://ipowerbi.icu/blog/dax-performance-model-first/cover.webp">
+<meta property="og:image:alt" content="DAX 性能的账，一半记在模型上">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:author" content="Jevon Zhu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DAX 性能优化：先看清模型再动函数 · Jevon Zhu · Power BI 笔记">
+<meta name="twitter:description" content="四条 DAX 与性能线索：全文搜索进预览、模型导出工具升级、空日期与空白行、DAX Studio 更新。合起来是一句话：优化 DAX 之前，先把模型看清楚，再谈函数怎么写。">
+<meta name="twitter:image" content="https://ipowerbi.icu/blog/dax-performance-model-first/cover.webp">
+<meta name="twitter:image:alt" content="DAX 性能的账，一半记在模型上">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../../assets/blog.css?v=20261218-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://ipowerbi.icu/blog/dax-performance-model-first/#article",
+      "headline": "DAX 性能优化：先看清模型再动函数",
+      "description": "四条 DAX 与性能线索：全文搜索进预览、模型导出工具升级、空日期与空白行、DAX Studio 更新。合起来是一句话：优化 DAX 之前，先把模型看清楚，再谈函数怎么写。",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://ipowerbi.icu/#person",
+        "name": "Jevon Zhu",
+        "url": "https://ipowerbi.icu/",
+        "image": "https://ipowerbi.icu/assets/about-portrait-480.webp"
+      },
+      "image": "https://ipowerbi.icu/blog/dax-performance-model-first/cover.webp",
+      "keywords": "DAX 性能优化、Power BI、DAX、性能优化、语义模型、DAX Studio",
+      "articleSection": "Power BI",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://ipowerbi.icu/blog/#blog",
+        "name": "Jevon Zhu · Power BI 笔记",
+        "url": "https://ipowerbi.icu/blog/",
+        "inLanguage": "zh-CN"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ipowerbi.icu/blog/dax-performance-model-first/"
+      },
+      "wordCount": 3603
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ipowerbi.icu/blog/dax-performance-model-first/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://ipowerbi.icu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "博客",
+          "item": "https://ipowerbi.icu/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DAX 性能的账，一半记在模型上",
+          "item": "https://ipowerbi.icu/blog/dax-performance-model-first/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="blog-page">
+<a class="skip" href="#main">跳到正文</a>
+<header class="blog-nav">
+  <div class="blog-nav-inner">
+    <a class="blog-wordmark" href="../../"><img src="../../assets/avatar-96.png" alt="" width="26" height="26">JEVON ZHU</a>
+    <nav class="blog-nav-links" aria-label="页面导航">
+      <a href="../../#services">服务</a><a href="../../#site-ipowerbi">作品</a><a href="../../#about">关于</a><a href="../../blog/">博客</a>
+    </nav>
+    <a class="blog-nav-cta" href="../../#contact">联系</a>
+    <button class="blog-nav-toggle" type="button" aria-expanded="false" aria-controls="blog-drawer" aria-label="打开菜单">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <span class="read-bar" aria-hidden="true"></span>
+  </div>
+  <div class="blog-drawer" id="blog-drawer" hidden>
+    <a href="../../#services">服务</a>
+<a href="../../#site-ipowerbi">作品</a>
+<a href="../../#about">关于</a>
+<a href="../../blog/">博客</a>
+  </div>
+</header>
+<main id="main">
+  <article class="article">
+    <header class="article-head">
+      <div class="blog-wrap">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="../../">首页</a><span class="sep" aria-hidden="true">/</span>
+          <a href="../../blog/">博客</a><span class="sep" aria-hidden="true">/</span>
+          <span>DAX 性能的账，一半记在模型上</span>
+        </nav>
+        <p class="article-meta">
+          <time datetime="2026-12-26">2026 年 12 月 26 日</time>
+          <span class="sep" aria-hidden="true"></span>
+          <span>9 分钟读完</span>
+        </p>
+        <h1 class="article-title">DAX 性能的账，一半记在模型上</h1>
+        <p class="article-lead">四条线索都指向同一个结论：DAX 性能的账，一半记在模型上。先看清模型，再改 DAX。</p>
+        <ul class="post-tags"><li><a href="../../blog/tag/power-bi/">Power BI</a></li><li><a href="../../blog/tag/dax/">DAX</a></li><li><a href="../../blog/tag/tag-aa8c0c/">性能优化</a></li><li><a href="../../blog/tag/semantic-model/">语义模型</a></li><li><a href="../../blog/tag/dax-studio/">DAX Studio</a></li></ul>
+      </div>
+    </header>
+    <figure class="article-cover">
+      <img src="cover.webp" alt="DAX 性能的账，一半记在模型上" width="900" height="383" fetchpriority="high">
+    </figure>
+    <div class="blog-wrap article-layout">
+      <div class="prose">
+<p>DAX 写得对不对，和 DAX 跑得快不快，是两件事。前者看函数，后者看模型。这一组素材来自 SQLBI、BI Insight 和 DAX Studio，时间从 11 月上旬排到 12 月初。四件事看着不相干：一个刚进预览的 DAX 全文搜索、一篇讲空日期怎么处理、一个模型导出工具升到 v2、一个编辑器的小版本更新。放在一起看，它们都在回答同一个问题——动手改 DAX 之前，你手里有没有这个模型的事实？性能这件事，猜是最贵的。</p>
+<h2 id="全文搜索进了-dax-代价记在模型上">全文搜索进了 DAX，代价记在模型上</h2>
+<p>SQLBI 11 月中旬介绍了 DAX 的全文搜索。功能 2026 年 9 月进预览，一起来的还有两个函数：TEXTCONTAINS 判断有没有匹配，TEXTSIMILARITY 返回相关度分数。</p>
+<p>它解决的是一笔旧账。以前在筛选器里做「包含」，翻译成 DAX 是 CONTAINSSTRING 或者 SEARCH，按字符匹配。搜 phone，headphones 和 microphone 都会被包含进来。全文索引按词切分（token），再做词干还原（stemming）：running 和 runs 都归到 run，runner 另算。于是搜 phone 能搜到 phones，搜不到 headphones。它还能容忍拼写错误、按相关度排序，这些 CONTAINSSTRING 都做不到。</p>
+<p>开关在列属性上，叫 fullTextIndexingBehavior，要求模型 compatibility level 1708 或更高，只对 Import、Dual、Direct Lake 存储模式下的字符串列生效。三个值：Full 每次处理表都建索引；Explicit 只在你通过 XMLA endpoint 显式触发索引刷新时才建；Off 不建，列上用了 TEXTCONTAINS 或 TEXTSIMILARITY 会直接报错。</p>
+<p>SQLBI 把代价说得很直：索引增加内存占用，也拉长模型刷新时间。所以只建议给真正需要搜索的列开，比如商品描述、客服工单正文。界面里这个属性和 String Indexing Behavior 长得一样，后者多一个 Auto（首次请求时才懒加载），但全文索引不支持 Auto。</p>
+<p>我的看法：按词搜和按字符搜，语义上是真进步。可它是拿内存和刷新时间换来的。文本列在模型里本来就是内存占用的大项——下面 BI Insight 的数字会证明这一点。开之前，先知道你要为它付多少。</p>
+<img alt="全文搜索进了 DAX，代价记在模型上" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="先做模型体检-exporter-v2-给出两个数字">先做模型体检：Exporter v2 给出两个数字</h2>
+<p>BI Insight 12 月初写了 Power BI Exporter v2。老版本的想法很简单：打开模型，跑一下，把每张表的数据和模型结构打成一个 zip。v2 多了 Excel 导出，也多了几个做模型审查时用得上的东西。</p>
+<p>四个模块。Model Insights 给模型总览：表、列、度量值、关系、行数、存储模式、内存占用、上次刷新时间。Performance Tuner 拆开看内存用在哪，并列出它发现的问题和建议的改法。Data Exporter 给每张表一个 Excel sheet 或 UTF-8 CSV，外加模型元数据，包括度量值的 DAX 表达式。Best practices 检查模型设计、DAX、维护、命名和格式，每条带优先级和建议动作。</p>
+<p>原文用两个 Adventure Works 模型演示。一个是 Import 模型，里面翻出一张将近 1.4 亿行的计算表。另一个是 Fabric 试用工作区里的 Direct Lake 模型，行数少得多，可两列文本合起来占了这个模型近一半内存。</p>
+<p>工具支持 Import、DirectQuery、composite 和 Direct Lake 模型，需要 Windows 上的 Power BI Desktop，安装包要在下载页填邮箱之后才能获取。</p>
+<p>我的看法：这两个数字比任何优化技巧都说明问题。遇到慢，第一反应是改度量值。但一张 1.4 亿行的计算表，或者两个吃掉一半内存的文本列，函数写得再漂亮也救不回来。反过来，想开全文搜索的文本列，正好就是这种内存大户，值不值得开，导出看一眼就清楚。提醒一句：整库导出意味着数据离开 Power BI，敏感模型要脱敏或走内部审批。</p>
+<img alt="先做模型体检：Exporter v2 给出两个数字" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="空日期-不是一个值的问题-是整个日期表的问题">空日期：不是一个值的问题，是整个日期表的问题</h2>
+<p>模型和内存都在模型层，SQLBI 的另一篇文章往关系层走了一步，讲的是空日期。blank row 是为了容纳无效关系而存在的：多端（many side）出现一端（one side）没有的键，模型就多出一行空白行。还有一个合法值也会触发它——BLANK。</p>
+<p>普通维度表好办。Customer 表可以加一行 CustomerKey = -1 的虚拟行，把 Sales 里的空值换成 -1，还能给它起个名字，比如「<no customer="">」，报表里不至于只看到一个空白。</no></p>
+<p>日期表不行。用 DateTime 列把 Sales 和 Date 连起来，Sales 里只要有 BLANK，Date 表就会冒出空白行。想加一行虚拟日期却无处下笔：日期在底层是浮点数，0 是 1899 年 12 月 30 日，-1 是 12 月 29 日，任何数字都是合法日期，没有「虚拟」这一说。</p>
+<p>想自己造虚拟日期，只剩一条路：把关系改成整数键，Date 表里放 -1 和一个 BLANK。副作用是日期列里有了 BLANK，就不能再用「标记为日期表」（Mark as a date table）。</p>
+<p>好消息在另一头：经典时间智能需要「标记为日期表」，日历型时间智能（Calendar-based time intelligence）不需要。Power BI 界面写着「标记为日期表」不推荐，SQLBI 的看法正相反——用经典时间智能时，就该开。所以要做虚拟日期，整数键和日历型时间智能两样都得配齐。</p>
+<p>我的看法：这不算性能问题，但它决定 DAX 算出来的结果干不干净。一个自动生成的空白行，会以「空白」的身份出现在 slicer 里，也会出现在度量值的结果里。做模型体检时，这一项该和内存分布放在同一张清单上。</p>
+<img alt="空日期：不是一个值的问题，是整个日期表的问题" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="dax-studio-pre-版-查看模型的门槛在变低">DAX Studio pre 版：查看模型的门槛在变低</h2>
+<p>模型在变，DAX 也在变，写 DAX 的工具同样在变。DAX Studio 11 月上旬发了 v3.7.0-pre4，预览说明里有两类东西。功能上：Comment Script 可以用 --&gt; 命令自动化查询会话；新的 ANTLR 解析器和代码补全引擎开了预览；Comment Script 命令、脚本变量、查询里定义的函数都有了 IntelliSense。体验上：Model Diagram 过滤能直接从查询依赖发现表；Power BI Desktop 的发现更快更稳；元数据加载也改进了，连接或切换数据库时界面少卡。</p>
+<p>修复清单也很长：补全在空格、逗号、左括号后的插入；切换新解析器要重开文档；连接字符串里的特殊字符、令牌认证、RLS 和 Power BI 端点；脚本里 Clear Cache 的执行一致性。完整列表在 GitHub 的 release 页。</p>
+<p>我的看法：这是 pre 版，不是让你明天就换生产工具。但方向很清楚：DAX Studio 在减少「连接、看模型、写查询」这几步的摩擦。模型一大，连上去等元数据加载那几秒，用过的人都懂。查看模型的成本越低，越多人愿意先看再改。</p>
+<img alt="DAX Studio pre 版：查看模型的门槛在变低" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="横向比较-四条线索-一条链">横向比较：四条线索，一条链</h2>
+<p>四条素材，两条 SQLBI，一条 BI Insight，一条 DAX Studio 更新日志。时间从 11 月 7 日排到 12 月 5 日。没有哪条反驳另一条，连起来是一条链：Exporter 量出文本列能吃掉近一半内存；全文搜索告诉你新的索引同样要拿内存和刷新时间换；空日期提醒你建模里一个不起眼的空值会一路影响 DAX 的结果；DAX Studio 在降低「看清模型」的门槛。</p>
+<p>真正的趋势是重心在挪。DAX 在加新东西——按词搜索、容错、相关度排序，但每一样都要付模型层的代价。性能优化从「把度量值写巧」转向「先把模型看清」。</p>
+<p>也有两处张力。微软把更多能力放进 DAX，SQLBI 在逐条提醒成本；Power BI 界面说「标记为日期表」不推荐，SQLBI 说用经典时间智能就该开。官方建议和一线实践并不总站在一边。听谁的？听证据，听你那个模型测出来的数。</p>
+<p>单看每一条，是一个新功能、一个工具、一个建模坑、一次小版本更新。合起来看是一句话：性能的瓶颈，一半在你没想到的地方。</p>
+<h2 id="我的判断">我的判断</h2>
+<p>值得跟，但按优先级分层。</p>
+<p><strong>模型体检（Exporter v2）：现在就能做。</strong> 准备碰性能之前，先导出看内存分布和最佳实践检查。两个例子已经说明问题：1.4 亿行的计算表、吃掉一半内存的文本列。数据会离开 Power BI，敏感模型先脱敏或走审批。</p>
+<p><strong>空日期处理：按需。</strong> 用经典时间智能、关系建在 DateTime 上，一切正常就别动。等自动 blank row 已经在 slicer 里露头，再改成整数键 + 日历型时间智能 + 虚拟行。</p>
+<p><strong>DAX 全文搜索：观望。</strong> 还在预览，先别在生产模型开。真要做商品描述、工单正文的搜索，只挑一两列开 Full，盯住内存和刷新时间，别把字符串列默认全开。</p>
+<p><strong>DAX Studio pre：观望。</strong> 等正式版，稳定版先用着。</p>
+<p>需要梳理语义模型或做性能体检，可以看<a href="../../#services">咨询服务</a>；更多 DAX 和建模的文章在<a href="../../blog/">博客</a>；想直接聊你的场景，<a href="../../#contact">联系我</a>。</p>
+<p>优化 DAX 的第一步，常常不是打开 DAX。</p>
+      </div>
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">目录</p>
+        <ul><li><a href="#全文搜索进了-dax-代价记在模型上">全文搜索进了 DAX，代价记在模型上</a></li><li><a href="#先做模型体检-exporter-v2-给出两个数字">先做模型体检：Exporter v2 给出两个数字</a></li><li><a href="#空日期-不是一个值的问题-是整个日期表的问题">空日期：不是一个值的问题，是整个日期表的问题</a></li><li><a href="#dax-studio-pre-版-查看模型的门槛在变低">DAX Studio pre 版：查看模型的门槛在变低</a></li><li><a href="#横向比较-四条线索-一条链">横向比较：四条线索，一条链</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+      </aside>
+    </div>
+    <div class="blog-wrap">
+      <section class="related" aria-label="相关阅读">
+        <h2 class="related-title">相关阅读</h2>
+        <ul class="related-list">
+          <li><a href="../../blog/dax-performance-optimization/"><strong>DAX 度量值跑得慢？先定位，再改这 6 处</strong><span class="related-meta">2026 年 11 月 17 日 · 8 分钟</span></a></li>
+          <li><a href="../../blog/power-bi-copilot-review/"><strong>Power BI Copilot 实测：能替你做多少分析？</strong><span class="related-meta">2026 年 12 月 16 日 · 9 分钟</span></a></li>
+          <li><a href="../../blog/semantic-model-ai-readiness-four-ways/"><strong>AI 问数有四条入口，能不能问对全看语义模型</strong><span class="related-meta">2026 年 12 月 19 日 · 11 分钟</span></a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="blog-wrap"><nav class="post-nav post-nav--single" aria-label="上下篇"><a href="../../blog/chengdu-power-bi-corporate-training/"><span class="dir">← 上一篇</span><strong>成都 Power BI 企业内训怎么安排：课程大纲与预算</strong></a></nav></div>
+    <div class="blog-wrap">
+    <footer class="article-end">
+      <div class="author-card">
+        <img src="../../assets/about-portrait-480.webp" alt="Jevon Zhu" width="56" height="56" loading="lazy">
+        <div>
+          <h2>Jevon Zhu · Power BI 顾问</h2>
+          <p>成都，十年报表开发与语义模型经验。写 Power BI、DAX、SAP BW 和 Microsoft Fabric 里真正卡住人的那部分。<a href="https://ipowerbi.icu/">看四个站点</a>。</p>
+        </div>
+      </div>
+      <div class="article-cta">
+        <a class="cta-main" href="../../#contact">聊聊你的报表</a>
+        <a class="cta-ghost" href="../../blog/">全部文章</a>
+      </div>
+    </footer></div>
+  </article>
+</main>
+<footer class="blog-foot">
+  <div class="blog-wrap">
+    <div class="blog-foot-top">
+      <p class="blog-foot-name">JEVON ZHU</p>
+      <nav aria-label="页脚">
+        <a href="../../">首页</a>
+        <a href="../../blog/">博客</a>
+        <a href="../../power-bi-consultant/">Power BI 顾问</a>
+        <a href="../../chengdu-power-bi-consultant/">成都 Power BI 顾问</a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">教学站</a>
+        <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">作品集</a>
+        <a href="https://app.ipowerbi.icu" target="_blank" rel="noopener">智能问数</a>
+      </nav>
+    </div>
+    <p class="blog-foot-copy">© 2026 Jevon Zhu · 成都 Power BI 报表顾问 · 四个站点，一个入口</p>
+  </div>
+</footer>
+<script src="../../assets/blog.js?v=20261117-2" defer></script>
+<script src="../../assets/stats.js" defer></script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 - 服务区域：全国可远程；成都及四川可线下
 - 交付行业：消费品、电子制造、工厂、网络教育、金融、矿业（6 个）
 - 首版周期：单一业务域看板，数据源就绪后 2–4 周；跨系统项目常见 6–10 周
-- 公开作品：14 块公开看板；18 集 B 站原创教程；54 页长链分析演示；42 篇实战笔记
+- 公开作品：14 块公开看板；18 集 B 站原创教程；54 页长链分析演示；43 篇实战笔记
 - 技术栈：Power BI、DAX、语义模型、Power Query、Microsoft Fabric、Databricks、SAP BW / ERP、SQL、FinOps、行级权限（RLS）
 - 联系方式：电话 186 0813 8487 · 微信 DoctorJevon · 邮箱 zhujh1164@163.com
 - 报价方式：按项目范围报价，先写清范围、交付物与验收标准；可只做报表体检、语义模型、DAX 调优或内训
@@ -24,7 +24,7 @@
 - [成都 Power BI 顾问（本地服务页）](https://ipowerbi.icu/chengdu-power-bi-consultant/): 成都 Power BI 顾问与报表制作专家的服务范围、交付物、周期、可核验作品与联系方法
 - [首页 Jevon Zhu · Power BI 顾问](https://ipowerbi.icu/): 个人与五个站点总入口（教学站、作品集、开发平台、智能问数、报表门户）
 - [Power BI 作品集](https://ipowerbi.icu/AIA-PowerBI-Portfolio/): 14 块公开看板，FinOps 云财务、运维监控与视频教学三条产品线
-- [Power BI 实战笔记（博客）](https://ipowerbi.icu/blog/): 42 篇原创文章，覆盖 DAX、语义模型、Fabric、报表设计与外包选型
+- [Power BI 实战笔记（博客）](https://ipowerbi.icu/blog/): 43 篇原创文章，覆盖 DAX、语义模型、Fabric、报表设计与外包选型
 - [长链任务分析演示](https://ipowerbi.icu/long-chain/): 一次提问生成的 54 页销售洞察汇报，逐页附 DAX 取数
 - [人人都爱 Power BI 教学站](https://ipowerbi.mysxl.cn/): 两个端到端完整案例与课程
 - [B 站频道「人人都爱PowerBI」](https://space.bilibili.com/510565383): 18 集原创视频教程
