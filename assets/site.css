@@ -1167,6 +1167,23 @@ html.nav-open body { overflow: hidden; }
 
 .panel .btn { margin-top: 42px; }
 
+/* 面板里并排的动作按钮（智能问数：在线演示 + Android App 下载） */
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 42px;
+}
+
+.panel-actions .btn { margin-top: 0; }
+
+@media (max-width: 560px) {
+  .panel-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 .panel-alt {
   margin-top: 16px;
   font-size: var(--fs-small);

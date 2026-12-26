@@ -85,6 +85,7 @@ Jevon Zhu 是常驻成都的 Power BI 顾问、报表制作专家与开发者，
 - 18 集 B 站原创教程「人人都爱PowerBI」：https://space.bilibili.com/510565383
 - 43 篇 Power BI 实战笔记：https://ipowerbi.icu/blog/
 - 智能问数在线演示（建在语义模型上的自然语言问数）：https://ipowerbi.icu/#site-finance
+- 智能问数 Android App（v0.7.1，APK 3.1 MB，加载的就是在线版）：https://ipowerbi.icu/assets/downloads/ChatBI-Android-0.7.1.apk
 - 教学站（两个端到端完整案例）：https://ipowerbi.mysxl.cn/
 
 客户原话（已脱敏）：

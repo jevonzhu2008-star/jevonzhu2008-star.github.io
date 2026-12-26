@@ -46,6 +46,8 @@ assets/fonts/         自托管 Manrope 可变字体
 assets/og-cover.jpg   社交分享卡片（1200×630）
 assets/wechat-qr.webp 微信二维码（从名片图裁切，联系区使用）
 assets/portfolio-promo.mp4   作品集宣传片（960×540 / 50 秒 / 1.8MB，无音轨）
+assets/downloads/ChatBI-Android-0.7.1.apk  智能问数 Android 手机 App（3.1MB，Capacitor 壳，加载的就是 https://app.ipowerbi.icu）
+```
 assets/shots/*.webp   截图（WebP 为主，jpg 仅作旧浏览器兜底）
 assets/shots/promo-poster.webp  宣传片封面帧
 ```
@@ -126,6 +128,7 @@ window.SITE_ANALYTICS = {
 | 点「复制」微信号 | `wechat_copy` | `wechat_copy` | `wechat_copy` |
 | 点开微信二维码 | `wechat_qr_open` | `wechat_qr_open` | `wechat_qr_open` |
 | 点去外部站点（作品集、平台、智能问数等） | `outbound_click`（带域名） | `outbound_click` | `outbound_click` |
+| 点「下载 Android App」（`index.html` 里 `#site-finance-app` 那一屏） | `app_download` | `app_download` | `app_download` |
 
 内容里带链接时统一加 UTM，GA4 里就能按来源看转化，规范见 `_content/内容营销计划.md`。
 
@@ -215,6 +218,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\baidu-push.ps1
 - **换截图**：重截 16:10 的 1600×1000 原图，导出 `-1600.webp`、`-800.webp` 两档（小图单档）；jpg 兜底保持同名同比例。`<img>` 上的 `width`/`height` 只是占位比例，跟着改成 1600×1000 即可。
 - **改文案**：首屏在 `.hero`，四个站点在 `.panel`，工作方法在 `.steps`，关于在 `.about`。
 - **换链接**：按钮和帧的 `<a href>` 指向对应页面；公开报表用的是 `app.powerbi.com/view` 的公开地址。
+- **换 App 版本**：新 APK 放进 `assets/downloads/`，改 `index.html` 里 `#site-finance-app` 那一屏的下载链接、版本号、大小，以及 JSON-LD 里 `MobileApplication` 的 `softwareVersion` / `downloadUrl` / `installUrl`，再同步 `llms.txt`、`llms-full.txt` 与 README 里的 APK 路径；旧 APK 删掉，避免仓库越攒越大。
 - **换分享卡片**：`assets/og-cover.jpg` 固定 1200×630，改文案后重出一张，并同步 `index.html` 里的 `og:image` / `twitter:image`。
 
 ## 已知取舍

@@ -108,6 +108,11 @@
       return;
     }
 
+    if (/\.apk(\?|#|$)/i.test(href)) {
+      track('app_download', link.getAttribute('data-track') || 'apk');
+      return;
+    }
+
     if (href.indexOf('http') === 0) {
       try {
         var target = new URL(href, location.href);

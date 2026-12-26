@@ -26,6 +26,7 @@
 - [Power BI 作品集](https://ipowerbi.icu/AIA-PowerBI-Portfolio/): 14 块公开看板，FinOps 云财务、运维监控与视频教学三条产品线
 - [Power BI 实战笔记（博客）](https://ipowerbi.icu/blog/): 43 篇原创文章，覆盖 DAX、语义模型、Fabric、报表设计与外包选型
 - [长链任务分析演示](https://ipowerbi.icu/long-chain/): 一次提问生成的 54 页销售洞察汇报，逐页附 DAX 取数
+- [智能问数](https://app.ipowerbi.icu/): 建在 Power BI 语义模型上的 AI 问数在线演示；Android App（v0.7.1）下载：https://ipowerbi.icu/assets/downloads/ChatBI-Android-0.7.1.apk
 - [人人都爱 Power BI 教学站](https://ipowerbi.mysxl.cn/): 两个端到端完整案例与课程
 - [B 站频道「人人都爱PowerBI」](https://space.bilibili.com/510565383): 18 集原创视频教程
 
