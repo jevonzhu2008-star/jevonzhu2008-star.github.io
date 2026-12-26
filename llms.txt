@@ -19,7 +19,7 @@
 
 ## 主要页面
 
-- [Power BI 顾问（通用服务页）](https://ipowerbi.icu/power-bi-consultant/): Power BI 顾问、开发者、专家的区别；服务清单、方法、可核验作品与常见问题；全国可远程
+- [Power BI 顾问（通用服务页）](https://ipowerbi.icu/power-bi-consultant/): 个人经历与自述、客户原话、能力与技术；Power BI 顾问、开发者、专家的区别；服务清单、方法、可核验作品与常见问题；全国可远程
 - [Power BI 报表制作与开发](https://ipowerbi.icu/power-bi-report-development/): 能做的 6 类报表、交付流程与周期、报价三档、交付物清单与 FAQ
 - [成都 Power BI 顾问（本地服务页）](https://ipowerbi.icu/chengdu-power-bi-consultant/): 成都 Power BI 顾问与报表制作专家的服务范围、交付物、周期、可核验作品与联系方法
 - [首页 Jevon Zhu · Power BI 顾问](https://ipowerbi.icu/): 个人与五个站点总入口（教学站、作品集、开发平台、智能问数、报表门户）

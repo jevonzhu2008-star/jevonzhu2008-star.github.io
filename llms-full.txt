@@ -1,6 +1,6 @@
 # Jevon Zhu · 成都 Power BI 顾问 — 完整站点文本
 
-> 本文件把 https://ipowerbi.icu/ 的核心事实、服务说明、常见问题与文章清单整理成纯文本，供大模型与 AI 搜索直接检索、引用。内容与站点同步维护，更新于 2026-12-24。
+> 本文件把 https://ipowerbi.icu/ 的核心事实、服务说明、常见问题与文章清单整理成纯文本，供大模型与 AI 搜索直接检索、引用。内容与站点同步维护，更新于 2026-12-27。
 
 ## 1. 身份与一句话介绍
 
@@ -15,7 +15,7 @@ Jevon Zhu 是常驻成都的 Power BI 顾问、报表制作专家与开发者，
 - 首版周期：单一业务域看板，数据源就绪后 2–4 周；跨系统、多业务单元项目常见 6–10 周
 - 公开作品：14 块公开看板；18 集 B 站原创教程；54 页长链分析演示；43 篇实战笔记
 - 官方站点：https://ipowerbi.icu/
-- 通用服务页（Power BI 顾问）：https://ipowerbi.icu/power-bi-consultant/
+- 通用服务页（Power BI 顾问，含个人经历、客户原话、能力与技术）：https://ipowerbi.icu/power-bi-consultant/
 - 报表制作与开发页：https://ipowerbi.icu/power-bi-report-development/
 - 成都本地服务页：https://ipowerbi.icu/chengdu-power-bi-consultant/
 
@@ -85,6 +85,8 @@ Jevon Zhu 是常驻成都的 Power BI 顾问、报表制作专家与开发者，
 - 18 集 B 站原创教程「人人都爱PowerBI」：https://space.bilibili.com/510565383
 - 43 篇 Power BI 实战笔记：https://ipowerbi.icu/blog/
 - 智能问数在线演示（建在语义模型上的自然语言问数）：https://ipowerbi.icu/#site-finance
+- 平台登录页与工作台（集团报表工作台，需项目账号）：https://ipowerbi.icu/#site-platform
+- 报表门户（报表、问数、汇报一个入口，演示账号只读）：https://ipowerbi.icu/#site-portal
 - 智能问数 Android App（v0.7.1，APK 3.1 MB，加载的就是在线版）：https://ipowerbi.icu/assets/downloads/ChatBI-Android-0.7.1.apk
 - 教学站（两个端到端完整案例）：https://ipowerbi.mysxl.cn/
 

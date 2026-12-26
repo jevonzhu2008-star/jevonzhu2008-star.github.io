@@ -9,7 +9,7 @@
 - **PBI 报表开发平台** — <https://ipowerbi.icu/L2-data-platform/>
 - **智能问数** — <https://app.ipowerbi.icu/>（登录页公开，目前需要口令访问）
 
-页面按「一屏一站」组织：首屏讲人，随后教学站、作品集、平台、智能问数各占一屏，接着是「做报表的方法」、关于和联系。亮色底、Power BI 黄作签名色、黑色胶囊按钮。
+页面按「一屏一站」组织：首屏讲人，随后教学站、作品集、平台、智能问数各占一屏，接着是「做报表的方法」、关于和联系。首页「关于」只留一段自述和照片，完整介绍（经历、客户原话、能力与技术）在 `power-bi-consultant/#about`。亮色底、Power BI 黄作签名色、黑色胶囊按钮。
 
 ## 本地打开
 
@@ -21,7 +21,7 @@
 
 ```
 index.html            页面结构（文案、链接都在这里）
-power-bi-consultant/  通用服务页：Power BI 顾问 / 专家 / 开发者分别指什么、服务清单、FAQ（全国可远程）
+power-bi-consultant/  通用服务页：个人经历（#about）、客户原话（#voices）、能力与技术（#stack），以及 Power BI 顾问 / 专家 / 开发者分别指什么、服务清单、方法、可核验作品、FAQ（全国可远程）
 power-bi-report-development/  报表制作页：能做哪些报表、流程与周期、报价三档、交付物、FAQ
 chengdu-power-bi-consultant/  面向「成都 Power BI 顾问」搜索词的落地页（服务、合作方式、FAQ、结构化数据）
 llms.txt              给大模型 / AI 搜索的站点摘要（llmstxt.org 格式），含关键事实、主要页面与联系方式
@@ -163,7 +163,7 @@ npx wrangler deploy
 - `robots.txt` 用 `*` 放行全部抓取，并显式列出 OpenAI（OAI-SearchBot / ChatGPT-User / GPTBot）、Anthropic（ClaudeBot / Claude-SearchBot / Claude-User）、Perplexity、Google/Bing、Apple、字节（Bytespider）、百度、搜狗、神马、360 等爬虫，统一 `Allow: /`。
 - `llms.txt` 是站点摘要（关键事实、主要页面、服务、联系方式）；`llms-full.txt` 是完整文本，适合被整段引用。文章清单和篇数由 `sync_site.py` 自动同步。
 - 三个落地页共用 `assets/lp.css`，各自带 `FAQPage` + `BreadcrumbList` + `Service`/`ProfessionalService`：
-  - `power-bi-consultant/` — 通用词「Power BI 顾问 / 专家 / 开发者」，含四个角色的区别解释、服务清单、FAQ；首页首屏与所有博客页脚链到它。
+  - `power-bi-consultant/` — 通用词「Power BI 顾问 / 专家 / 开发者」，也是完整的个人介绍页（关于、客户原话、能力与技术）；含四个角色的区别解释、服务清单、可核验作品与 FAQ；首页首屏、首页「关于」与所有博客页脚链到它。
   - `power-bi-report-development/` — 「Power BI 报表制作 / 报表开发 / 外包」，含六类报表、流程周期、三档报价区间、交付物清单。
   - `chengdu-power-bi-consultant/` — 「成都 Power BI 顾问」，含本地合作方式与地址坐标。
 - 首页标题用「Power BI 顾问 · 报表制作专家 Jevon Zhu｜成都 · 全国可远程」，覆盖不带城市的模糊词；服务区的 6 项在不同页面用同一套口径描述。
@@ -216,7 +216,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\baidu-push.ps1
 ## 修改
 
 - **换截图**：重截 16:10 的 1600×1000 原图，导出 `-1600.webp`、`-800.webp` 两档（小图单档）；jpg 兜底保持同名同比例。`<img>` 上的 `width`/`height` 只是占位比例，跟着改成 1600×1000 即可。
-- **改文案**：首屏在 `.hero`，四个站点在 `.panel`，工作方法在 `.steps`，关于在 `.about`。
+- **改文案**：首屏在 `.hero`，四个站点在 `.panel`，工作方法在 `.steps`，关于（首页精简自述）在 `.about`，完整介绍在 `power-bi-consultant/index.html` 的 `#about` / `#voices` / `#stack`。
 - **换链接**：按钮和帧的 `<a href>` 指向对应页面；公开报表用的是 `app.powerbi.com/view` 的公开地址。
 - **换 App 版本**：新 APK 放进 `assets/downloads/`，改 `index.html` 里 `#site-finance-app` 那一屏的下载链接、版本号、大小，以及 JSON-LD 里 `MobileApplication` 的 `softwareVersion` / `downloadUrl` / `installUrl`，再同步 `llms.txt`、`llms-full.txt` 与 README 里的 APK 路径；旧 APK 删掉，避免仓库越攒越大。
 - **换分享卡片**：`assets/og-cover.jpg` 固定 1200×630，改文案后重出一张，并同步 `index.html` 里的 `og:image` / `twitter:image`。

@@ -130,7 +130,7 @@
       "breadcrumb": { "@id": "https://ipowerbi.icu/power-bi-consultant/#breadcrumb" },
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-24",
-      "dateModified": "2026-12-24"
+      "dateModified": "2026-12-27"
     },
     {
       "@type": "BreadcrumbList",
@@ -218,7 +218,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261218-1">
+<link rel="stylesheet" href="../assets/site.css?v=20261227-1">
 <link rel="stylesheet" href="../assets/lp.css?v=20261224-1">
 </head>
 <body>
@@ -228,8 +228,10 @@
 <header class="nav" id="nav">
   <a class="wordmark" href="../"><img class="wordmark-avatar" src="../assets/avatar-96.png" srcset="../assets/avatar-192.png 2x" alt="" width="26" height="26">JEVON ZHU</a>
   <nav class="nav-links" aria-label="页面导航">
+    <a href="#about">关于</a>
     <a href="#services">服务</a>
     <a href="#roles">角色区别</a>
+    <a href="#voices">客户原话</a>
     <a href="#faq">常见问题</a>
     <a href="../blog/">博客</a>
   </nav>
@@ -240,10 +242,13 @@
   </button>
   <div class="nav-drawer" id="nav-drawer">
     <nav aria-label="移动端导航">
-      <a href="#services">服务</a>
+      <a href="#about">关于我</a>
       <a href="#roles">顾问 / 开发者 / 专家</a>
+      <a href="#services">服务</a>
       <a href="#method">做报表的方法</a>
       <a href="#proof">可核验的作品</a>
+      <a href="#voices">客户原话</a>
+      <a href="#stack">能力与技术</a>
       <a href="#faq">常见问题</a>
       <a href="../blog/">博客</a>
       <a href="../">首页</a>
@@ -285,6 +290,34 @@
         <div><dt>服务方式</dt><dd>完整项目或按段做<small>报表体检、DAX 调优、内训均可单独接</small></dd></div>
         <div><dt>联系</dt><dd><a href="tel:18608138487">186 0813 8487</a><small>微信 DoctorJevon</small></dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="lp-section" id="about">
+    <div class="wrap">
+      <div class="about-top">
+        <h2>关于我</h2>
+        <figure class="about-portrait">
+          <picture>
+            <source type="image/webp"
+                    srcset="../assets/about-portrait-480.webp 480w, ../assets/about-portrait-960.webp 960w"
+                    sizes="(max-width: 1080px) 72vw, 360px">
+            <img src="../assets/about-portrait.jpg" width="960" height="960" loading="lazy"
+                 alt="Jevon Zhu 的黑白肖像照">
+          </picture>
+          <figcaption>Jevon Zhu，成都</figcaption>
+        </figure>
+        <div class="about-body">
+          <p class="about-lead">我做 Power BI 十年。十年里做的其实是一件事：把数据变成能用于决策的报表——先把它讲明白，再把它做出来，最后交付进一家每天都要用它的公司。</p>
+          <p class="about-note">教学站讲方法与案例，作品集放做出来的看板，开发平台是交付现场，智能问数把问题变成答案，报表门户再把报表、问数和汇报收进一个入口。五块合起来，才是一份完整的简历。</p>
+          <dl class="about-facts">
+            <div><dt>现居</dt><dd>成都</dd></div>
+            <div><dt>身份</dt><dd>世界 500 强公司 BI 开发者</dd></div>
+            <div><dt>频道</dt><dd><a href="https://space.bilibili.com/510565383" target="_blank" rel="noopener">B 站「人人都爱PowerBI」</a></dd></div>
+            <div><dt>行业</dt><dd>消费品、电子制造、工厂、网络教育、金融、矿业</dd></div>
+          </dl>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -402,33 +435,92 @@
     <div class="wrap">
       <div class="lp-head">
         <h2>不用听我说，<br>这些都能当场点开</h2>
-        <p>作品、教程、演示和客户原话都公开在线，点开就能核验。</p>
+        <p>作品、教程和演示都公开在线，点开就能核验。</p>
       </div>
       <div class="lp-proof">
         <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/" target="_blank" rel="noopener">
           <span class="lp-num">01</span>
           <span><strong>14 块公开看板</strong><span>FinOps 云财务、运维监控与视频教学三条产品线，随便翻</span></span>
         </a>
-        <a href="../long-chain/">
+        <a href="../#site-platform">
           <span class="lp-num">02</span>
+          <span><strong>平台登录页与工作台</strong><span>集团报表工作台，需项目账号，登录后可见</span></span>
+        </a>
+        <a href="../#site-finance">
+          <span class="lp-num">03</span>
+          <span><strong>智能问数在线演示</strong><span>建在语义模型上的 AI 问数，只读演示账号打开就能问</span></span>
+        </a>
+        <a href="../long-chain/">
+          <span class="lp-num">04</span>
           <span><strong>54 页长链分析演示</strong><span>一次提问生成的完整销售洞察汇报，逐页附 DAX 取数</span></span>
         </a>
+        <a href="../#site-portal">
+          <span class="lp-num">05</span>
+          <span><strong>报表门户</strong><span>报表、问数、汇报一个入口，演示账号只读</span></span>
+        </a>
+        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">
+          <span class="lp-num">06</span>
+          <span><strong>教学站：两个端到端案例</strong><span>人人都爱 Power BI，方法和案例公开</span></span>
+        </a>
         <a href="https://space.bilibili.com/510565383" target="_blank" rel="noopener">
-          <span class="lp-num">03</span>
+          <span class="lp-num">07</span>
           <span><strong>18 集原创教程</strong><span>B 站「人人都爱PowerBI」，从入门到 DAX 进阶</span></span>
         </a>
         <a href="../blog/">
-          <span class="lp-num">04</span>
+          <span class="lp-num">08</span>
           <span><strong>40+ 篇 Power BI 实战笔记</strong><span>项目里踩过的坑和能直接拿走用的做法</span></span>
         </a>
-        <a href="https://ipowerbi.mysxl.cn/" target="_blank" rel="noopener">
-          <span class="lp-num">05</span>
-          <span><strong>教学站：两个端到端案例</strong><span>人人都爱 Power BI，方法和案例公开</span></span>
-        </a>
-        <a href="../#site-finance">
-          <span class="lp-num">06</span>
-          <span><strong>智能问数在线演示</strong><span>建在语义模型上的 AI 问数，只读演示账号打开就能问</span></span>
-        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="voices">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>客户原话</h2>
+        <p>只匿名到行业和角色，不摆姓名和头衔；项目背景写在引用下面。</p>
+      </div>
+      <div class="lp-quotes">
+        <figure>
+          <blockquote>以前云账单散在几个账号里，BU 之间口径不一致，说不清钱花在哪。现在预算 vs 实际、RI/SP 节省逐月能看，月度复盘直接拿这张看板开。</blockquote>
+          <figcaption><span class="lp-ctx">多云账号 · 云账单 + 资源标签 + 工单 · FinOps 看板纳入月度复盘</span>制造业 · 财务</figcaption>
+        </figure>
+        <figure>
+          <blockquote>集团这边数据分散在 SAP 和几个业务系统里，最难的是口径对齐。取数和语义模型理顺之后，各业务单元第一次能对着同一份数开会。</blockquote>
+          <figcaption><span class="lp-ctx">SAP ERP + 多业务系统 · 语义模型统一口径 · 集团经营会</span>集团 · 信息中心</figcaption>
+        </figure>
+        <figure>
+          <blockquote>培训用的是我们自己的数据，不是模板案例。两天下来团队能自己改口径、加页面，不用每次都找人。</blockquote>
+          <figcaption><span class="lp-ctx">电子制造 · 两天内训 · 用团队自己的数据</span>电子制造 · 数据分析</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="stack">
+    <div class="wrap">
+      <div class="lp-head">
+        <h2>能力与技术</h2>
+        <p>先写业务上能感知到的结果，再把支撑这些能力的技术压到第二层。</p>
+      </div>
+      <ul class="stack-value">
+        <li><strong>报表做出来就有人用</strong><span>手机、平板、会议室大屏都能直接打开，不装插件，不占 IT 排期。</span></li>
+        <li><strong>全公司说同一套数</strong><span>指标口径只存一份，改一处处处生效，开会不用先对半天数。</span></li>
+        <li><strong>云账单分得清</strong><span>成本归到业务单元，预算 vs 实际、RI/SP 节省逐月能看。</span></li>
+        <li><strong>一句话就能查到数</strong><span>不用写公式，像问同事一样问数据，答案带着出处。</span></li>
+      </ul>
+      <div class="stack-tech">
+        <h3>支撑这些能力的技术</h3>
+        <ul>
+          <li><strong>Power BI</strong><span>报表、语义模型、发布与权限</span></li>
+          <li><strong>DAX</strong><span>度量值、计算表、性能调优</span></li>
+          <li><strong>Microsoft Fabric</strong><span>Lakehouse、OneLake、语义模型直连</span></li>
+          <li><strong>Databricks</strong><span>湖仓建模、Delta 表、与 Power BI 对接</span></li>
+          <li><strong>SAP BW / ERP</strong><span>按月循环取数、维度对齐、报表数据接入</span></li>
+          <li><strong>FinOps</strong><span>云账单归集、预算 vs 实际、RI/SP 节省</span></li>
+          <li><strong>Power Query</strong><span>增量抽取、参数化、自定义函数</span></li>
+          <li><strong>SQL</strong><span>ODS 到 ADS 分层、宽表与指标加工</span></li>
+        </ul>
       </div>
     </div>
   </section>

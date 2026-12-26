@@ -1390,6 +1390,8 @@ html.nav-open body { overflow: hidden; }
   color: var(--ink-soft);
 }
 
+.about-cta { margin-top: 28px; }
+
 /* 可核验的产出：不写评价，只给能点开的入口 */
 .about-proof {
   margin-top: 56px;
@@ -1661,7 +1663,7 @@ html.nav-open body { overflow: hidden; }
   border-top: 1px solid rgba(20, 20, 19, 0.08);
 }
 
-.stack-tech h4 {
+.stack-tech h3 {
   font-family: var(--latin);
   font-size: var(--fs-small);
   font-weight: 700;
