@@ -144,7 +144,7 @@
     <div class="post-card-body">
       <p class="post-card-meta"><time datetime="2026-12-04">2026.12.04</time><span class="sep" aria-hidden="true"></span><span>7 分钟</span></p>
       <h2 class="post-card-title">Power BI 网关刷新失败：9 个排查方向</h2>
-      <p class="post-card-desc">刷新失败先别重装网关。按报错分成三类，再查凭据、身份映射、端口和时间窗口，9 个方向覆盖大部分故障。</p>
+      <p class="post-card-desc">Power BI 网关刷新失败，先别重装。按报错分成网关离线、凭据无效、连不上源三类，再逐个查服务、集群、凭据、身份映射、端口和时间窗口。9 个方向，附一张速查表。</p>
       <ul class="post-tags"><li>Power BI</li><li>网关</li><li>数据刷新</li><li>故障排查</li></ul>
       <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
     </div>
@@ -156,7 +156,7 @@
     <div class="post-card-body">
       <p class="post-card-meta"><time datetime="2026-12-03">2026.12.03</time><span class="sep" aria-hidden="true"></span><span>10 分钟</span></p>
       <h2 class="post-card-title">百万行数据只刷一天：Power BI 增量刷新配置指南</h2>
-      <p class="post-card-desc">增量刷新按日期分区，每次只重刷最近窗口，历史分区不动。配好参数和分区策略，百万行表也能压进刷新时限。</p>
+      <p class="post-card-desc">增量刷新按日期把事实表切成分区，每次只重刷最近一段窗口，历史分区不动。前提是日期列、RangeStart / RangeEnd 参数和能折叠的查询；发布后还有重新发布重建、UTC 时区和历史回补几个坑。</p>
       <ul class="post-tags"><li>Power BI</li><li>增量刷新</li><li>Power Query</li><li>数据刷新</li></ul>
       <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
     </div>

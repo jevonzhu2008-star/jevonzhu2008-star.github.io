@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabric 入口在换，Power BI 语义模型是地基 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="微软这五条更新表面各讲各的：Power BI 能用自然语言造 app，Copilot 并入 Microsoft 365，OneLake catalog 升成治理产品，微软站台 Apache Ossie，gateway 发了安全补丁。">
+<meta name="description" content="Power BI 能用自然语言搭 app，Copilot 并入 Microsoft 365，OneLake catalog 升成治理产品，微软和 Snowflake 一起推 Apache Ossie…">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/fabric-five-updates-entry-foundation/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Fabric 入口在换，Power BI 语义模型是地基 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="微软这五条更新表面各讲各的：Power BI 能用自然语言造 app，Copilot 并入 Microsoft 365，OneLake catalog 升成治理产品，微软站台 Apache Ossie，gateway 发了安全补丁。">
+<meta property="og:description" content="Power BI 能用自然语言搭 app，Copilot 并入 Microsoft 365，OneLake catalog 升成治理产品，微软和 Snowflake 一起推 Apache Ossie…">
 <meta property="og:url" content="https://ipowerbi.icu/blog/fabric-five-updates-entry-foundation/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/fabric-five-updates-entry-foundation/cover.webp">
 <meta property="og:image:alt" content="Fabric 五件事：入口在换，地基在搬">
@@ -23,7 +23,7 @@
 <meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fabric 入口在换，Power BI 语义模型是地基 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="微软这五条更新表面各讲各的：Power BI 能用自然语言造 app，Copilot 并入 Microsoft 365，OneLake catalog 升成治理产品，微软站台 Apache Ossie，gateway 发了安全补丁。">
+<meta name="twitter:description" content="Power BI 能用自然语言搭 app，Copilot 并入 Microsoft 365，OneLake catalog 升成治理产品，微软和 Snowflake 一起推 Apache Ossie…">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/fabric-five-updates-entry-foundation/cover.webp">
 <meta name="twitter:image:alt" content="Fabric 五件事：入口在换，地基在搬">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -41,7 +41,7 @@
       "@type": "BlogPosting",
       "@id": "https://ipowerbi.icu/blog/fabric-five-updates-entry-foundation/#article",
       "headline": "Fabric 入口在换，Power BI 语义模型是地基",
-      "description": "微软这五条更新表面各讲各的：Power BI 能用自然语言造 app，Copilot 并入 Microsoft 365，OneLake catalog 升成治理产品，微软站台 Apache Ossie，gateway 发了安全补丁。",
+      "description": "Power BI 能用自然语言搭 app，Copilot 并入 Microsoft 365，OneLake catalog 升成治理产品，微软和 Snowflake 一起推 Apache Ossie…",
       "datePublished": "2026-12-05",
       "dateModified": "2026-12-05",
       "inLanguage": "zh-CN",
@@ -73,7 +73,7 @@
         "@type": "WebPage",
         "@id": "https://ipowerbi.icu/blog/fabric-five-updates-entry-foundation/"
       },
-      "wordCount": 3102
+      "wordCount": 3168
     },
     {
       "@type": "BreadcrumbList",
@@ -139,7 +139,7 @@
           <span>8 分钟读完</span>
         </p>
         <h1 class="article-title">Fabric 五件事：入口在换，地基在搬</h1>
-        <p class="article-lead">五条更新看着各讲各的：App、Copilot、OneLake、Ossie、Gateway。合起来是一次定位调整——入口越做越轻，语义层这块地基越做越重，而且第一次开始能搬。</p>
+        <p class="article-lead">微软这五条更新表面各讲各的，放在一起读是一次定位调整：入口在做轻，语义层这块地基在做重，而且第一次变得可以搬走。对做 BI 的人来说，该补的是模型治理，不是新入口。</p>
         <ul class="post-tags"><li><a href="../../blog/tag/power-bi/">Power BI</a></li><li><a href="../../blog/tag/microsoft-fabric/">Microsoft Fabric</a></li><li><a href="../../blog/tag/semantic-model/">语义模型</a></li><li><a href="../../blog/tag/copilot/">Copilot</a></li><li><a href="../../blog/tag/onelake/">OneLake</a></li></ul>
       </div>
     </header>
@@ -148,57 +148,56 @@
     </figure>
     <div class="blog-wrap article-layout">
       <div class="prose">
-<p>这五条素材，拆开看不是一回事。</p>
-<p>Power BI 能用一句话造 app 了。Copilot 从 Power BI 里搬进了 Microsoft 365。OneLake catalog 被微软定成自己的数据治理产品。微软跑去给 Apache Ossie 站台。还有一个没人转发的 gateway 更新，版本号 3000.342。</p>
-<p>合起来是一个动作：入口做轻，地基做重。再往深一层看，这是微软第一次让这块地基开始可以搬走。</p>
-<h2 id="一-入口-从-打开报表-变成-说一句话">一、入口：从「打开报表」变成「说一句话」</h2>
-<p>Power BI at Ignite 那篇里有一句题眼：It starts where Power BI always has — with a semantic model you already trust.</p>
+<p>最近微软这一批更新里，有五条可以连着说：Power BI 可以用自然语言搭 app 了；Copilot 从 Power BI 里搬进了 Microsoft 365；OneLake catalog 被微软定成正式的数据治理产品；微软和 Snowflake 一起给 Apache Ossie 站台；还有一个很少被转发的 gateway 更新，版本号 3000.342。</p>
+<p>时间从十月底排到十一月。表面看各讲各的，合起来是一个动作：入口做轻，地基做重。再往深一层，这是微软第一次让这块地基开始可以搬走。</p>
+<h2 id="入口在变轻-从打开报表到描述需求">入口在变轻：从打开报表到描述需求</h2>
+<p>Power BI at Ignite 那篇文章里有一句很关键：It starts where Power BI always has — with a semantic model you already trust.</p>
 <p>新的 Power BI Desktop for Apps，起点不是空白画布，是你已经发布的那个语义模型。选模型，用自然语言描述想要的应用，agent 搭出来，你再改，再本地预览，最后发布到 Fabric。</p>
-<p>这段要读慢一点。它说的不是「Power BI 能造 app 了」，是「造 app 的起点被挪到了语义模型上」。数据、指标、关系、权限还是原来那套，变的只是外面那层壳。</p>
-<p>原文还特意补了一句：reports aren't going anywhere。报表不会消失，它仍是最快的探索和分享方式。Apps 补的是另一半——看完要动手的场景：填目标、审批、评论、保留共享状态。这两个不是替代关系，是入口分工。</p>
+<p>这段要读慢一点。它说的重点不在「Power BI 能造 app 了」，在「造 app 的起点被挪到了语义模型上」。数据、指标、关系、权限还是原来那套，变的只是外面那层壳。</p>
+<p>原文还特意补了一句：reports aren't going anywhere。报表不会消失，它仍是最快的探索和分享方式。Apps 补的是另一半：看完要动手的场景，填目标、审批、评论、保留共享状态。两个不是替代关系，是入口上的分工。</p>
 <p>可用性上，原文给的是：Power BI Pro 客户几周内能用，Premium Per User 还要等几个月。想试的，先确认许可证，不用急着排期。同批进入公开预览的还有 semantic views，原文只提了名字，细节还没展开，先记着。</p>
-<img alt="一、入口：从「打开报表」变成「说一句话」" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
-<h2 id="二-copilot-入口合并了-许可证分叉了">二、Copilot：入口合并了，许可证分叉了</h2>
+<img alt="入口在变轻：从打开报表到描述需求" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="copilot-并进-microsoft-365-许可证开始分叉">Copilot 并进 Microsoft 365，许可证开始分叉</h2>
 <p>Teo Lachev 那篇《Long Live the Copilot》是这组里最实用的一篇。他没写新闻稿，写的是自己打开 Fabric 管理后台、勾上预览、选一个语义模型之后的第一手感。</p>
 <p>他确认了一件事：独立的 Power BI Copilot 要退役，Microsoft Copilot 直接进 Power BI 和 Fabric。预览期两个入口并存。</p>
-<p>但他把重点放在一张表上。新入口的差别不在功能，在许可证：要用 Work IQ 把 Power BI 的结果和 Teams、Outlook、会议、文档里的上下文拼起来，得有付费的 Microsoft 365 Copilot 许可证；只用 Fabric IQ 的基础对话，Copilot Chat 就够。</p>
+<p>他把重点放在一张表上。新入口的差别不在功能，在许可证：要用 Work IQ 把 Power BI 的结果和 Teams、Outlook、会议、文档里的上下文拼起来，得有付费的 Microsoft 365 Copilot 许可证；只用 Fabric IQ 的基础对话，Copilot Chat 就够。</p>
 <p>他还提了一个企业客户的抱怨：用户原本在 Microsoft 365 E5 下能用的 Copilot，忽然没了。入口统一是好事，但统一之后，谁能用、用到哪一层，是一条比功能更硬的线。</p>
 <p>有一点要如实说：Teo 自己只测了基础的 Fabric IQ，没测付费的那部分。所以这篇能给的是方向，不是完整体验。想评估成本的，别拿他的体验直接当结论。</p>
-<img alt="二、Copilot：入口合并了，许可证分叉了" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
-<h2 id="三-治理-catalog-从-目录-变成-产品">三、治理：catalog 从「目录」变成「产品」</h2>
-<p>OneLake 那篇标题很平，内容不平静。微软的原话是：OneLake catalog is now Microsoft's data governance product。不是「新增治理功能」，是把 catalog 本身升成了治理产品。</p>
+<img alt="Copilot 并进 Microsoft 365，许可证开始分叉" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="onelake-catalog-升成治理产品">OneLake catalog 升成治理产品</h2>
+<p>OneLake 那篇标题很平，内容不平静。微软的原话是：OneLake catalog is now Microsoft's data governance product。做的是把 catalog 本身升成治理产品，不是「新增一个治理功能」。</p>
 <p>它给的数字可以当尺子用：OneLake 每天处理超过 1100 亿次交互；原生数据由 400 万个存储账户承载；24 万个组织在用 catalog 管 3.5 亿个数据项；catalog 嵌在 100 多个日常应用里，Foundry、Power BI、Teams、Excel 都在其中。</p>
 <p>这组数字说明一件事：治理不再是一个单独打开的系统，它就在你分析数据的地方。原文的说法是，客户不想在数据平台旁边再养一个独立 catalog，他们希望治理就长在数据被分析和使用的地方。</p>
 <p>对做项目的人来说，这条比 Apps 重要。catalog 的边界，以后就是权限、血缘、可信度的边界。模型做得再漂亮，没进 catalog，agent 也读不到、也不敢用。原文还强调它同时治理 Delta Lake 和 Apache Iceberg 两种开放格式，这句是给「开放」两个字打底。</p>
-<img alt="三、治理：catalog 从「目录」变成「产品」" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
-<h2 id="四-标准-地基第一次能搬">四、标准：地基第一次能搬</h2>
-<p>Apache Ossie 这条，是整组里时间线最长的。十月底发的，它是一个还在孵化中的开源项目，目标很朴素：让语义定义写一次，就能在不同平台之间读写，同时保留含义和治理。</p>
+<img alt="OneLake catalog 升成治理产品" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="apache-ossie-语义定义第一次能跨平台搬">Apache Ossie：语义定义第一次能跨平台搬</h2>
+<p>Apache Ossie 这条，时间线在整组里最长。十月底发的，是一个还在孵化中的开源项目，目标很朴素：让语义定义写一次，就能在不同平台之间读写，同时保留含义和治理。</p>
 <p>微软这次是明确站台，和 Snowflake 一起。它给的两个数字很硬：Power BI 语义模型有超过 3800 万月活用户，94% 的财富 500 强公司在用。</p>
-<p>更值得记的是这句：微软说要帮忙把 DAX 做成 Ossie 认可的查询语言。注意措辞，是 helping establish，还在推进，不是已经完成。</p>
-<p>这条的意义不在今天。它意味着「指标定义」正在从某个工具的私有资产，变成可以带走的资产。对客户是好事，对靠平台锁定吃饭的人是坏事。对顾问来说，问题变了：你的价值是「会用这个工具」，还是「能把业务定义讲清楚」？后面那个才搬得走。</p>
+<p>更关键的是这句：微软说要帮忙把 DAX 做成 Ossie 认可的查询语言。注意措辞，是 helping establish，还在推进，不是已经完成。</p>
+<p>这条的意义不在今天。指标定义正在从某个工具的私有资产，变成可以带走的资产。对客户是好事，对靠平台锁定吃饭的人是坏事。对顾问来说，问题变了：你的价值是「会用这个工具」，还是「能把业务定义讲清楚」？后面那个才搬得走。</p>
 <p>原文还列了已经落地的合作：Snowflake 写 Iceberg 表到 OneLake、Mirrored Databases、Catalog Integration、Power Query 的 Snowflake 连接器。这些都是铺垫，Ossie 是把这些点连成一条线。</p>
-<img alt="四、标准：地基第一次能搬" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
-<h2 id="五-gateway-唯一一条讲-怎么进得来-的">五、Gateway：唯一一条讲「怎么进得来」的</h2>
-<p>十一月 gateway 更新，版本 3000.342。这条大概率没人转发。</p>
+<img alt="Apache Ossie：语义定义第一次能跨平台搬" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="gateway-3000-342-讲数据怎么进来的那条">Gateway 3000.342：讲数据怎么进来的那条</h2>
+<p>十一月 gateway 更新，版本 3000.342。这条大概率没什么人转发。</p>
 <p>它改动的是：Oracle DirectQuery 的连接、Dual Relay 的故障切换、请求处理和内存占用，还有一批依赖升级，其中修了 System.Security.Cryptography.Pkcs 的一个已知漏洞。</p>
 <p>前面四条都在讲入口怎么变轻，只有这条在讲数据怎么安全地进来。入口再多，数据还是得从这扇后门进。安全补丁没有发布会，漏了就是事故。</p>
-<p>这条我给的动作也最简单：不是「研究」，是「尽快升」。</p>
-<h2 id="横向比较-一个在收-一个在放">横向比较：一个在收，一个在放</h2>
-<p>把五条摆在一起，能看到两条相反的线。</p>
+<p>这条我给的动作也最简单：不用研究，尽快升。</p>
+<h2 id="入口在收-标准在放">入口在收，标准在放</h2>
+<p>五条摆在一起，能看到两条相反的线。</p>
 <p>一条在收。Copilot 的入口合并到 Microsoft 365 体系里，Work IQ 要付费许可证。入口统一了，权限和计费却更集中。</p>
-<p>一条在放。Ossie 要把语义层做成跨平台标准，DAX 也想进去。微软在自己最值钱的那层上，主动开了口子。</p>
-<p>收的是入口，放的是标准。这不矛盾。入口越集中，越需要标准来扩大覆盖面；标准越开放，越显得自己那套治理是刚需。OneLake catalog 正好卡在中间：它是微软的治理产品，也是这套开放叙事里的锚。</p>
-<p>单看任何一条，都只是功能更新。合起来看，是一次定位调整：Fabric 不再只是「做报表的地方」，它在争「人和 agent 读业务上下文的地方」。这也解释了为什么 Apps 的起点是语义模型，而不是一张空白画布。</p>
-<h2 id="我的判断">我的判断</h2>
-<p>必学：语义模型和治理。指标唯一、关系干净、RLS 清楚、catalog 边界明确。入口换得越快，这块越值钱。我做过 27 个 BU、28 个 RLS 角色的 FinOps 看板（放在<a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/">作品集</a>里），真正花时间的从来不是画图，是把这些定义吵清楚。这类活我归在<a href="../../#services">服务</a>里的模型治理部分，它不会因为多了一个入口就变简单。</p>
-<p>可选：Power BI Desktop for Apps。先拿内部的目标录入、审批这类「看完要动手」的场景试，别一上来就替报表。Copilot 新入口等许可证稳定再说，现在试可以，排期不行。</p>
-<p>观望：Ossie。方向对，但还在孵化，DAX 那条也还在「推进中」。今天不用为它改任何东西，但可以开始把指标定义写成不依赖工具的文档。这件事现在做，将来搬不搬都用得上。</p>
+<p>一条在放。Ossie 要把语义层做成跨平台标准，DAX 也想进去。微软在自己最核心的那层上，主动开了口子。</p>
+<p>收的是入口，放的是标准，这两件事不矛盾。入口越集中，越需要标准来扩大覆盖面；标准越开放，越显得自己那套治理是刚需。OneLake catalog 正好卡在中间：它是微软的治理产品，也是这套开放叙事里的锚。</p>
+<p>单看任何一条，都只是功能更新。五条连起来读，是一次定位调整：Fabric 不再只是「做报表的地方」，它在争「人和 agent 读业务上下文的地方」。这也解释了为什么 Apps 的起点是语义模型，而不是一张空白画布。</p>
+<h2 id="我的取舍-先补模型治理">我的取舍：先补模型治理</h2>
+<p>语义模型和治理必须补上：指标唯一、关系干净、RLS 清楚、catalog 边界明确。入口换得越快，这块越重要。我做过 27 个 BU、28 个 RLS 角色的 FinOps 看板（放在<a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/">作品集</a>里），真正花时间的从来不是画图，是把这些定义吵清楚。这类活我归在<a href="../../#services">服务</a>里的模型治理部分，它不会因为多了一个入口就变简单。</p>
+<p>Power BI Desktop for Apps 可以先试，优先级放低。拿内部的目标录入、审批这类「看完要动手」的场景试，别一上来就替报表。Copilot 新入口等许可证稳定再说，现在试可以，排期不行。</p>
+<p>Ossie 先不用投入，继续看。方向对，但还在孵化，DAX 那条也还在「推进中」。今天不用为它改任何东西，但可以开始把指标定义写成不依赖工具的文档。这件事现在做，将来搬不搬都用得上。</p>
 <p>现在动手做模型治理，别急着换入口。</p>
 <p>你们公司的语义模型，现在是能交给 agent 用，还是只能给人看？想聊的话，从<a href="../../#about">关于</a>页能找到我。</p>
       </div>
       <aside class="toc" aria-label="本页目录">
         <p class="toc-title">目录</p>
-        <ul><li><a href="#一-入口-从-打开报表-变成-说一句话">一、入口：从「打开报表」变成「说一句话」</a></li><li><a href="#二-copilot-入口合并了-许可证分叉了">二、Copilot：入口合并了，许可证分叉了</a></li><li><a href="#三-治理-catalog-从-目录-变成-产品">三、治理：catalog 从「目录」变成「产品」</a></li><li><a href="#四-标准-地基第一次能搬">四、标准：地基第一次能搬</a></li><li><a href="#五-gateway-唯一一条讲-怎么进得来-的">五、Gateway：唯一一条讲「怎么进得来」的</a></li><li><a href="#横向比较-一个在收-一个在放">横向比较：一个在收，一个在放</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+        <ul><li><a href="#入口在变轻-从打开报表到描述需求">入口在变轻：从打开报表到描述需求</a></li><li><a href="#copilot-并进-microsoft-365-许可证开始分叉">Copilot 并进 Microsoft 365，许可证开始分叉</a></li><li><a href="#onelake-catalog-升成治理产品">OneLake catalog 升成治理产品</a></li><li><a href="#apache-ossie-语义定义第一次能跨平台搬">Apache Ossie：语义定义第一次能跨平台搬</a></li><li><a href="#gateway-3000-342-讲数据怎么进来的那条">Gateway 3000.342：讲数据怎么进来的那条</a></li><li><a href="#入口在收-标准在放">入口在收，标准在放</a></li><li><a href="#我的取舍-先补模型治理">我的取舍：先补模型治理</a></li></ul>
       </aside>
     </div>
     <div class="blog-wrap">

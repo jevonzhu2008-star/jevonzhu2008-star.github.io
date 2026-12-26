@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power BI 语义模型设计：星型模型建模清单 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="Power BI 语义模型设计的核心不是 DAX，而是表结构：先分事实表和维度表，统一粒度，再定一对多关系和命名规范，最后用 10 项清单自检，让报表长期可维护。">
+<meta name="description" content="Power BI 语义模型设计先看表结构：分清事实表和维度表，统一粒度，关系用一对多和单向过滤，雪花层级拍平成列，再定一套命名规范，上线前用 10 项清单自检。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-bi-semantic-model-design/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI 语义模型设计：星型模型建模清单 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="Power BI 语义模型设计的核心不是 DAX，而是表结构：先分事实表和维度表，统一粒度，再定一对多关系和命名规范，最后用 10 项清单自检，让报表长期可维护。">
+<meta property="og:description" content="Power BI 语义模型设计先看表结构：分清事实表和维度表，统一粒度，关系用一对多和单向过滤，雪花层级拍平成列，再定一套命名规范，上线前用 10 项清单自检。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-semantic-model-design/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-semantic-model-design/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI 语义模型设计：星型模型建模清单 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="Power BI 语义模型设计的核心不是 DAX，而是表结构：先分事实表和维度表，统一粒度，再定一对多关系和命名规范，最后用 10 项清单自检，让报表长期可维护。">
+<meta name="twitter:description" content="Power BI 语义模型设计先看表结构：分清事实表和维度表，统一粒度，关系用一对多和单向过滤，雪花层级拍平成列，再定一套命名规范，上线前用 10 项清单自检。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-semantic-model-design/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>7 分钟读完</span>
         </p>
         <h1 class="article-title">Power BI 语义模型怎么建才不乱：星型模型落地清单</h1>
-        <p class="article-lead">语义模型乱，多半不是 DAX 的错。先分事实表和维度表，再定关系和命名，最后用 10 项清单自检。</p>
+        <p class="article-lead">语义模型乱，多半不是 DAX 的错：先分事实表和维度表，关系默认一对多、单向过滤，再统一粒度、拍平雪花、立命名规范，最后用 10 项清单在上线前自检。</p>
         <ul class="post-tags"><li>Power BI</li><li>语义模型</li><li>星型模型</li><li>数据建模</li></ul>
       </div>
     </header>

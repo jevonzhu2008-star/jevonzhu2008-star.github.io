@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power BI 增量刷新配置：RangeStart 与分区 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="Power BI 增量刷新的核心不是开关，而是日期分区：先建 RangeStart/RangeEnd 参数并让过滤折叠到数据源，再定保留期和刷新窗口，最后处理首次刷新、时区与历史回补。配错会导致漏行、重复或每次全量拉数。">
+<meta name="description" content="Power BI 增量刷新不是打开开关就完事：先建 RangeStart 和 RangeEnd 两个日期参数，让日期过滤折叠到数据源，再定保留期和刷新窗口；发布后还要避开重新发布重建、UTC 时区偏移和历史回补不生效。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-bi-incremental-refresh/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI 增量刷新配置：RangeStart 与分区 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="Power BI 增量刷新的核心不是开关，而是日期分区：先建 RangeStart/RangeEnd 参数并让过滤折叠到数据源，再定保留期和刷新窗口，最后处理首次刷新、时区与历史回补。配错会导致漏行、重复或每次全量拉数。">
+<meta property="og:description" content="Power BI 增量刷新不是打开开关就完事：先建 RangeStart 和 RangeEnd 两个日期参数，让日期过滤折叠到数据源，再定保留期和刷新窗口；发布后还要避开重新发布重建、UTC 时区偏移和历史回补不生效。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-incremental-refresh/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-incremental-refresh/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI 增量刷新配置：RangeStart 与分区 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="Power BI 增量刷新的核心不是开关，而是日期分区：先建 RangeStart/RangeEnd 参数并让过滤折叠到数据源，再定保留期和刷新窗口，最后处理首次刷新、时区与历史回补。配错会导致漏行、重复或每次全量拉数。">
+<meta name="twitter:description" content="Power BI 增量刷新不是打开开关就完事：先建 RangeStart 和 RangeEnd 两个日期参数，让日期过滤折叠到数据源，再定保留期和刷新窗口；发布后还要避开重新发布重建、UTC 时区偏移和历史回补不生效。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-incremental-refresh/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>10 分钟读完</span>
         </p>
         <h1 class="article-title">百万行数据只刷一天：Power BI 增量刷新配置指南</h1>
-        <p class="article-lead">增量刷新按日期分区，每次只重刷最近窗口，历史分区不动。配好参数和分区策略，百万行表也能压进刷新时限。</p>
+        <p class="article-lead">增量刷新按日期把事实表切成分区，每次只重刷最近一段窗口，历史分区不动。前提是日期列、RangeStart / RangeEnd 参数和能折叠的查询；发布后还有重新发布重建、UTC 时区和历史回补几个坑。</p>
         <ul class="post-tags"><li>Power BI</li><li>增量刷新</li><li>Power Query</li><li>数据刷新</li></ul>
       </div>
     </header>

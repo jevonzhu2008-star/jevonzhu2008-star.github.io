@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power BI 语义模型：AI 问数的地基 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="微软给出四个 AI 问数入口，都吃同一个 Power BI 语义模型。本文结合 AI readiness 清单、OAP 正式可用、Direct Lake 空行与数据仓库调优，讲清入口扩张之前地基要补什么。">
+<meta name="description" content="微软给出四个 AI 问数入口，都吃同一个 Power BI 语义模型。文章结合 AI readiness 清单、OAP 正式可用、Direct Lake 空行与数据仓库调优，讲清入口扩张之前语义模型和湖仓地基要补什么。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI 语义模型：AI 问数的地基 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="微软给出四个 AI 问数入口，都吃同一个 Power BI 语义模型。本文结合 AI readiness 清单、OAP 正式可用、Direct Lake 空行与数据仓库调优，讲清入口扩张之前地基要补什么。">
+<meta property="og:description" content="微软给出四个 AI 问数入口，都吃同一个 Power BI 语义模型。文章结合 AI readiness 清单、OAP 正式可用、Direct Lake 空行与数据仓库调优，讲清入口扩张之前语义模型和湖仓地基要补什么。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI 语义模型：AI 问数的地基 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="微软给出四个 AI 问数入口，都吃同一个 Power BI 语义模型。本文结合 AI readiness 清单、OAP 正式可用、Direct Lake 空行与数据仓库调优，讲清入口扩张之前地基要补什么。">
+<meta name="twitter:description" content="微软给出四个 AI 问数入口，都吃同一个 Power BI 语义模型。文章结合 AI readiness 清单、OAP 正式可用、Direct Lake 空行与数据仓库调优，讲清入口扩张之前语义模型和湖仓地基要补什么。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/semantic-model-ai-readiness-four-ways/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>11 分钟读完</span>
         </p>
         <h1 class="article-title">AI 问数有四条入口，能不能问对全看语义模型</h1>
-        <p class="article-lead">微软一次给出四个 AI 问数入口，都通向同一个语义模型。入口变多不稀奇，稀奇的是模型里的名字、关系、权限没理顺时，入口越多，错答案传得越快。</p>
+        <p class="article-lead">微软一次给出四个 AI 问数入口，却都吃同一个 Power BI 语义模型。命名、关系、权限没理顺，入口开得越多，错答案传得越快。OAP、Direct Lake 空白行和数仓调优，补的都是这一层地基。</p>
         <ul class="post-tags"><li>Power BI</li><li>语义模型</li><li>Microsoft Fabric</li><li>Copilot</li><li>Direct Lake</li></ul>
       </div>
     </header>
@@ -81,7 +81,7 @@
       <section class="related" aria-label="相关阅读">
         <h2 class="related-title">相关阅读</h2>
         <ul class="related-list">
-          <li><a href="/blog/semantic-model-open-both-ends/"><strong>语义模型两头被打开：这 5 条更新指向同一件事</strong><span class="related-meta">2026 年 11 月 12 日 · 11 分钟</span></a></li>
+          <li><a href="/blog/semantic-model-open-both-ends/"><strong>语义模型两头被打开：这 5 条更新指向同一件事</strong><span class="related-meta">2026 年 11 月 12 日 · 10 分钟</span></a></li>
           <li><a href="/blog/fabric-five-updates-entry-foundation/"><strong>Fabric 五件事：入口在换，地基在搬</strong><span class="related-meta">2026 年 12 月 5 日 · 8 分钟</span></a></li>
           <li><a href="/blog/power-bi-directquery-storage-mode/"><strong>Power BI DirectQuery 区别：三种模式对比</strong><span class="related-meta">2026 年 12 月 7 日 · 10 分钟</span></a></li>
         </ul>

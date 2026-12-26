@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>成都 Power BI 开发：四类数据源接入指南 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="成都 Power BI 开发的第一步不是画图，是弄清数据源在哪。ERP、财务、销售、生产四类系统，分别对应数据库直连、API、文件和本地数据网关四种接入方式。这篇给出对比表和接入顺序，讲清每一步做什么、为什么、注意什么。">
+<meta name="description" content="成都企业做 Power BI，数据源多半来自 ERP、财务、销售、生产四类系统。这篇按系统讲清各自怎么接、哪一步容易出错，附接入方式对比表、本地数据网关的运维要求和三类企业的接入顺序。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="成都 Power BI 开发：四类数据源接入指南 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="成都 Power BI 开发的第一步不是画图，是弄清数据源在哪。ERP、财务、销售、生产四类系统，分别对应数据库直连、API、文件和本地数据网关四种接入方式。这篇给出对比表和接入顺序，讲清每一步做什么、为什么、注意什么。">
+<meta property="og:description" content="成都企业做 Power BI，数据源多半来自 ERP、财务、销售、生产四类系统。这篇按系统讲清各自怎么接、哪一步容易出错，附接入方式对比表、本地数据网关的运维要求和三类企业的接入顺序。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="成都 Power BI 开发：四类数据源接入指南 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="成都 Power BI 开发的第一步不是画图，是弄清数据源在哪。ERP、财务、销售、生产四类系统，分别对应数据库直连、API、文件和本地数据网关四种接入方式。这篇给出对比表和接入顺序，讲清每一步做什么、为什么、注意什么。">
+<meta name="twitter:description" content="成都企业做 Power BI，数据源多半来自 ERP、财务、销售、生产四类系统。这篇按系统讲清各自怎么接、哪一步容易出错，附接入方式对比表、本地数据网关的运维要求和三类企业的接入顺序。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>10 分钟读完</span>
         </p>
         <h1 class="article-title">成都 Power BI 开发：数据源通常从哪四类系统来</h1>
-        <p class="article-lead">成都企业做 Power BI，数据源基本是 ERP、财务、销售、生产四类。接入口、常见坑、选择顺序一次讲清。</p>
+        <p class="article-lead">成都企业做 Power BI，数据源九成落在 ERP、财务、销售、生产四类系统。哪类先接、怎么接、哪里容易翻车，按系统拆开讲，最后给一张接入方式对比表和接入顺序。</p>
         <ul class="post-tags"><li>Power BI</li><li>成都</li><li>数据源</li><li>ERP</li></ul>
       </div>
     </header>
@@ -81,9 +81,9 @@
       <section class="related" aria-label="相关阅读">
         <h2 class="related-title">相关阅读</h2>
         <ul class="related-list">
-          <li><a href="/blog/chengdu-power-bi-corporate-training/"><strong>成都 Power BI 企业内训怎么安排：课程大纲与预算</strong><span class="related-meta">2026 年 12 月 25 日 · 8 分钟</span></a></li>
+          <li><a href="/blog/chengdu-power-bi-corporate-training/"><strong>成都 Power BI 企业内训怎么安排：课程大纲与预算</strong><span class="related-meta">2026 年 12 月 25 日 · 7 分钟</span></a></li>
           <li><a href="/blog/dax-performance-model-first/"><strong>DAX 性能的账，一半记在模型上</strong><span class="related-meta">2026 年 12 月 26 日 · 9 分钟</span></a></li>
-          <li><a href="/blog/power-bi-consultant-how-to-choose/"><strong>怎么挑 Power BI 顾问：7 个提问筛掉不靠谱的</strong><span class="related-meta">2026 年 12 月 24 日 · 6 分钟</span></a></li>
+          <li><a href="/blog/power-bi-consultant-how-to-choose/"><strong>怎么挑 Power BI 顾问：7 个提问筛掉不靠谱的</strong><span class="related-meta">2026 年 12 月 24 日 · 7 分钟</span></a></li>
         </ul>
       </section>
     </div>

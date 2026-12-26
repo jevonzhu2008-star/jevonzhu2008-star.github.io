@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAP BW Power BI 接入：步骤、权限与避坑 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="SAP BW 接入 Power BI，卡点不在建模，在连接方式、组件位数和授权。按选型（Import / DirectQuery）、装组件、准备 BEx 查询、建模五步讲，附六个高频坑和上线清单。">
+<meta name="description" content="SAP BW 接入 Power BI 的顺序：先定连接方式，再装 64 位 SAP .NET Connector 和 NetWeaver RFC 库，在 BW 里准备 BEx 查询并配 S_RS_COMP 授权，最后建模。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/sap-bw-powerbi-connection/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="SAP BW Power BI 接入：步骤、权限与避坑 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="SAP BW 接入 Power BI，卡点不在建模，在连接方式、组件位数和授权。按选型（Import / DirectQuery）、装组件、准备 BEx 查询、建模五步讲，附六个高频坑和上线清单。">
+<meta property="og:description" content="SAP BW 接入 Power BI 的顺序：先定连接方式，再装 64 位 SAP .NET Connector 和 NetWeaver RFC 库，在 BW 里准备 BEx 查询并配 S_RS_COMP 授权，最后建模。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/sap-bw-powerbi-connection/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/sap-bw-powerbi-connection/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SAP BW Power BI 接入：步骤、权限与避坑 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="SAP BW 接入 Power BI，卡点不在建模，在连接方式、组件位数和授权。按选型（Import / DirectQuery）、装组件、准备 BEx 查询、建模五步讲，附六个高频坑和上线清单。">
+<meta name="twitter:description" content="SAP BW 接入 Power BI 的顺序：先定连接方式，再装 64 位 SAP .NET Connector 和 NetWeaver RFC 库，在 BW 里准备 BEx 查询并配 S_RS_COMP 授权，最后建模。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/sap-bw-powerbi-connection/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>9 分钟读完</span>
         </p>
         <h1 class="article-title">SAP BW 接 Power BI：6 个坑和一份清单</h1>
-        <p class="article-lead">SAP BW 接 Power BI，卡点在连接之前：选型、组件位数、查询发布和授权。附六个高频坑与上线清单。</p>
+        <p class="article-lead">SAP BW 接 Power BI，卡点大多在连接之前：先定 Import 还是 DirectQuery，再装对 64 位组件，在 BW 里发布允许外部访问的查询并配好授权，最后才是建模。</p>
         <ul class="post-tags"><li>Power BI</li><li>SAP BW</li><li>数据接入</li><li>DirectQuery</li><li>权限</li></ul>
       </div>
     </header>

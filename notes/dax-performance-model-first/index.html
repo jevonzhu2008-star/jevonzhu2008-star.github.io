@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAX 性能优化：先看清模型再动函数 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="四条 DAX 与性能线索：全文搜索进预览、模型导出工具升级、空日期与空白行、DAX Studio 更新。合起来是一句话：优化 DAX 之前，先把模型看清楚，再谈函数怎么写。">
+<meta name="description" content="DAX 全文搜索进入预览，要用内存和刷新时间换；BI Insight 的 Power BI Exporter v2 量出近 1.4 亿行的计算表和吃掉近一半内存的文本列；SQLBI 讲空日期为什么会生出空白行…">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/dax-performance-model-first/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="DAX 性能优化：先看清模型再动函数 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="四条 DAX 与性能线索：全文搜索进预览、模型导出工具升级、空日期与空白行、DAX Studio 更新。合起来是一句话：优化 DAX 之前，先把模型看清楚，再谈函数怎么写。">
+<meta property="og:description" content="DAX 全文搜索进入预览，要用内存和刷新时间换；BI Insight 的 Power BI Exporter v2 量出近 1.4 亿行的计算表和吃掉近一半内存的文本列；SQLBI 讲空日期为什么会生出空白行…">
 <meta property="og:url" content="https://ipowerbi.icu/blog/dax-performance-model-first/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/dax-performance-model-first/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DAX 性能优化：先看清模型再动函数 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="四条 DAX 与性能线索：全文搜索进预览、模型导出工具升级、空日期与空白行、DAX Studio 更新。合起来是一句话：优化 DAX 之前，先把模型看清楚，再谈函数怎么写。">
+<meta name="twitter:description" content="DAX 全文搜索进入预览，要用内存和刷新时间换；BI Insight 的 Power BI Exporter v2 量出近 1.4 亿行的计算表和吃掉近一半内存的文本列；SQLBI 讲空日期为什么会生出空白行…">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/dax-performance-model-first/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>9 分钟读完</span>
         </p>
         <h1 class="article-title">DAX 性能的账，一半记在模型上</h1>
-        <p class="article-lead">四条线索都指向同一个结论：DAX 性能的账，一半记在模型上。先看清模型，再改 DAX。</p>
+        <p class="article-lead">DAX 写得对不对看函数，跑得快不快多半看模型。SQLBI、BI Insight、DAX Studio 11 月以来的四条更新，说的都是同一件事：动手改 DAX 之前，先把模型看清。</p>
         <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>性能优化</li><li>语义模型</li><li>DAX Studio</li></ul>
       </div>
     </header>

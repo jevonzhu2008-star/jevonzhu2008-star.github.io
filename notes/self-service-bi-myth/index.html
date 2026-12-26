@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>自助 BI 为什么最后都回到 IT：前提与五步落地 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="自助 BI 总回到 IT，不是业务学不会，也不是 IT 不放权，而是数据可信、口径统一、语义模型稳定这三件事没人打底。本文讲清无治理自助为何放大混乱，并给出口径表、共享模型、认证区与探索区、发布收口五步落地法。">
+<meta name="description" content="把 Power BI 许可发给业务不等于自助 BI。没有统一口径和共享语义模型，业务自己拉的报表只会让对不上的数字更多。要让自助真正跑起来，先建指标口径表和共享语义模型，划出认证区与探索区，收口发布权限，再用重复提问有没有变少来验收。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/self-service-bi-myth/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="自助 BI 为什么最后都回到 IT：前提与五步落地 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="自助 BI 总回到 IT，不是业务学不会，也不是 IT 不放权，而是数据可信、口径统一、语义模型稳定这三件事没人打底。本文讲清无治理自助为何放大混乱，并给出口径表、共享模型、认证区与探索区、发布收口五步落地法。">
+<meta property="og:description" content="把 Power BI 许可发给业务不等于自助 BI。没有统一口径和共享语义模型，业务自己拉的报表只会让对不上的数字更多。要让自助真正跑起来，先建指标口径表和共享语义模型，划出认证区与探索区，收口发布权限，再用重复提问有没有变少来验收。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/self-service-bi-myth/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/self-service-bi-myth/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="自助 BI 为什么最后都回到 IT：前提与五步落地 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="自助 BI 总回到 IT，不是业务学不会，也不是 IT 不放权，而是数据可信、口径统一、语义模型稳定这三件事没人打底。本文讲清无治理自助为何放大混乱，并给出口径表、共享模型、认证区与探索区、发布收口五步落地法。">
+<meta name="twitter:description" content="把 Power BI 许可发给业务不等于自助 BI。没有统一口径和共享语义模型，业务自己拉的报表只会让对不上的数字更多。要让自助真正跑起来，先建指标口径表和共享语义模型，划出认证区与探索区，收口发布权限，再用重复提问有没有变少来验收。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/self-service-bi-myth/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>7 分钟读完</span>
         </p>
         <h1 class="article-title">自助 BI 是个伪命题：为什么业务自己做报表最后都回到 IT</h1>
-        <p class="article-lead">自助 BI 不是把工具发给业务就完事。口径不统一、模型不可信，自助只会放大混乱，最后还是回到 IT。</p>
+        <p class="article-lead">自助 BI 的前提是数据可信、口径统一、语义模型稳定，这三件事业务自己做不了。IT 先把口径表和共享模型建好，自助才不至于热闹一阵又回到 IT 收尾。</p>
         <ul class="post-tags"><li>Power BI</li><li>自助 BI</li><li>语义模型</li><li>数据治理</li><li>BI 咨询</li></ul>
       </div>
     </header>
@@ -82,7 +82,7 @@
         <h2 class="related-title">相关阅读</h2>
         <ul class="related-list">
           <li><a href="/blog/fabric-four-updates/"><strong>Fabric 这周四条更新：接入变简单，治理更难</strong><span class="related-meta">2026 年 11 月 10 日 · 9 分钟</span></a></li>
-          <li><a href="/blog/power-bi-consultant-how-to-choose/"><strong>怎么挑 Power BI 顾问：7 个提问筛掉不靠谱的</strong><span class="related-meta">2026 年 12 月 24 日 · 6 分钟</span></a></li>
+          <li><a href="/blog/power-bi-consultant-how-to-choose/"><strong>怎么挑 Power BI 顾问：7 个提问筛掉不靠谱的</strong><span class="related-meta">2026 年 12 月 24 日 · 7 分钟</span></a></li>
           <li><a href="/blog/power-bi-outsourcing-quote/"><strong>Power BI 报表外包怎么报价：拆解一份真实报价单</strong><span class="related-meta">2026 年 12 月 23 日 · 7 分钟</span></a></li>
         </ul>
       </section>

@@ -156,7 +156,7 @@
     <div class="post-card-body">
       <p class="post-card-meta"><time datetime="2026-12-03">2026.12.03</time><span class="sep" aria-hidden="true"></span><span>10 分钟</span></p>
       <h2 class="post-card-title">百万行数据只刷一天：Power BI 增量刷新配置指南</h2>
-      <p class="post-card-desc">增量刷新按日期分区，每次只重刷最近窗口，历史分区不动。配好参数和分区策略，百万行表也能压进刷新时限。</p>
+      <p class="post-card-desc">增量刷新按日期把事实表切成分区，每次只重刷最近一段窗口，历史分区不动。前提是日期列、RangeStart / RangeEnd 参数和能折叠的查询；发布后还有重新发布重建、UTC 时区和历史回补几个坑。</p>
       <ul class="post-tags"><li>Power BI</li><li>增量刷新</li><li>Power Query</li><li>数据刷新</li></ul>
       <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
     </div>
@@ -168,7 +168,7 @@
     <div class="post-card-body">
       <p class="post-card-meta"><time datetime="2026-12-01">2026.12.01</time><span class="sep" aria-hidden="true"></span><span>11 分钟</span></p>
       <h2 class="post-card-title">Power Query 数据清洗十个高频操作（附 M 公式）</h2>
-      <p class="post-card-desc">Power Query 数据清洗 10 个高频操作：去重、拆分、逆透视、类型转换，附界面步骤和 M 公式。</p>
+      <p class="post-card-desc">Power Query 数据清洗的十个高频操作，从提升表头、去重、拆分列到逆透视、合并查询，每个都给界面路径和等价的 M 公式，也标出容易踩的坑。</p>
       <ul class="post-tags"><li>Power Query</li><li>数据清洗</li><li>M 函数</li></ul>
       <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
     </div>
@@ -180,7 +180,7 @@
     <div class="post-card-body">
       <p class="post-card-meta"><time datetime="2026-11-24">2026.11.24</time><span class="sep" aria-hidden="true"></span><span>8 分钟</span></p>
       <h2 class="post-card-title">把 Excel 报表迁到 Power BI：迁移清单与避坑指南</h2>
-      <p class="post-card-desc">先给结论：值得迁的是重复出报表那部分活，不是表格。附清单、公式翻译和 7 个要改的习惯。</p>
+      <p class="post-card-desc">Excel 报表迁 Power BI，值得迁的不到一半。重复出数、多人查看、多源手工汇总的该迁，一次性分析、报送模板、带宏的模型别迁。文中附七步迁移清单、公式对照表和七个要改的习惯。</p>
       <ul class="post-tags"><li>Power BI</li><li>Excel</li><li>DAX</li><li>Power Query</li></ul>
       <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
     </div>
@@ -192,7 +192,7 @@
     <div class="post-card-body">
       <p class="post-card-meta"><time datetime="2026-11-05">2026.11.05</time><span class="sep" aria-hidden="true"></span><span>9 分钟</span></p>
       <h2 class="post-card-title">Get Data 改版：386 条反馈里，24 人卡在同一处</h2>
-      <p class="post-card-desc">新版 Get Data 方向对了，但四个坑还没填完。现在该不该切过去？分三种情况说清楚，最后一种可以直接忽略。</p>
+      <p class="post-card-desc">新版 Get Data 把第一步从「选哪个连接器」换成了「复用还是新建」，方向是对的，但四个坑还没补齐，都卡在每天要用的地方。该不该切，分三种情况说。</p>
       <ul class="post-tags"><li>Power BI</li><li>Power Query</li><li>Get Data</li><li>微软</li></ul>
       <span class="post-card-arrow">阅读全文 <span aria-hidden="true">→</span></span>
     </div>

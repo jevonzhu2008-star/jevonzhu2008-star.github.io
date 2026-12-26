@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excel 迁移 Power BI：清单与避坑指南 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="Excel 迁移 Power BI 不是把表格原样搬过去。这篇先给判断标准：哪些报表值得迁、哪些别迁；再给七步迁移清单、Excel 公式到 DAX 的对照写法，以及必须先改掉的 7 个 Excel 习惯。">
+<meta name="description" content="Excel 迁移 Power BI 不是把表格原样搬过去。文中有该不该迁的判断表、七步迁移清单、Excel 公式到 DAX 的对照写法，以及必须先改掉的七个 Excel 习惯和常见问题。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/excel-to-power-bi-migration/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Excel 迁移 Power BI：清单与避坑指南 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="Excel 迁移 Power BI 不是把表格原样搬过去。这篇先给判断标准：哪些报表值得迁、哪些别迁；再给七步迁移清单、Excel 公式到 DAX 的对照写法，以及必须先改掉的 7 个 Excel 习惯。">
+<meta property="og:description" content="Excel 迁移 Power BI 不是把表格原样搬过去。文中有该不该迁的判断表、七步迁移清单、Excel 公式到 DAX 的对照写法，以及必须先改掉的七个 Excel 习惯和常见问题。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/excel-to-power-bi-migration/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/excel-to-power-bi-migration/cover.webp">
 <meta property="og:image:alt" content="把 Excel 报表迁到 Power BI：迁移清单与避坑指南">
@@ -23,7 +23,7 @@
 <meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Excel 迁移 Power BI：清单与避坑指南 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="Excel 迁移 Power BI 不是把表格原样搬过去。这篇先给判断标准：哪些报表值得迁、哪些别迁；再给七步迁移清单、Excel 公式到 DAX 的对照写法，以及必须先改掉的 7 个 Excel 习惯。">
+<meta name="twitter:description" content="Excel 迁移 Power BI 不是把表格原样搬过去。文中有该不该迁的判断表、七步迁移清单、Excel 公式到 DAX 的对照写法，以及必须先改掉的七个 Excel 习惯和常见问题。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/excel-to-power-bi-migration/cover.webp">
 <meta name="twitter:image:alt" content="把 Excel 报表迁到 Power BI：迁移清单与避坑指南">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -41,7 +41,7 @@
       "@type": "BlogPosting",
       "@id": "https://ipowerbi.icu/blog/excel-to-power-bi-migration/#article",
       "headline": "Excel 迁移 Power BI：清单与避坑指南",
-      "description": "Excel 迁移 Power BI 不是把表格原样搬过去。这篇先给判断标准：哪些报表值得迁、哪些别迁；再给七步迁移清单、Excel 公式到 DAX 的对照写法，以及必须先改掉的 7 个 Excel 习惯。",
+      "description": "Excel 迁移 Power BI 不是把表格原样搬过去。文中有该不该迁的判断表、七步迁移清单、Excel 公式到 DAX 的对照写法，以及必须先改掉的七个 Excel 习惯和常见问题。",
       "datePublished": "2026-11-24",
       "dateModified": "2026-11-24",
       "inLanguage": "zh-CN",
@@ -73,7 +73,7 @@
         "@type": "WebPage",
         "@id": "https://ipowerbi.icu/blog/excel-to-power-bi-migration/"
       },
-      "wordCount": 3156
+      "wordCount": 3136
     },
     {
       "@type": "BreadcrumbList",
@@ -139,7 +139,7 @@
           <span>8 分钟读完</span>
         </p>
         <h1 class="article-title">把 Excel 报表迁到 Power BI：迁移清单与避坑指南</h1>
-        <p class="article-lead">先给结论：值得迁的是重复出报表那部分活，不是表格。附清单、公式翻译和 7 个要改的习惯。</p>
+        <p class="article-lead">Excel 报表迁 Power BI，值得迁的不到一半。重复出数、多人查看、多源手工汇总的该迁，一次性分析、报送模板、带宏的模型别迁。文中附七步迁移清单、公式对照表和七个要改的习惯。</p>
         <ul class="post-tags"><li><a href="../../blog/tag/power-bi/">Power BI</a></li><li>Excel</li><li><a href="../../blog/tag/dax/">DAX</a></li><li><a href="../../blog/tag/power-query/">Power Query</a></li></ul>
       </div>
     </header>
@@ -148,10 +148,10 @@
     </figure>
     <div class="blog-wrap article-layout">
       <div class="prose">
-<p>先说结论：Excel 报表迁 Power BI，值得迁的不到一半。</p>
-<p>多数人把「迁移」理解成把那张表原样搬到 Power BI 里。方向就错了。该迁的是每天重复出数的那部分工作、每月手工汇总的那几张底表、七八个人同时打开就卡的那个文件。至于那张配色精致的汇总页，重做往往比搬过去快。</p>
-<p>这篇给三样东西：一张判断表，告诉你什么该迁什么别迁；一份迁移清单，按顺序做不会乱；一张公式对照表，Excel 的老写法在 DAX 里怎么写。最后讲七个必须改掉的 Excel 习惯。</p>
-<h2 id="一张表判断-你的报表该不该迁">一张表判断：你的报表该不该迁</h2>
+<p>Excel 报表迁 Power BI，值得迁的不到一半。</p>
+<p>多数人把「迁移」理解成把那张表原样搬到 Power BI 里，方向就错了。该迁的是每天重复出数的那部分工作、每月手工汇总的那几张底表、七八个人同时打开就卡的那个文件。至于那张配色精致的汇总页，重做往往比搬过去快。</p>
+<p>先是一张判断表，告诉你什么该迁什么别迁；再是一份迁移清单，按顺序做不会乱；还有一张公式对照表，Excel 的老写法在 DAX 里怎么写。另外说七个必须改掉的 Excel 习惯。</p>
+<h2 id="先判断-哪些该迁-哪些别迁">先判断：哪些该迁，哪些别迁</h2>
 <p>Excel 报表里通常混了三层东西：数据、计算、展示。迁 Power BI，是把这三层拆开，分别处理。</p>
 <table>
 <thead>
@@ -195,14 +195,14 @@
 </tbody>
 </table>
 <p>判断只看一条：这个报表的活是不是重复的。重复的活交给模型，一次性的活用 Excel 就好。</p>
-<img alt="一张表判断：你的报表该不该迁" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
-<h2 id="迁移清单-七步-顺序别乱">迁移清单：七步，顺序别乱</h2>
+<img alt="先判断：哪些该迁，哪些别迁" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="七步迁移清单">七步迁移清单</h2>
 <h3 id="第一步-盘点工作簿">第一步：盘点工作簿</h3>
 <p>把文件打开，列出每张 sheet 的用途、数据从哪来、多久更新一次、谁在看。这一步看着笨，但能省掉后面一半返工。</p>
 <p>注意两件事。隐藏的 sheet 和命名区域经常藏着关键公式；外部链接指向的文件可能已经不在原位置了。</p>
 <h3 id="第二步-把数据层搬进-power-query">第二步：把数据层搬进 Power Query</h3>
 <p>手工复制粘贴的部分，是迁移收益最大的地方。把源文件接到 Power Query，建一个查询。</p>
-<p>为什么先做这层？因为后面所有计算都建立在它上面。数据层不稳，DAX 写得再漂亮也是错的。</p>
+<p>为什么先做这层？因为后面所有计算都建立在它上面。数据层不稳，DAX 写对了结果也是错的。</p>
 <p>注意保留原始查询，另建一个清洗后的查询，两层分开。以后源数据变了，只改清洗层，模型和度量值不用动。</p>
 <h3 id="第三步-清洗">第三步：清洗</h3>
 <p>Excel 的表格是给人看的，Power BI 的模型是给机器算的。这中间必须清洗。</p>
@@ -215,19 +215,19 @@
 <p>逆透视的 M 写法：</p>
 <pre><code>= Table.UnpivotOtherColumns ( 源, {"门店", "商品"}, "月份", "销量" )
 </code></pre>
-<p>这行的意思是：除了门店和商品两列，其余列全部变成两列——一列叫「月份」放列名，一列叫「销量」放数值。透视表能用的宽表，进模型前必须先转成长表。</p>
+<p>这行的意思是：除了门店和商品两列，其余列全部变成两列，一列叫「月份」放列名，一列叫「销量」放数值。透视表能用的宽表，进模型前必须先转成长表。</p>
 <h3 id="第四步-建星型模型">第四步：建星型模型</h3>
 <p>一张事实表，几张维度表，用关系连起来。</p>
 <p>为什么不用 VLOOKUP？关系只建一次，所有度量值都能用，改维度表不用改公式。VLOOKUP 是每张表各写一遍，改一次要找一整天。</p>
 <p>注意粒度：事实表一行代表什么，必须写清楚。是一张订单，还是一行订单明细，决定了后面所有金额能不能加。</p>
 <h3 id="第五步-翻译计算">第五步：翻译计算</h3>
-<p>Excel 的公式按单元格算，DAX 按筛选上下文算。这一步不是照抄，是重写。下一节给对照表。</p>
+<p>Excel 的公式按单元格算，DAX 按筛选上下文算。这一步不是照抄，是重写。对照表在下面。</p>
 <h3 id="第六步-重做展示">第六步：重做展示</h3>
 <p>透视表换成矩阵，筛选换成切片器，条件格式换成度量值驱动的颜色。原来靠颜色区分的状态，改成规则。</p>
 <h3 id="第七步-新旧对账">第七步：新旧对账</h3>
 <p>两边同时跑两周。每天抽三个数对一下：总额、按维度拆的明细、边界情况。对不上就查，别等切换后才发现。</p>
-<img alt="迁移清单：七步，顺序别乱" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
-<h2 id="excel-公式怎么翻译成-dax">Excel 公式怎么翻译成 DAX</h2>
+<img alt="七步迁移清单" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="excel-公式和-dax-的对照">Excel 公式和 DAX 的对照</h2>
 <p>先记住一个区别：Excel 里一个公式写在一个单元格里，DAX 里一个度量值写在整张表上，结果随筛选变。</p>
 <table>
 <thead>
@@ -301,39 +301,38 @@ DIVIDE (
 </code></pre>
 <p>分母用 <code>ALL</code> 去掉产品筛选，得到总额。Excel 里这通常要一个辅助列，DAX 里一个度量值就够了。</p>
 <p>一个取舍：能写成度量值就别写计算列。计算列占内存、只在刷新时更新；度量值实时算、不占空间。只有要放进行标签或切片器的字段，才需要计算列。</p>
-<img alt="Excel 公式怎么翻译成 DAX" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<img alt="Excel 公式和 DAX 的对照" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
 <h2 id="七个必须改掉的-excel-习惯">七个必须改掉的 Excel 习惯</h2>
 <ol>
-<li><strong>合并单元格</strong>。合并之后只有左上角有值，其余是空的。模型里一聚合就少数据。导入前先拆分填充。</li>
-<li><strong>两行以上的表头</strong>。人看着清楚，机器读不懂。用「提升标题」把第一行变成列名，其余删掉。</li>
-<li><strong>小计行混在明细里</strong>。一行小计、一行合计，混在数据中间。模型会把它当明细一起加，数字直接翻倍。汇总交给 DAX，明细表只留明细。</li>
-<li><strong>用颜色和加粗表达状态</strong>。红色代表超期、黄色代表预警——这些信息在模型里全丢了。改成单独的「状态」列，颜色由规则生成。</li>
-<li><strong>日期存成文本、数字带单位</strong>。<code>2026.11</code>、<code>12 万元</code>、<code>1,234 件</code>，这些都不是数值，无法计算。导入时统一类型，单位写进列名。</li>
-<li><strong>一个文件当数据库用</strong>。十几个 sheet 互相引用，改一处全乱。迁到模型后，每张表只负责一件事。</li>
-<li><strong>手工备注参与计算</strong>。「这单不算」「这个客户特殊」，写在备注里，下次没人记得。规则要写进表里，能筛选、能追溯。</li>
+<li>合并单元格。合并之后只有左上角有值，其余是空的。模型里一聚合就少数据。导入前先拆分填充。</li>
+<li>两行以上的表头。人看着清楚，机器读不懂。用「提升标题」把第一行变成列名，其余删掉。</li>
+<li>小计行混在明细里。一行小计、一行合计，混在数据中间。模型会把它当明细一起加，数字直接翻倍。汇总交给 DAX，明细表只留明细。</li>
+<li>用颜色和加粗表达状态。红色代表超期、黄色代表预警，这些信息在模型里全丢了。改成单独的「状态」列，颜色由规则生成。</li>
+<li>日期存成文本、数字带单位。<code>2026.11</code>、<code>12 万元</code>、<code>1,234 件</code>，这些都不是数值，无法计算。导入时统一类型，单位写进列名。</li>
+<li>一个文件当数据库用。十几个 sheet 互相引用，改一处全乱。迁到模型后，每张表只负责一件事。</li>
+<li>手工备注参与计算。「这单不算」「这个客户特殊」，写在备注里，下次没人记得。规则要写进表里，能筛选、能追溯。</li>
 </ol>
 <p>这七条不改，迁过去只是把错误换了个地方放。</p>
 <img alt="七个必须改掉的 Excel 习惯" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
-<h2 id="常见问题">常见问题</h2>
-<p><strong>透视表能直接搬过去吗？</strong></p>
+<h2 id="几个常见问题">几个常见问题</h2>
+<h3 id="透视表能直接搬过去吗">透视表能直接搬过去吗？</h3>
 <p>不能直接搬，但逻辑能复用。透视表的行、列、值，对应矩阵的行、列、值；筛选对应切片器。原来的计算字段要重写成度量值。</p>
-<p><strong>数据在共享盘或同事电脑上，能自动刷新吗？</strong></p>
+<h3 id="数据在共享盘或同事电脑上-能自动刷新吗">数据在共享盘或同事电脑上，能自动刷新吗？</h3>
 <p>能，但要满足条件。文件放 OneDrive 或 SharePoint，用云端连接；内网共享盘要装本地数据网关。放个人电脑上、机器一关就刷新失败，这不是 Power BI 的问题。</p>
-<p><strong>迁完还要不要保留原 Excel？</strong></p>
-<p>保留三个月。对账期用它兜底，也方便业务对照。三个月后归档，但别删——口径有争议时，原始文件是唯一证据。</p>
-<p><strong>要学 DAX 到什么程度？</strong></p>
+<h3 id="迁完还要不要保留原-excel">迁完还要不要保留原 Excel？</h3>
+<p>保留三个月。对账期用它兜底，也方便业务对照。三个月后归档，但别删，口径有争议时，原始文件是唯一证据。</p>
+<h3 id="要学-dax-到什么程度">要学 DAX 到什么程度？</h3>
 <p>会 <code>SUM</code>、<code>CALCULATE</code>、<code>FILTER</code>、<code>DIVIDE</code> 和 <code>ALL</code>，能覆盖大部分迁移场景。时间智能函数是第二层，用到再学。</p>
-<h2 id="我的判断">我的判断</h2>
-<p>这件事的优先级，我给三档。</p>
-<p><strong>必迁</strong>：每周每月重复出、多人看、多源手工汇总的报表。这类迁完收益马上能看见——出数时间从半天变成点一下。</p>
-<p><strong>可选</strong>：单人用、结构简单、每月只看一次的报表。迁与不迁差别不大，看这个人愿不愿意学。</p>
-<p><strong>别迁</strong>：一次性分析、格式即交付物的报送表、带宏和规划求解的模型。硬迁的代价是花两周做一个还不如原来的东西。</p>
+<h2 id="三档取舍">三档取舍</h2>
+<p>每周每月重复出、多人看、多源手工汇总的报表，放在必须先迁的一档。这类迁完收益马上能看见，出数时间从半天变成点一下。</p>
+<p>单人用、结构简单、每月只看一次的报表，可以迁也可以不迁，差别不大，看这个人愿不愿意学。</p>
+<p>一次性分析、格式即交付物的报送表、带宏和规划求解的模型，建议别迁。硬迁的代价是花两周做一个还不如原来的东西。</p>
 <p>还有一条判断：如果 Excel 里的问题不是工具问题，是口径问题，迁到 Power BI 只会把口径问题放大。同一张表两个人算出两个数，先解决定义，再谈迁移。</p>
 <p>具体怎么拆数据层、怎么建模型，<a href="../../blog/">博客</a>里按主题分过类。需要有人把现有工作簿盘一遍、给出迁移顺序的，属于<a href="../../#services">服务</a>里的评估环节，<a href="../../#contact">联系</a>页可以约。</p>
       </div>
       <aside class="toc" aria-label="本页目录">
         <p class="toc-title">目录</p>
-        <ul><li><a href="#一张表判断-你的报表该不该迁">一张表判断：你的报表该不该迁</a></li><li><a href="#迁移清单-七步-顺序别乱">迁移清单：七步，顺序别乱</a></li><li><a href="#excel-公式怎么翻译成-dax">Excel 公式怎么翻译成 DAX</a></li><li><a href="#七个必须改掉的-excel-习惯">七个必须改掉的 Excel 习惯</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+        <ul><li><a href="#先判断-哪些该迁-哪些别迁">先判断：哪些该迁，哪些别迁</a></li><li><a href="#七步迁移清单">七步迁移清单</a></li><li><a href="#excel-公式和-dax-的对照">Excel 公式和 DAX 的对照</a></li><li><a href="#七个必须改掉的-excel-习惯">七个必须改掉的 Excel 习惯</a></li><li><a href="#几个常见问题">几个常见问题</a></li><li><a href="#三档取舍">三档取舍</a></li></ul>
       </aside>
     </div>
     <div class="blog-wrap">

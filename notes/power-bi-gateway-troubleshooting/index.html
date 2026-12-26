@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power BI 网关刷新失败排查：9 个方向 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="Power BI 网关刷新失败先别重装：按报错分三类，离线查服务与集群，凭据错误查数据集和网关两处凭据，连接超时查出站代理与数据源端口，最后查刷新窗口和并发。附 9 个方向速查表。">
+<meta name="description" content="Power BI 网关刷新失败怎么查：先按报错分三类，离线查服务、集群和机器资源，凭据错误查数据集与网关两处凭据，连不上源查出站代理和端口，整点失败查时间窗口与并发。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-bi-gateway-troubleshooting/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI 网关刷新失败排查：9 个方向 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="Power BI 网关刷新失败先别重装：按报错分三类，离线查服务与集群，凭据错误查数据集和网关两处凭据，连接超时查出站代理与数据源端口，最后查刷新窗口和并发。附 9 个方向速查表。">
+<meta property="og:description" content="Power BI 网关刷新失败怎么查：先按报错分三类，离线查服务、集群和机器资源，凭据错误查数据集与网关两处凭据，连不上源查出站代理和端口，整点失败查时间窗口与并发。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-gateway-troubleshooting/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-gateway-troubleshooting/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI 网关刷新失败排查：9 个方向 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="Power BI 网关刷新失败先别重装：按报错分三类，离线查服务与集群，凭据错误查数据集和网关两处凭据，连接超时查出站代理与数据源端口，最后查刷新窗口和并发。附 9 个方向速查表。">
+<meta name="twitter:description" content="Power BI 网关刷新失败怎么查：先按报错分三类，离线查服务、集群和机器资源，凭据错误查数据集与网关两处凭据，连不上源查出站代理和端口，整点失败查时间窗口与并发。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-gateway-troubleshooting/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>7 分钟读完</span>
         </p>
         <h1 class="article-title">Power BI 网关刷新失败：9 个排查方向</h1>
-        <p class="article-lead">刷新失败先别重装网关。按报错分成三类，再查凭据、身份映射、端口和时间窗口，9 个方向覆盖大部分故障。</p>
+        <p class="article-lead">Power BI 网关刷新失败，先别重装。按报错分成网关离线、凭据无效、连不上源三类，再逐个查服务、集群、凭据、身份映射、端口和时间窗口。9 个方向，附一张速查表。</p>
         <ul class="post-tags"><li>Power BI</li><li>网关</li><li>数据刷新</li><li>故障排查</li></ul>
       </div>
     </header>
@@ -83,7 +83,7 @@
         <ul class="related-list">
           <li><a href="/blog/power-bi-incremental-refresh/"><strong>百万行数据只刷一天：Power BI 增量刷新配置指南</strong><span class="related-meta">2026 年 12 月 3 日 · 10 分钟</span></a></li>
           <li><a href="/blog/dax-performance-model-first/"><strong>DAX 性能的账，一半记在模型上</strong><span class="related-meta">2026 年 12 月 26 日 · 9 分钟</span></a></li>
-          <li><a href="/blog/chengdu-power-bi-corporate-training/"><strong>成都 Power BI 企业内训怎么安排：课程大纲与预算</strong><span class="related-meta">2026 年 12 月 25 日 · 8 分钟</span></a></li>
+          <li><a href="/blog/chengdu-power-bi-corporate-training/"><strong>成都 Power BI 企业内训怎么安排：课程大纲与预算</strong><span class="related-meta">2026 年 12 月 25 日 · 7 分钟</span></a></li>
         </ul>
       </section>
     </div>

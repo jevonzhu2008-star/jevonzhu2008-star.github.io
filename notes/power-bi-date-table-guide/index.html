@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power BI 日期表怎么建：三种方法对比与字段清单 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="Power BI 日期表决定时间智能准不准。本文对比 DAX 计算表、Power Query、外部导入三种建法的优缺点与适用场景，讲清标记日期表的前提、财年与 ISO 周的坑，并附一份完整日期表字段清单。">
+<meta name="description" content="Power BI 日期表决定时间智能准不准。这里对比 DAX 计算表、Power Query 和外部导入三种建法，讲清标记日期表的条件、财年 DATESYTD 的 year_end_date 参数和 ISO 周的坑…">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-bi-date-table-guide/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI 日期表怎么建：三种方法对比与字段清单 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="Power BI 日期表决定时间智能准不准。本文对比 DAX 计算表、Power Query、外部导入三种建法的优缺点与适用场景，讲清标记日期表的前提、财年与 ISO 周的坑，并附一份完整日期表字段清单。">
+<meta property="og:description" content="Power BI 日期表决定时间智能准不准。这里对比 DAX 计算表、Power Query 和外部导入三种建法，讲清标记日期表的条件、财年 DATESYTD 的 year_end_date 参数和 ISO 周的坑…">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-date-table-guide/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-date-table-guide/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI 日期表怎么建：三种方法对比与字段清单 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="Power BI 日期表决定时间智能准不准。本文对比 DAX 计算表、Power Query、外部导入三种建法的优缺点与适用场景，讲清标记日期表的前提、财年与 ISO 周的坑，并附一份完整日期表字段清单。">
+<meta name="twitter:description" content="Power BI 日期表决定时间智能准不准。这里对比 DAX 计算表、Power Query 和外部导入三种建法，讲清标记日期表的条件、财年 DATESYTD 的 year_end_date 参数和 ISO 周的坑…">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-date-table-guide/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>12 分钟读完</span>
         </p>
         <h1 class="article-title">Power BI 日期表怎么建：三种建法对照与踩坑清单</h1>
-        <p class="article-lead">日期表是时间智能的地基。三种建法怎么选、标记日期表何时必要、财年与周编号的坑，一篇讲清。</p>
+        <p class="article-lead">日期表建错，后面所有时间智能都是错的。DAX 计算表快但范围不可控，Power Query 最稳，外部维表适合财年、零售日历和法定节假日。标记日期表要不要做、财年和 ISO 周怎么避坑，作者一并说清。</p>
         <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>日期表</li><li>时间智能</li></ul>
       </div>
     </header>

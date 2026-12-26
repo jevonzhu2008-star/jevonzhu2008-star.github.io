@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OneLake 安全 GA：RLS 只定义一次，跨引擎生效 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="OneLake 安全 GA：权限定义一次，引擎共用。但建外部表不等于授权，这条边界要先弄清。">
+<meta name="description" content="微软把 Eventhouse 对 OneLake 安全的支持推到正式可用：权限在 OneLake 定义一次，KQL 查外部表时按查询者权限做对象级、列级、行级过滤。建外部表不等于授权，要不要现在动手，取决于你有几个查询入口。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/onelake-security-eventhouse-ga/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="OneLake 安全 GA：RLS 只定义一次，跨引擎生效 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="OneLake 安全 GA：权限定义一次，引擎共用。但建外部表不等于授权，这条边界要先弄清。">
+<meta property="og:description" content="微软把 Eventhouse 对 OneLake 安全的支持推到正式可用：权限在 OneLake 定义一次，KQL 查外部表时按查询者权限做对象级、列级、行级过滤。建外部表不等于授权，要不要现在动手，取决于你有几个查询入口。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/onelake-security-eventhouse-ga/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/onelake-security-eventhouse-ga/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OneLake 安全 GA：RLS 只定义一次，跨引擎生效 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="OneLake 安全 GA：权限定义一次，引擎共用。但建外部表不等于授权，这条边界要先弄清。">
+<meta name="twitter:description" content="微软把 Eventhouse 对 OneLake 安全的支持推到正式可用：权限在 OneLake 定义一次，KQL 查外部表时按查询者权限做对象级、列级、行级过滤。建外部表不等于授权，要不要现在动手，取决于你有几个查询入口。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/onelake-security-eventhouse-ga/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -61,10 +61,10 @@
         <p class="article-meta">
           <time datetime="2026-11-06">2026 年 11 月 6 日</time>
           <span class="sep" aria-hidden="true"></span>
-          <span>8 分钟读完</span>
+          <span>7 分钟读完</span>
         </p>
         <h1 class="article-title">OneLake 安全 GA：RLS 只定义一次，跨引擎生效</h1>
-        <p class="article-lead">OneLake 安全 GA：权限定义一次，引擎共用。但建外部表不等于授权，这条边界要先弄清。</p>
+        <p class="article-lead">OneLake 安全对 Eventhouse 的支持正式可用：权限在统一存储层定义一次，对象级、列级、行级三层控制对 KQL 查询自动生效。但建外部表不等于授权，要不要现在动手，得看你有几个查询入口。</p>
         <ul class="post-tags"><li>Power BI</li><li>Fabric</li><li>OneLake</li><li>RLS</li><li>数据安全</li></ul>
       </div>
     </header>
@@ -81,7 +81,7 @@
       <section class="related" aria-label="相关阅读">
         <h2 class="related-title">相关阅读</h2>
         <ul class="related-list">
-          <li><a href="/blog/power-bi-row-level-security/"><strong>Power BI 行级权限：静态角色与动态角色两套写法</strong><span class="related-meta">2026 年 11 月 18 日 · 7 分钟</span></a></li>
+          <li><a href="/blog/power-bi-row-level-security/"><strong>Power BI 行级权限：静态角色与动态角色两套写法</strong><span class="related-meta">2026 年 11 月 18 日 · 8 分钟</span></a></li>
           <li><a href="/blog/fabric-copilot-actions-onelake-consolidation/"><strong>Fabric 最近的四件事，指向同一个方向</strong><span class="related-meta">2026 年 12 月 12 日 · 9 分钟</span></a></li>
           <li><a href="/blog/fabric-five-updates-entry-foundation/"><strong>Fabric 五件事：入口在换，地基在搬</strong><span class="related-meta">2026 年 12 月 5 日 · 8 分钟</span></a></li>
         </ul>

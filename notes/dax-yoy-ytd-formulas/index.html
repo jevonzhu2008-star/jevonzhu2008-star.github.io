@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAX 同比环比 YTD 公式模板 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="DAX 同比环比怎么写才不出错？这篇给出 YTD、MTD、QTD、同比、环比、移动平均六套完整度量值，讲清日期表必须满足的五个条件、总计行失真的原因，以及 SAMEPERIODLASTYEAR 和 DATEADD 的区别，公式可直接复制。">
+<meta name="description" content="DAX 里的同比、环比、YTD 怎么写才不出错？六套可复制的度量值，日期表必须满足的五个条件，总计行的环比为什么其实是同比，以及移动平均为什么该按月算。附 SAMEPERIODLASTYEAR 和 DATEADD 的区别和六个常见错误。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="DAX 同比环比 YTD 公式模板 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="DAX 同比环比怎么写才不出错？这篇给出 YTD、MTD、QTD、同比、环比、移动平均六套完整度量值，讲清日期表必须满足的五个条件、总计行失真的原因，以及 SAMEPERIODLASTYEAR 和 DATEADD 的区别，公式可直接复制。">
+<meta property="og:description" content="DAX 里的同比、环比、YTD 怎么写才不出错？六套可复制的度量值，日期表必须满足的五个条件，总计行的环比为什么其实是同比，以及移动平均为什么该按月算。附 SAMEPERIODLASTYEAR 和 DATEADD 的区别和六个常见错误。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DAX 同比环比 YTD 公式模板 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="DAX 同比环比怎么写才不出错？这篇给出 YTD、MTD、QTD、同比、环比、移动平均六套完整度量值，讲清日期表必须满足的五个条件、总计行失真的原因，以及 SAMEPERIODLASTYEAR 和 DATEADD 的区别，公式可直接复制。">
+<meta name="twitter:description" content="DAX 里的同比、环比、YTD 怎么写才不出错？六套可复制的度量值，日期表必须满足的五个条件，总计行的环比为什么其实是同比，以及移动平均为什么该按月算。附 SAMEPERIODLASTYEAR 和 DATEADD 的区别和六个常见错误。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/dax-yoy-ytd-formulas/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>9 分钟读完</span>
         </p>
         <h1 class="article-title">同比环比 YTD 在 DAX 里怎么写：一份可复制的公式模板</h1>
-        <p class="article-lead">同比环比算错，九成不是公式问题，是日期表。六套度量值模板，复制就能用。</p>
+        <p class="article-lead">同比、环比、YTD 算不对，问题多半不在公式，在日期表。六套度量值可以直接复制，日期表该满足的五个条件、总计行为什么不能用环比，也一并讲清。</p>
         <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>时间智能</li><li>同比</li><li>环比</li></ul>
       </div>
     </header>

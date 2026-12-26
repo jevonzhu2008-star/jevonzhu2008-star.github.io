@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 写 DAX 已经及格，难的是验收 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="SQLBI 两周连发三条：模型基准、MCP 装库、AI 写作课，外加 Direct Lake 计算列。AI 写 DAX 已经及格，真正难的是验收——读得懂、装得对、出了问题兜得住。">
+<meta name="description" content="DAX LLM Benchmark v2 显示前沿模型写 DAX 已经很好，但测试是单次裸考；DAX Lib 的 MCP server 0.1.0 只搬运函数原文…">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/ai-dax-acceptance/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI 写 DAX 已经及格，难的是验收 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="SQLBI 两周连发三条：模型基准、MCP 装库、AI 写作课，外加 Direct Lake 计算列。AI 写 DAX 已经及格，真正难的是验收——读得懂、装得对、出了问题兜得住。">
+<meta property="og:description" content="DAX LLM Benchmark v2 显示前沿模型写 DAX 已经很好，但测试是单次裸考；DAX Lib 的 MCP server 0.1.0 只搬运函数原文…">
 <meta property="og:url" content="https://ipowerbi.icu/blog/ai-dax-acceptance/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/ai-dax-acceptance/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI 写 DAX 已经及格，难的是验收 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="SQLBI 两周连发三条：模型基准、MCP 装库、AI 写作课，外加 Direct Lake 计算列。AI 写 DAX 已经及格，真正难的是验收——读得懂、装得对、出了问题兜得住。">
+<meta name="twitter:description" content="DAX LLM Benchmark v2 显示前沿模型写 DAX 已经很好，但测试是单次裸考；DAX Lib 的 MCP server 0.1.0 只搬运函数原文…">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/ai-dax-acceptance/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -61,10 +61,10 @@
         <p class="article-meta">
           <time datetime="2026-11-07">2026 年 11 月 7 日</time>
           <span class="sep" aria-hidden="true"></span>
-          <span>8 分钟读完</span>
+          <span>7 分钟读完</span>
         </p>
         <h1 class="article-title">AI 写 DAX 已经及格，难的是验收</h1>
-        <p class="article-lead">SQLBI 两周连发三条：模型基准、MCP 装库、AI 写作课，外加 Direct Lake 计算列。AI 写 DAX 已经及格，真正难的是验收——读得懂、装得对、出了问题兜得住。</p>
+        <p class="article-lead">SQLBI 两周三条更新：DAX 基准 v2、DAX Lib 的 MCP server、三门 AI 课程，加上一条 Direct Lake 计算列。AI 写 DAX 已经及格，眼下要补的是验收。</p>
         <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>SQLBI</li><li>AI</li></ul>
       </div>
     </header>
@@ -81,7 +81,7 @@
       <section class="related" aria-label="相关阅读">
         <h2 class="related-title">相关阅读</h2>
         <ul class="related-list">
-          <li><a href="/blog/ai-bi-engineer-career/"><strong>AI 会让 BI 工程师失业吗？我的判断</strong><span class="related-meta">2026 年 12 月 22 日 · 7 分钟</span></a></li>
+          <li><a href="/blog/ai-bi-engineer-career/"><strong>AI 会让 BI 工程师失业吗？我的判断</strong><span class="related-meta">2026 年 12 月 22 日 · 6 分钟</span></a></li>
           <li><a href="/blog/powerbi-ai-task-unit/"><strong>从写 DAX 到接任务：这五条更新指向同一个方向</strong><span class="related-meta">2026 年 11 月 21 日 · 12 分钟</span></a></li>
           <li><a href="/blog/dax-performance-model-first/"><strong>DAX 性能的账，一半记在模型上</strong><span class="related-meta">2026 年 12 月 26 日 · 9 分钟</span></a></li>
         </ul>

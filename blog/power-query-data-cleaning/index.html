@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power Query 数据清洗：10 个操作与 M 公式 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="Power Query 数据清洗决定了后面建模要返工几次。这篇给 10 个高频操作——去重、拆分列、逆透视、合并查询、条件列、类型转换等，每个都有界面路径和等价 M 公式，并标出影响查询折叠和刷新速度的坑。">
+<meta name="description" content="Power Query 数据清洗是建模前最容易被低估的一步：去重、拆分列、逆透视、合并查询等 10 个高频操作，每个都给出界面路径和等价 M 公式，还标出哪些步骤会打断查询折叠、拖慢刷新。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-query-data-cleaning/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power Query 数据清洗：10 个操作与 M 公式 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="Power Query 数据清洗决定了后面建模要返工几次。这篇给 10 个高频操作——去重、拆分列、逆透视、合并查询、条件列、类型转换等，每个都有界面路径和等价 M 公式，并标出影响查询折叠和刷新速度的坑。">
+<meta property="og:description" content="Power Query 数据清洗是建模前最容易被低估的一步：去重、拆分列、逆透视、合并查询等 10 个高频操作，每个都给出界面路径和等价 M 公式，还标出哪些步骤会打断查询折叠、拖慢刷新。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-query-data-cleaning/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-query-data-cleaning/cover.webp">
 <meta property="og:image:alt" content="Power Query 数据清洗十个高频操作（附 M 公式）">
@@ -23,7 +23,7 @@
 <meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power Query 数据清洗：10 个操作与 M 公式 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="Power Query 数据清洗决定了后面建模要返工几次。这篇给 10 个高频操作——去重、拆分列、逆透视、合并查询、条件列、类型转换等，每个都有界面路径和等价 M 公式，并标出影响查询折叠和刷新速度的坑。">
+<meta name="twitter:description" content="Power Query 数据清洗是建模前最容易被低估的一步：去重、拆分列、逆透视、合并查询等 10 个高频操作，每个都给出界面路径和等价 M 公式，还标出哪些步骤会打断查询折叠、拖慢刷新。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-query-data-cleaning/cover.webp">
 <meta name="twitter:image:alt" content="Power Query 数据清洗十个高频操作（附 M 公式）">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -41,7 +41,7 @@
       "@type": "BlogPosting",
       "@id": "https://ipowerbi.icu/blog/power-query-data-cleaning/#article",
       "headline": "Power Query 数据清洗：10 个操作与 M 公式",
-      "description": "Power Query 数据清洗决定了后面建模要返工几次。这篇给 10 个高频操作——去重、拆分列、逆透视、合并查询、条件列、类型转换等，每个都有界面路径和等价 M 公式，并标出影响查询折叠和刷新速度的坑。",
+      "description": "Power Query 数据清洗是建模前最容易被低估的一步：去重、拆分列、逆透视、合并查询等 10 个高频操作，每个都给出界面路径和等价 M 公式，还标出哪些步骤会打断查询折叠、拖慢刷新。",
       "datePublished": "2026-12-01",
       "dateModified": "2026-12-01",
       "inLanguage": "zh-CN",
@@ -73,7 +73,7 @@
         "@type": "WebPage",
         "@id": "https://ipowerbi.icu/blog/power-query-data-cleaning/"
       },
-      "wordCount": 4341
+      "wordCount": 4249
     },
     {
       "@type": "BreadcrumbList",
@@ -139,7 +139,7 @@
           <span>11 分钟读完</span>
         </p>
         <h1 class="article-title">Power Query 数据清洗十个高频操作（附 M 公式）</h1>
-        <p class="article-lead">Power Query 数据清洗 10 个高频操作：去重、拆分、逆透视、类型转换，附界面步骤和 M 公式。</p>
+        <p class="article-lead">Power Query 数据清洗的十个高频操作，从提升表头、去重、拆分列到逆透视、合并查询，每个都给界面路径和等价的 M 公式，也标出容易踩的坑。</p>
         <ul class="post-tags"><li><a href="../../blog/tag/power-query/">Power Query</a></li><li>数据清洗</li><li>M 函数</li></ul>
       </div>
     </header>
@@ -149,9 +149,9 @@
     <div class="blog-wrap article-layout">
       <div class="prose">
 <p>Power Query 数据清洗，十个操作能覆盖日常八成的活。</p>
-<p>不是夸张。拿到一张从 ERP 或业务系统导出的表，时间基本花在同样几件事上：前几行是报表标题、中间夹着空行、同一个订单号出现三次、地址挤在一列、月份横着排。这些都不该用 DAX 解决。</p>
-<p>下面十个操作按真实清洗顺序排。每个给界面路径和等价的 M 公式。界面够用就点界面，M 公式留着改复杂逻辑时查。</p>
-<h2 id="先看懂一件事-每个界面动作都是一行-m">先看懂一件事：每个界面动作都是一行 M</h2>
+<p>这话不夸张。拿到一张从 ERP 或业务系统导出的表，时间基本花在同样几件事上：前几行是报表标题、中间夹着空行、同一个订单号出现三次、地址挤在一列、月份横着排。这些都不该用 DAX 解决。</p>
+<p>十个操作按真实清洗顺序排，每个给界面路径和等价的 M 公式。界面够用就点界面，M 公式留着改复杂逻辑时查。</p>
+<h2 id="界面上的每一步-背后都是一行-m">界面上的每一步，背后都是一行 M</h2>
 <p>M 是 Power Query 背后的公式语言。你在界面上点的每一步，都会在「应用的步骤」里生成一行 M，表达式显示在公式栏。</p>
 <p>读懂三个符号就够：</p>
 <ul>
@@ -161,14 +161,14 @@
 </ul>
 <p>比如 <code>Table.SelectRows(源, each [金额] &gt; 1000)</code>，意思是保留金额大于 1000 的行。<code>源</code> 是上一步的名字。</p>
 <p>步骤名可以双击改。写到三十步以后，你会感谢自己把「筛选的行」改成了「只留已付款订单」。</p>
-<img alt="先看懂一件事：每个界面动作都是一行 M" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
-<h2 id="power-query-数据清洗的-10-个高频操作">Power Query 数据清洗的 10 个高频操作</h2>
+<img alt="界面上的每一步，背后都是一行 M" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="十个高频操作-界面路径和等价的-m">十个高频操作：界面路径和等价的 M</h2>
 <h3 id="1-提升第一行为标题">1. 提升第一行为标题</h3>
 <p>界面：开始 → 将第一行用作标题。</p>
 <pre><code class="language-m">Table.PromoteHeaders(源, [PromoteAllScalars = true])
 </code></pre>
-<p>一句话：把第一行提升为列名，<code>PromoteAllScalars</code> 让数值型标题也按文本处理。</p>
-<p>注意：先删掉报表名、导出时间、空行，确认第一行就是字段名。顺序反了，列名全是 Column1。</p>
+<p>把第一行提升为列名，<code>PromoteAllScalars</code> 让数值型标题也按文本处理。</p>
+<p>先删掉报表名、导出时间、空行，确认第一行就是字段名。顺序反了，列名全是 Column1。</p>
 <h3 id="2-删除空行和空列">2. 删除空行和空列</h3>
 <p>界面：开始 → 删除行 → 删除空行；删除列 → 删除空列。</p>
 <pre><code class="language-m">Table.SelectRows(
@@ -178,14 +178,14 @@
     )
 )
 </code></pre>
-<p>一句话：一行里所有字段都是空字符串或 null，才判为空行。</p>
-<p>注意：空行会让整列数字被识别成文本，删完重设一次类型。「空」有 <code>null</code> 和 <code>""</code> 两种，判断时都要排掉。</p>
+<p>一行里所有字段都是空字符串或 null，才判为空行。</p>
+<p>空行会让整列数字被识别成文本，删完重设一次类型。「空」有 <code>null</code> 和 <code>""</code> 两种，判断时都要排掉。</p>
 <h3 id="3-去除重复行">3. 去除重复行</h3>
 <p>界面：选中判断重复的列（比如订单号）→ 开始 → 删除行 → 删除重复项。</p>
 <pre><code class="language-m">Table.Distinct(源, {"订单号"})
 </code></pre>
-<p>一句话：按订单号去重，保留第一次出现的那一行。</p>
-<p>注意：不选列就是对整行比对，只要有一格不同就不算重复，业务上很少是你要的。<code>Table.Distinct</code> 保留先出现的那条，要保留最新记录，先按订单时间降序排序再去重。</p>
+<p>按订单号去重，保留第一次出现的那一行。</p>
+<p>不选列就是对整行比对，只要有一格不同就不算重复，业务上很少是你要的。<code>Table.Distinct</code> 保留先出现的那条，要保留最新记录，先按订单时间降序排序再去重。</p>
 <h3 id="4-拆分列">4. 拆分列</h3>
 <p>界面：选中列 → 转换 → 拆分列 → 按分隔符。</p>
 <pre><code class="language-m">Table.SplitColumn(
@@ -195,15 +195,15 @@
     {"省", "市", "区"}
 )
 </code></pre>
-<p>一句话：按 <code>-</code> 把地址拆成三列并直接命名。</p>
+<p>按 <code>-</code> 把地址拆成三列并直接命名。</p>
 <p>如果一格里是多个标签（「A、B、C」），要拆成多行，用这个：</p>
 <pre><code class="language-m">Table.ExpandListColumn(
     Table.AddColumn(源, "标签", each Text.Split([标签], "、")),
     "标签"
 )
 </code></pre>
-<p>一句话：先把每个单元格拆成列表，再展开成多行。</p>
-<p>注意：分隔符不统一最常见，有的用 <code>-</code>，有的用 <code>/</code>，有的用空格。先替换值统一，再拆。拆出的段数超过你给的列名数量，会报错或多出空列，先确认最多几段。</p>
+<p>先把每个单元格拆成列表，再展开成多行。</p>
+<p>分隔符不统一最常见，有的用 <code>-</code>，有的用 <code>/</code>，有的用空格。先替换值统一，再拆。拆出的段数超过你给的列名数量，会报错或多出空列，先确认最多几段。</p>
 <h3 id="5-筛选行">5. 筛选行</h3>
 <p>界面：列标题下拉箭头 → 文本筛选 / 数字筛选 / 日期筛选。</p>
 <pre><code class="language-m">Table.SelectRows(
@@ -211,8 +211,8 @@
     each [金额] &gt; 1000 and [订单日期] &gt;= #date(2026, 1, 1)
 )
 </code></pre>
-<p>一句话：保留金额大于 1000 且订单日期在 2026 年之后的行。</p>
-<p>注意：筛选尽量靠前，先减量再加工，后面每一步少处理一批行，刷新就快一截。日期别写成文本 <code>"2026-01-01"</code>，用 <code>#date(年, 月, 日)</code>，类型才对得上。</p>
+<p>保留金额大于 1000 且订单日期在 2026 年之后的行。</p>
+<p>筛选尽量靠前，先减量再加工，后面每一步少处理一批行，刷新就快一截。日期别写成文本 <code>"2026-01-01"</code>，用 <code>#date(年, 月, 日)</code>，类型才对得上。</p>
 <h3 id="6-添加条件列">6. 添加条件列</h3>
 <p>界面：添加列 → 条件列。</p>
 <pre><code class="language-m">Table.AddColumn(
@@ -224,20 +224,20 @@
     type text
 )
 </code></pre>
-<p>一句话：按金额分三档，结果写进新列。</p>
-<p>注意：条件顺序从窄到宽。先写 <code>&gt;= 1000</code> 的话，一万的单也会落进「中单」，后面的「大单」永远不执行。条件列本质就是 IF 嵌套，顺序错了结果就错了。</p>
+<p>按金额分三档，结果写进新列。</p>
+<p>条件顺序从窄到宽。先写 <code>&gt;= 1000</code> 的话，一万的单也会落进「中单」，后面的「大单」永远不执行。条件列就是一层 IF 嵌套，顺序错了结果就错了。</p>
 <h3 id="7-替换值和清理文本">7. 替换值和清理文本</h3>
 <p>界面：转换 → 替换值；转换 → 格式 → 修整、清除。</p>
 <pre><code class="language-m">Table.ReplaceValue(源, "N/A", null, Replacer.ReplaceValue, {"状态"})
 </code></pre>
-<p>一句话：把「状态」列里的 <code>N/A</code> 换成 null。</p>
+<p>把「状态」列里的 <code>N/A</code> 换成 null。</p>
 <pre><code class="language-m">Table.TransformColumns(
     源,
     {{"客户名称", each Text.Trim(Text.Clean(Text.From(_))), type text}}
 )
 </code></pre>
-<p>一句话：去掉首尾空格和控制字符，<code>Text.From</code> 保证非文本值也能处理。</p>
-<p>注意：系统导出的文本经常带看不见的字符，肉眼一样，匹配就是匹配不上。<code>Text.Clean</code> 清控制字符，<code>Text.Trim</code> 去首尾空格。全角空格 <code>Text.Trim</code> 不一定认，最好单独替换掉。</p>
+<p>去掉首尾空格和控制字符，<code>Text.From</code> 保证非文本值也能处理。</p>
+<p>系统导出的文本经常带看不见的字符，肉眼一样，匹配就是匹配不上。<code>Text.Clean</code> 清控制字符，<code>Text.Trim</code> 去首尾空格。全角空格 <code>Text.Trim</code> 不一定认，最好单独替换掉。</p>
 <h3 id="8-数据类型转换">8. 数据类型转换</h3>
 <p>界面：选中列 → 转换 → 数据类型。日期格式特殊时用「使用区域设置」。</p>
 <pre><code class="language-m">Table.TransformColumnTypes(
@@ -246,26 +246,26 @@
     "zh-CN"
 )
 </code></pre>
-<p>一句话：把金额转成数字、订单日期转成日期，按中文区域解析。</p>
+<p>把金额转成数字、订单日期转成日期，按中文区域解析。</p>
 <p>转换失败的脏数据，可以让它先变 null，不中断刷新：</p>
 <pre><code class="language-m">Table.TransformColumns(
     源,
     {{"金额", each try Number.From(_) otherwise null, type number}}
 )
 </code></pre>
-<p>一句话：能转就转，转不了的留 null。</p>
-<p>注意：先清洗再转类型。反过来，空格、<code>N/A</code>、千分位都会让转换失败。失败的值会变成 <code>Error</code>，筛选错误行，正好反查脏数据在哪。日期如果显示成 <code>01/12/2026</code>，别猜，用「使用区域设置」明确告诉它日在前还是月在前。</p>
+<p>能转就转，转不了的留 null。</p>
+<p>先清洗再转类型。反过来，空格、<code>N/A</code>、千分位都会让转换失败。失败的值会变成 <code>Error</code>，筛选错误行，正好反查脏数据在哪。日期如果显示成 <code>01/12/2026</code>，别猜，用「使用区域设置」明确告诉它日在前还是月在前。</p>
 <h3 id="9-逆透视列">9. 逆透视列</h3>
 <p>界面：选中要固定的列（比如客户）→ 转换 → 逆透视其他列。</p>
 <pre><code class="language-m">Table.UnpivotOtherColumns(源, {"客户"}, "月份", "金额")
 </code></pre>
-<p>一句话：客户列不动，其余列名变成「月份」，对应数值变成「金额」。</p>
-<p>注意：宽表（一月到十二月横着排）不能直接建模，时间维度、同比环比都做不了。逆透视后从宽变长，才有分析价值。固定列一定选对，少选一列，它也会被一起逆透视。生成的两列默认叫「属性」「值」，改成业务名，再转类型。</p>
+<p>客户列不动，其余列名变成「月份」，对应数值变成「金额」。</p>
+<p>宽表（一月到十二月横着排）不能直接建模，时间维度、同比环比都做不了。逆透视后从宽变长，才有分析价值。固定列一定选对，少选一列，它也会被一起逆透视。生成的两列默认叫「属性」「值」，改成业务名，再转类型。</p>
 <h3 id="10-合并查询">10. 合并查询</h3>
 <p>界面：开始 → 合并查询，选两张表，点各自的匹配列，连接种类选「左外部」，即保留左表全部行。</p>
 <pre><code class="language-m">Table.NestedJoin(订单, {"客户ID"}, 客户, {"客户ID"}, "客户表", JoinKind.LeftOuter)
 </code></pre>
-<p>一句话：用客户 ID 把客户表挂到订单表上，订单一条不少。</p>
+<p>用客户 ID 把客户表挂到订单表上，订单一条不少。</p>
 <p>合并结果是一列嵌套表，必须展开：</p>
 <pre><code class="language-m">Table.ExpandTableColumn(
     合并,
@@ -274,9 +274,9 @@
     {"客户名称", "区域"}
 )
 </code></pre>
-<p>一句话：只展开客户名称和区域两列。</p>
-<p>注意：别点「展开全部」，维度表几十个字段会一股脑进来，模型立刻变胖。合并前统一两边的数据类型和大小写，<code>001</code> 和 <code>1</code>、<code>华东</code> 和带空格的 <code>华东</code> 都匹配不上。能折叠到数据库的合并，尽量放在早期步骤。</p>
-<img alt="Power Query 数据清洗的 10 个高频操作" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<p>只展开客户名称和区域两列。</p>
+<p>别点「展开全部」，维度表几十个字段会一股脑进来，模型立刻变胖。合并前统一两边的数据类型和大小写，<code>001</code> 和 <code>1</code>、<code>华东</code> 和带空格的 <code>华东</code> 都匹配不上。能折叠到数据库的合并，尽量放在早期步骤。</p>
+<img alt="十个高频操作：界面路径和等价的 M" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
 <h2 id="十个操作速查表">十个操作速查表</h2>
 <table>
 <thead>
@@ -340,7 +340,7 @@
 </tbody>
 </table>
 <img alt="十个操作速查表" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
-<h2 id="顺序比函数重要">顺序比函数重要</h2>
+<h2 id="清洗步骤的顺序">清洗步骤的顺序</h2>
 <p>同一个结果，顺序不同，刷新速度可能差几倍。</p>
 <p>我常用的顺序：</p>
 <ol>
@@ -354,7 +354,7 @@
 <li>最后排序、加索引</li>
 </ol>
 <p>两条原则：先减量，再加工；能折叠到源数据库的步骤尽量靠前。查询折叠（query folding）一旦被某个步骤打断，后面的步骤就只能在本地算。过早添加索引、自定义列，经常就是那个打断点。</p>
-<h2 id="常见问题">常见问题</h2>
+<h2 id="几个常见问题">几个常见问题</h2>
 <h3 id="清洗应该放-power-query-还是用-dax">清洗应该放 Power Query 还是用 DAX？</h3>
 <p>能在 Power Query 做好的，别留给 DAX。去重、拆分、逆透视、合并维度表属于数据准备，刷新时算一次，不占模型的计算资源。DAX 留给随筛选上下文变化的计算，比如占比、同比、排名。计算列要慎用，它同样在刷新时计算、占内存。</p>
 <h3 id="界面操作和手写-m-哪个好">界面操作和手写 M，哪个好？</h3>
@@ -363,19 +363,18 @@
 <p>因为显式列引用的步骤记的是列名。<code>Table.ExpandTableColumn</code>、<code>Table.TransformColumnTypes</code>、<code>Table.SelectColumns</code> 里写死的字段，源端一改名就断。解决方式有两个：源端字段名保持稳定；或者在 M 里用 <code>Table.ColumnNames</code> 动态匹配。别指望「自动检测」兜底。</p>
 <h3 id="步骤太多-刷新越来越慢怎么办">步骤太多，刷新越来越慢怎么办？</h3>
 <p>先看能不能折叠。把筛选、删列放到最前面，避免过早添加索引和自定义列。合并查询如果是同一个数据库里的两张表，尽量让它折叠成一条 SQL。确实折叠不了的，再考虑增量刷新，前提还是查询能折叠。</p>
-<img alt="常见问题" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
-<h2 id="我的判断">我的判断</h2>
-<p>这十个操作，值得分三档。</p>
-<p>必学：拆分列、逆透视、合并查询、数据类型转换。四个都在解决结构问题。结构错了，后面 DAX 写得再漂亮也是歪的。</p>
-<p>可选：条件列、替换值、筛选行。界面点一下就能完成，不值得专门背 M 函数，知道在哪个菜单即可。</p>
-<p>知道就行：提升表头、删除空行、删除重复项。都是一次性动作，但每张脏表都用得上。</p>
-<p>不建议一开始就背 M 函数。界面点出来，公式栏会写给你看。等你发现界面做不到——动态列名、批量处理、参数化——再回头学 M，那时学的是需求，不是语法。</p>
-<p>清洗的目标不是把表弄好看，是让每一列的含义固定下来。字段语义稳定，建模和 DAX 才省事。</p>
+<img alt="几个常见问题" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="这些操作该学到什么程度">这些操作该学到什么程度</h2>
+<p>拆分列、逆透视、合并查询、数据类型转换，这四个是必学的，都在解决结构问题。结构错了，后面 DAX 怎么写都别扭。</p>
+<p>条件列、替换值、筛选行算可选。界面点一下就能完成，不值得专门背 M 函数，知道在哪个菜单即可。</p>
+<p>提升表头、删除空行、删除重复项知道就行。都是一次性动作，但每张脏表都用得上。</p>
+<p>不建议一开始就背 M 函数。界面点出来，公式栏会写给你看。等你发现界面做不到的事，比如动态列名、批量处理、参数化，再回头学 M，那时候学的是需求，不是语法。</p>
+<p>清洗要做的是让每一列的含义固定下来，表看起来整不整齐是次要的。字段语义稳定，建模和 DAX 才省事。</p>
 <p>更多建模和 DAX 的写法我整理在<a href="../../blog/">博客</a>。如果源系统太多、清洗逻辑没人维护，可以看<a href="../../#services">数据建模服务</a>；有具体的表结构问题，把样例<a href="../../#contact">发我</a>看一眼。</p>
       </div>
       <aside class="toc" aria-label="本页目录">
         <p class="toc-title">目录</p>
-        <ul><li><a href="#先看懂一件事-每个界面动作都是一行-m">先看懂一件事：每个界面动作都是一行 M</a></li><li><a href="#power-query-数据清洗的-10-个高频操作">Power Query 数据清洗的 10 个高频操作</a></li><li><a href="#十个操作速查表">十个操作速查表</a></li><li><a href="#顺序比函数重要">顺序比函数重要</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+        <ul><li><a href="#界面上的每一步-背后都是一行-m">界面上的每一步，背后都是一行 M</a></li><li><a href="#十个高频操作-界面路径和等价的-m">十个高频操作：界面路径和等价的 M</a></li><li><a href="#十个操作速查表">十个操作速查表</a></li><li><a href="#清洗步骤的顺序">清洗步骤的顺序</a></li><li><a href="#几个常见问题">几个常见问题</a></li><li><a href="#这些操作该学到什么程度">这些操作该学到什么程度</a></li></ul>
       </aside>
     </div>
     <div class="blog-wrap">

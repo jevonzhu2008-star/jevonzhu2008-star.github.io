@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power Query 数据清洗：10 个操作与 M 公式 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="Power Query 数据清洗决定了后面建模要返工几次。这篇给 10 个高频操作——去重、拆分列、逆透视、合并查询、条件列、类型转换等，每个都有界面路径和等价 M 公式，并标出影响查询折叠和刷新速度的坑。">
+<meta name="description" content="Power Query 数据清洗是建模前最容易被低估的一步：去重、拆分列、逆透视、合并查询等 10 个高频操作，每个都给出界面路径和等价 M 公式，还标出哪些步骤会打断查询折叠、拖慢刷新。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-query-data-cleaning/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power Query 数据清洗：10 个操作与 M 公式 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="Power Query 数据清洗决定了后面建模要返工几次。这篇给 10 个高频操作——去重、拆分列、逆透视、合并查询、条件列、类型转换等，每个都有界面路径和等价 M 公式，并标出影响查询折叠和刷新速度的坑。">
+<meta property="og:description" content="Power Query 数据清洗是建模前最容易被低估的一步：去重、拆分列、逆透视、合并查询等 10 个高频操作，每个都给出界面路径和等价 M 公式，还标出哪些步骤会打断查询折叠、拖慢刷新。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-query-data-cleaning/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-query-data-cleaning/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power Query 数据清洗：10 个操作与 M 公式 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="Power Query 数据清洗决定了后面建模要返工几次。这篇给 10 个高频操作——去重、拆分列、逆透视、合并查询、条件列、类型转换等，每个都有界面路径和等价 M 公式，并标出影响查询折叠和刷新速度的坑。">
+<meta name="twitter:description" content="Power Query 数据清洗是建模前最容易被低估的一步：去重、拆分列、逆透视、合并查询等 10 个高频操作，每个都给出界面路径和等价 M 公式，还标出哪些步骤会打断查询折叠、拖慢刷新。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-query-data-cleaning/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>11 分钟读完</span>
         </p>
         <h1 class="article-title">Power Query 数据清洗十个高频操作（附 M 公式）</h1>
-        <p class="article-lead">Power Query 数据清洗 10 个高频操作：去重、拆分、逆透视、类型转换，附界面步骤和 M 公式。</p>
+        <p class="article-lead">Power Query 数据清洗的十个高频操作，从提升表头、去重、拆分列到逆透视、合并查询，每个都给界面路径和等价的 M 公式，也标出容易踩的坑。</p>
         <ul class="post-tags"><li>Power Query</li><li>数据清洗</li><li>M 函数</li></ul>
       </div>
     </header>

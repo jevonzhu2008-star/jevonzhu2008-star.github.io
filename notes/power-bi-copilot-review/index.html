@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power BI Copilot 实测：能做什么，做不好什么 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="Power BI Copilot 能查数、写摘要、生成报表页草稿，前提是语义模型有清楚的度量值、字段说明和权限设置。本文按微软 2026 年 12 月的最新变化，讲清它能做什么、做不好什么、模型要满足哪些前置要求。">
+<meta name="description" content="Power BI Copilot 能做的：自然语言查数、报告摘要、页面草稿和简单的 DAX 建议；做不好的是口径裁决、多步归因和没建模的数据。微软 2026 年 12 月调整入口和许可，独立版将在 2027 年 1 月 15 日退役。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-bi-copilot-review/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI Copilot 实测：能做什么，做不好什么 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="Power BI Copilot 能查数、写摘要、生成报表页草稿，前提是语义模型有清楚的度量值、字段说明和权限设置。本文按微软 2026 年 12 月的最新变化，讲清它能做什么、做不好什么、模型要满足哪些前置要求。">
+<meta property="og:description" content="Power BI Copilot 能做的：自然语言查数、报告摘要、页面草稿和简单的 DAX 建议；做不好的是口径裁决、多步归因和没建模的数据。微软 2026 年 12 月调整入口和许可，独立版将在 2027 年 1 月 15 日退役。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-copilot-review/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-copilot-review/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI Copilot 实测：能做什么，做不好什么 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="Power BI Copilot 能查数、写摘要、生成报表页草稿，前提是语义模型有清楚的度量值、字段说明和权限设置。本文按微软 2026 年 12 月的最新变化，讲清它能做什么、做不好什么、模型要满足哪些前置要求。">
+<meta name="twitter:description" content="Power BI Copilot 能做的：自然语言查数、报告摘要、页面草稿和简单的 DAX 建议；做不好的是口径裁决、多步归因和没建模的数据。微软 2026 年 12 月调整入口和许可，独立版将在 2027 年 1 月 15 日退役。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-copilot-review/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>9 分钟读完</span>
         </p>
         <h1 class="article-title">Power BI Copilot 实测：能替你做多少分析？</h1>
-        <p class="article-lead">Copilot 能查数、写摘要、搭报表页草稿，前提是语义模型干净。哪些能用、哪些要人兜底，一次讲清。</p>
+        <p class="article-lead">Power BI Copilot 能查数、写摘要、搭页面草稿，前提是语义模型干净。口径裁决和多步归因还得人来做，模型没理顺之前别急着铺开。</p>
         <ul class="post-tags"><li>Power BI</li><li>Copilot</li><li>AI 分析</li><li>语义模型</li><li>DAX</li></ul>
       </div>
     </header>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAX 筛选上下文：5 个例子讲透计算逻辑 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="DAX 筛选上下文决定一行公式能看见哪些数据。本文用 5 个可复现的例子讲清行上下文、CALCULATE 的筛选替换、上下文转换、ALL 与 ALLSELECTED 的差别，以及 KEEPFILTERS 的使用时机，附排查顺序和常见问题。">
+<meta name="description" content="DAX 筛选上下文决定一行公式能看见哪些数据。这里用 5 个可复现的例子讲清行上下文、CALCULATE 的筛选替换、上下文转换、ALL 与 ALLSELECTED 的差别，以及 KEEPFILTERS 什么时候用，并附排查顺序。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/dax-filter-context-examples/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="DAX 筛选上下文：5 个例子讲透计算逻辑 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="DAX 筛选上下文决定一行公式能看见哪些数据。本文用 5 个可复现的例子讲清行上下文、CALCULATE 的筛选替换、上下文转换、ALL 与 ALLSELECTED 的差别，以及 KEEPFILTERS 的使用时机，附排查顺序和常见问题。">
+<meta property="og:description" content="DAX 筛选上下文决定一行公式能看见哪些数据。这里用 5 个可复现的例子讲清行上下文、CALCULATE 的筛选替换、上下文转换、ALL 与 ALLSELECTED 的差别，以及 KEEPFILTERS 什么时候用，并附排查顺序。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/dax-filter-context-examples/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/dax-filter-context-examples/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DAX 筛选上下文：5 个例子讲透计算逻辑 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="DAX 筛选上下文决定一行公式能看见哪些数据。本文用 5 个可复现的例子讲清行上下文、CALCULATE 的筛选替换、上下文转换、ALL 与 ALLSELECTED 的差别，以及 KEEPFILTERS 的使用时机，附排查顺序和常见问题。">
+<meta name="twitter:description" content="DAX 筛选上下文决定一行公式能看见哪些数据。这里用 5 个可复现的例子讲清行上下文、CALCULATE 的筛选替换、上下文转换、ALL 与 ALLSELECTED 的差别，以及 KEEPFILTERS 什么时候用，并附排查顺序。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/dax-filter-context-examples/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>10 分钟读完</span>
         </p>
         <h1 class="article-title">DAX 筛选上下文：5 个例子讲透计算逻辑</h1>
-        <p class="article-lead">度量值算错、占比不对、切片器失灵，多半是筛选上下文。5 个例子从行上下文讲到上下文转换。</p>
+        <p class="article-lead">DAX 算错，多半不是函数问题，是筛选上下文没搞清。5 个能复现的例子讲清计算列与度量值、CALCULATE 的同列替换、上下文转换、ALL 与 ALLSELECTED 和 KEEPFILTERS。</p>
         <ul class="post-tags"><li>Power BI</li><li>DAX</li><li>筛选上下文</li><li>数据分析</li></ul>
       </div>
     </header>
@@ -81,7 +81,7 @@
       <section class="related" aria-label="相关阅读">
         <h2 class="related-title">相关阅读</h2>
         <ul class="related-list">
-          <li><a href="/blog/chengdu-power-bi-corporate-training/"><strong>成都 Power BI 企业内训怎么安排：课程大纲与预算</strong><span class="related-meta">2026 年 12 月 25 日 · 8 分钟</span></a></li>
+          <li><a href="/blog/chengdu-power-bi-corporate-training/"><strong>成都 Power BI 企业内训怎么安排：课程大纲与预算</strong><span class="related-meta">2026 年 12 月 25 日 · 7 分钟</span></a></li>
           <li><a href="/blog/dax-performance-model-first/"><strong>DAX 性能的账，一半记在模型上</strong><span class="related-meta">2026 年 12 月 26 日 · 9 分钟</span></a></li>
           <li><a href="/blog/power-bi-copilot-review/"><strong>Power BI Copilot 实测：能替你做多少分析？</strong><span class="related-meta">2026 年 12 月 16 日 · 9 分钟</span></a></li>
         </ul>

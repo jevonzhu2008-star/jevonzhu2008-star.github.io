@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>成都 Power BI 开发：四类数据源接入指南 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="成都 Power BI 开发的第一步不是画图，是弄清数据源在哪。ERP、财务、销售、生产四类系统，分别对应数据库直连、API、文件和本地数据网关四种接入方式。这篇给出对比表和接入顺序，讲清每一步做什么、为什么、注意什么。">
+<meta name="description" content="成都企业做 Power BI，数据源多半来自 ERP、财务、销售、生产四类系统。这篇按系统讲清各自怎么接、哪一步容易出错，附接入方式对比表、本地数据网关的运维要求和三类企业的接入顺序。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="成都 Power BI 开发：四类数据源接入指南 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="成都 Power BI 开发的第一步不是画图，是弄清数据源在哪。ERP、财务、销售、生产四类系统，分别对应数据库直连、API、文件和本地数据网关四种接入方式。这篇给出对比表和接入顺序，讲清每一步做什么、为什么、注意什么。">
+<meta property="og:description" content="成都企业做 Power BI，数据源多半来自 ERP、财务、销售、生产四类系统。这篇按系统讲清各自怎么接、哪一步容易出错，附接入方式对比表、本地数据网关的运维要求和三类企业的接入顺序。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/cover.webp">
 <meta property="og:image:alt" content="成都 Power BI 开发：数据源通常从哪四类系统来">
@@ -23,7 +23,7 @@
 <meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="成都 Power BI 开发：四类数据源接入指南 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="成都 Power BI 开发的第一步不是画图，是弄清数据源在哪。ERP、财务、销售、生产四类系统，分别对应数据库直连、API、文件和本地数据网关四种接入方式。这篇给出对比表和接入顺序，讲清每一步做什么、为什么、注意什么。">
+<meta name="twitter:description" content="成都企业做 Power BI，数据源多半来自 ERP、财务、销售、生产四类系统。这篇按系统讲清各自怎么接、哪一步容易出错，附接入方式对比表、本地数据网关的运维要求和三类企业的接入顺序。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/cover.webp">
 <meta name="twitter:image:alt" content="成都 Power BI 开发：数据源通常从哪四类系统来">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -41,7 +41,7 @@
       "@type": "BlogPosting",
       "@id": "https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/#article",
       "headline": "成都 Power BI 开发：四类数据源接入指南",
-      "description": "成都 Power BI 开发的第一步不是画图，是弄清数据源在哪。ERP、财务、销售、生产四类系统，分别对应数据库直连、API、文件和本地数据网关四种接入方式。这篇给出对比表和接入顺序，讲清每一步做什么、为什么、注意什么。",
+      "description": "成都企业做 Power BI，数据源多半来自 ERP、财务、销售、生产四类系统。这篇按系统讲清各自怎么接、哪一步容易出错，附接入方式对比表、本地数据网关的运维要求和三类企业的接入顺序。",
       "datePublished": "2026-11-23",
       "dateModified": "2026-11-23",
       "inLanguage": "zh-CN",
@@ -73,7 +73,7 @@
         "@type": "WebPage",
         "@id": "https://ipowerbi.icu/blog/chengdu-power-bi-data-sources/"
       },
-      "wordCount": 4000
+      "wordCount": 3958
     },
     {
       "@type": "BreadcrumbList",
@@ -139,7 +139,7 @@
           <span>10 分钟读完</span>
         </p>
         <h1 class="article-title">成都 Power BI 开发：数据源通常从哪四类系统来</h1>
-        <p class="article-lead">成都企业做 Power BI，数据源基本是 ERP、财务、销售、生产四类。接入口、常见坑、选择顺序一次讲清。</p>
+        <p class="article-lead">成都企业做 Power BI，数据源九成落在 ERP、财务、销售、生产四类系统。哪类先接、怎么接、哪里容易翻车，按系统拆开讲，最后给一张接入方式对比表和接入顺序。</p>
         <ul class="post-tags"><li><a href="../../blog/tag/power-bi/">Power BI</a></li><li><a href="../../blog/tag/tag-1cfe67/">成都</a></li><li>数据源</li><li>ERP</li></ul>
       </div>
     </header>
@@ -148,10 +148,9 @@
     </figure>
     <div class="blog-wrap article-layout">
       <div class="prose">
-<p>先说结论：成都企业做 Power BI，数据源九成落在四类系统——ERP、财务、销售、生产。剩下的零头是 Excel、手工台账和外部数据。</p>
-<p>搜「成都 Power BI 开发」的人，多半不是想听概念，而是手上有一堆系统，不知道先接哪个、怎么接、接了会不会出事。这篇按系统类型拆：每类里有什么数据、常见怎么接进来、哪一步最容易翻车。最后给一张接入方式对比表和一句判断。</p>
-<h2 id="成都-power-bi-开发-先分清主数据和事实数据">成都 Power BI 开发：先分清主数据和事实数据</h2>
-<p>动手之前，先给系统分两类。</p>
+<p>成都企业做 Power BI，数据源九成落在四类系统：ERP、财务、销售、生产。剩下的零头是 Excel、手工台账和外部数据。</p>
+<p>搜「成都 Power BI 开发」的人，多半不是想听概念。手上有一堆系统，不知道先接哪个、怎么接、接了会不会出事。下面按系统类型拆开讲：每类里有什么数据、通常怎么接进来、哪一步最容易翻车。最后给一张接入方式对比表。</p>
+<h2 id="动手之前-先分清主数据和事实数据">动手之前，先分清主数据和事实数据</h2>
 <p>主数据是客户、供应商、物料、科目、组织架构，变化慢、要唯一。事实数据是订单、凭证、工单、库存流水，天天增长。主数据接错了，整张报表的归属都错；事实数据接错了，数字看着对，一汇总就打架。</p>
 <p>四类系统的分工大致是这样：</p>
 <table>
@@ -196,19 +195,19 @@
 </tbody>
 </table>
 <p>先接哪一类，不取决于系统新旧，取决于它能不能回答一个具体的业务问题。</p>
-<img alt="成都 Power BI 开发：先分清主数据和事实数据" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
-<h2 id="一-erp-数据最全-也最不该直连">一、ERP：数据最全，也最不该直连</h2>
+<img alt="动手之前，先分清主数据和事实数据" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="erp-数据最全-也最不该直连">ERP：数据最全，也最不该直连</h2>
 <p>ERP 是所有系统里数据最全的。客户、供应商、物料、订单、库存、应收应付，一份主数据能撑起后面所有报表。</p>
 <p>成都的制造和贸易企业，上 SAP、Oracle EBS 的不少，用友 U8/U9/NC、金蝶 K3/云星空、鼎捷 T100/易飞也很常见。</p>
 <p>接 ERP 有一条铁律：不要直连生产库跑报表。</p>
 <p>原因不复杂。ERP 的生产库白天在做交易，报表一个全表扫描，可能把订单录入拖慢。采购、仓库一卡，问题最后都会找到做报表的人头上。</p>
 <p>正确顺序是五步：</p>
 <ol>
-<li><strong>要数据字典</strong>。找厂商或内部 IT 要表结构说明，确认订单主表、明细表、库存流水分别在哪张表。没有字典就动手，等于蒙着眼睛建模。</li>
-<li><strong>建只读账号</strong>。只给 SELECT 权限，限定来源 IP，别用 sa 或系统管理员账号。这一步是底线，不是可选项。</li>
-<li><strong>在库上建视图</strong>。把常用关联（订单 + 明细 + 客户 + 物料）封装成视图，把字段名固定下来。Power BI 只读视图。</li>
-<li><strong>定时抽到 ODS</strong>。用调度工具或 SQL Agent 每晚抽一次，落到自己的库。为什么多这一层？因为报表刷新不该和生产交易抢资源。</li>
-<li><strong>Power BI 只连 ODS</strong>。生产库、ODS、报表三层分开，任何一层出问题都查得清。</li>
+<li>先要数据字典。找厂商或内部 IT 要表结构说明，确认订单主表、明细表、库存流水分别在哪张表。没有字典就动手，就是蒙着眼睛建模。</li>
+<li>建只读账号。只给 SELECT 权限，限定来源 IP，别用 sa 或系统管理员账号。这一步是底线，不是可选项。</li>
+<li>在库上建视图。把常用关联（订单 + 明细 + 客户 + 物料）封装成视图，把字段名固定下来。Power BI 只读视图。</li>
+<li>定时抽到 ODS。用调度工具或 SQL Agent 每晚抽一次，落到自己的库。多这一层，是为了让报表刷新不和生产交易抢资源。</li>
+<li>Power BI 只连 ODS。生产库、ODS、报表三层分开，任何一层出问题都查得清。</li>
 </ol>
 <p>Power Query 接只读视图，M 代码就这几行：</p>
 <pre><code>let
@@ -218,13 +217,12 @@ in
     dbo_OrderDetail
 </code></pre>
 <p><code>Sql.Database</code> 连的是 ODS 库，<code>v_OrderDetail</code> 是库上建好的视图。ERP 换版本、表结构变了，只改视图，不改报表。</p>
-<p>三个容易漏的点：<strong>币种和单位</strong>，决定金额对不对；<strong>组织架构</strong>，决定业绩算给谁；<strong>删除标记</strong>，决定历史数据会不会重复。前两个错，数字全错；第三个错，报表会慢慢变胖。</p>
-<img alt="一、ERP：数据最全，也最不该直连" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
-<h2 id="二-财务系统-接口好接-口径难对">二、财务系统：接口好接，口径难对</h2>
-<p>财务数据看起来最容易：科目余额表、凭证、总账，都在数据库里，字段也规整。</p>
-<p>麻烦在口径。</p>
-<p>同一笔费用，财务按部门归集，业务按项目归集；同一笔收入，含税和不含税差 13 个点；辅助核算有部门、项目、客户三套维度，报表要能按任意一套切。这些不是接口问题，是定义问题。</p>
-<p>接入方式通常两种：直接读财务库的视图，或者用财务系统自带的取数工具导出。前者稳定，后者灵活但容易变成每月一次的手工活。</p>
+<p>还有三个容易漏的点：币种和单位决定金额对不对，组织架构决定业绩算给谁，删除标记决定历史数据会不会重复。前两个错了，数字全错；第三个错了，报表会慢慢变胖。</p>
+<img alt="ERP：数据最全，也最不该直连" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="财务-接口好接-口径难对">财务：接口好接，口径难对</h2>
+<p>财务数据看起来最容易：科目余额表、凭证、总账，都在数据库里，字段也规整。麻烦在口径。</p>
+<p>同一笔费用，财务按部门归集，业务按项目归集；同一笔收入，含税和不含税差 13 个点；辅助核算有部门、项目、客户三套维度，报表要能按任意一套切。这些是定义问题，不是接口问题。</p>
+<p>接入方式通常两种：直接读财务库的视图，或者用财务系统自带的取数工具导出。前者稳定，后者灵活，但容易变成每月一次的手工活。</p>
 <p>我的做法是先定四张表：科目表、期间表、凭证表、余额表。四张表的粒度对齐了，后面的指标才有得算。</p>
 <ul>
 <li>科目表：科目编码、名称、借贷方向</li>
@@ -232,26 +230,21 @@ in
 <li>凭证表：凭证号、日期、摘要、借贷金额、辅助核算</li>
 <li>余额表：期初、本期发生、期末</li>
 </ul>
-<p>几个细节：</p>
-<ul>
-<li>期初期末直接取余额表，别用累计数反推，反推出来的数在跨年时一定对不上</li>
-<li>多币种先统一到本位币，汇率口径写进指标定义</li>
-<li>合并报表的抵消分录单独放一层，别混进明细，否则明细一加总就是错的</li>
-</ul>
+<p>细节上有几条。期初期末直接取余额表，别用累计数反推，反推出来的数在跨年时一定对不上。多币种先统一到本位币，汇率口径写进指标定义。合并报表的抵消分录单独放一层，别混进明细，否则明细一加总就是错的。</p>
 <p>权限也要同步做。财务数据必须按部门或成本中心做行级权限，<a href="../../blog/">博客</a>里写过静态角色和动态角色两种写法，这里不展开。</p>
-<img alt="二、财务系统：接口好接，口径难对" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
-<h2 id="三-销售系统-一半在数据库-一半在-api">三、销售系统：一半在数据库，一半在 API</h2>
+<img alt="财务：接口好接，口径难对" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<h2 id="销售-一半在数据库-一半在-api">销售：一半在数据库，一半在 API</h2>
 <p>销售数据分两种形态。</p>
 <p>自建订单系统、本地部署的 CRM，直接读库就行，方法和 ERP 一样：只读账号加视图。</p>
 <p>SaaS 的 CRM 和电商平台只能走 API 或文件。CRM 这类系统要处理三件事：分页、增量时间戳、限流。别一次拉全量，按更新时间增量拉，接口给你返回多少页就是多少页。电商后台如果没开放接口，先用导出文件兜底，把文件放进固定目录，Power Query 批量读。</p>
 <p>真正的坑不在接入，在字段。</p>
 <ul>
-<li><strong>退款和取消单</strong>：订单表里的金额不是净销售额，要减掉退款和取消，否则销售看板永远虚高</li>
-<li><strong>渠道归属</strong>：线上下单、门店发货，这笔业绩算线上还是门店，得先有规则</li>
-<li><strong>SKU 映射</strong>：同一个商品，ERP 物料编码、电商商品 ID、门店条码是三套，不建映射表，销量永远对不上</li>
+<li>退款和取消单：订单表里的金额不是净销售额，要减掉退款和取消，否则销售看板永远虚高</li>
+<li>渠道归属：线上下单、门店发货，这笔业绩算线上还是门店，得先有规则</li>
+<li>SKU 映射：同一个商品，ERP 物料编码、电商商品 ID、门店条码是三套，不建映射表，销量永远对不上</li>
 </ul>
 <p>前两条是业务规则，第三条是数据工程。三件事里最容易做、收益最大的是映射表，先建它。</p>
-<h2 id="四-生产系统-别把秒级数据直接灌进模型">四、生产系统：别把秒级数据直接灌进模型</h2>
+<h2 id="生产-别把秒级数据直接灌进模型">生产：别把秒级数据直接灌进模型</h2>
 <p>制造企业数据量最大的地方在生产侧。MES、WMS、SCADA/PLC、能耗采集，一个车间一天的数据量可能超过整个 ERP。</p>
 <p>接入方式按系统分：</p>
 <ul>
@@ -260,12 +253,12 @@ in
 <li>能耗、实时监控：要求高的走 Eventstream（Fabric 的实时数据管道）加 KQL（一种面向日志和时序数据的查询语言）</li>
 </ul>
 <p>关键在频率。设备数据是秒级、毫秒级的，原样进 Power BI 模型，模型会撑爆，刷新也跑不完。</p>
-<p>正确做法是先聚合：按班次、小时、工序落一张汇总事实表，模型只读汇总结果。要看明细时再单独做一个钻取页，不要把所有细节塞进同一个模型。</p>
+<p>正确做法是先聚合：按班次、小时、工序落一张汇总事实表，模型只读汇总结果。要看明细时再单独做一个钻取页，不要把细节塞进同一个模型。</p>
 <p>另一个常见问题是编码。设备编码和工单号对不上，产量和质量数据就挂不到一起。上线前先做一次对码，比事后补数据省事得多。</p>
-<h2 id="四类系统之外-excel-和手工台账">四类系统之外：Excel 和手工台账</h2>
+<h2 id="excel-和手工台账">Excel 和手工台账</h2>
 <p>不要小看这部分。不少成都企业的销售预测、预算、费用台账还停在 Excel。</p>
-<p>这类数据不该硬接。先定模板，用 Power Query 从固定目录批量读；结构不稳定的部分，人工维护一张对照表。模板比接口重要——接口能改，人的习惯改不动。</p>
-<h2 id="接入方式怎么选-一张表">接入方式怎么选：一张表</h2>
+<p>这类数据不该硬接。先定模板，用 Power Query 从固定目录批量读；结构不稳定的部分，人工维护一张对照表。模板比接口重要，接口能改，人的习惯改不动。</p>
+<h2 id="五种接入方式怎么选">五种接入方式怎么选</h2>
 <table>
 <thead>
 <tr>
@@ -309,10 +302,10 @@ in
 </tbody>
 </table>
 <p>判断顺序：先问数据多久变一次，再问源库扛不扛得住，最后才选模式。多数企业报表，导入模式就够了。DirectQuery 不是更高级，是拿源库性能换实时性。</p>
-<img alt="接入方式怎么选：一张表" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
-<h2 id="内网数据上云-网关是必答题">内网数据上云：网关是必答题</h2>
+<img alt="五种接入方式怎么选" decoding="async" height="718" loading="lazy" src="img/04-infographic-section-4.webp" width="1280"/>
+<h2 id="内网数据上云-网关绕不开">内网数据上云，网关绕不开</h2>
 <p>ERP、财务、MES 的库都在公司内网，Power BI 服务在云端，中间要有一座桥，就是本地数据网关（on-premises data gateway，装在域内一台机器上，代理云端向内网取数）。</p>
-<p>微软 11 月 20 日发布了网关 2026 年 11 月版，版本号 3000.342。这次的重点不是新功能，是稳定性：修了服务主体令牌刷新后元数据丢失的问题，优化了重复包的确认处理和序列化时的内存占用，也更新了加密依赖，堵掉一个已知漏洞。对企业的实际意义是刷新失败会少一些，排错也更容易。</p>
+<p>微软 11 月 20 日发布了网关 2026 年 11 月版，版本号 3000.342。这次的重点在稳定性，不在新功能：修了服务主体令牌刷新后元数据丢失的问题，优化了重复包的确认处理和序列化时的内存占用，也更新了加密依赖，堵掉一个已知漏洞。对企业的实际意义是刷新失败会少一些，排错也更容易。</p>
 <p>网关有几条运维要求，提前说清楚，比出事后救火划算：</p>
 <ul>
 <li>一台常开的 Windows 机器，别装在谁的个人电脑上</li>
@@ -321,17 +314,17 @@ in
 <li>生产环境建议装两台做集群，一台挂另一台接</li>
 <li>网关版本要跟着 Power BI Desktop 更新，版本差太多会出现本地能连、云端刷不了</li>
 </ul>
-<h2 id="常见问题">常见问题</h2>
-<p><strong>四类系统都要接吗？</strong></p>
+<h2 id="几个常见问题">几个常见问题</h2>
+<h3 id="四类系统都要接吗">四类系统都要接吗？</h3>
 <p>不用。先接能回答业务问题的那一类。多数企业第一版报表围绕销售和财务，ERP 提供主数据，生产数据放第二期。</p>
-<p><strong>没有 IT 支持，能自己接吗？</strong></p>
+<h3 id="没有-it-支持-能自己接吗">没有 IT 支持，能自己接吗？</h3>
 <p>只读视图和网关这两步绕不开 IT。可以先用 Excel 和 SaaS 数据把模型、指标跑通，拿结果去申请数据库权限，比空口申请容易得多。</p>
-<p><strong>DirectQuery 是不是比导入模式好？</strong></p>
+<h3 id="directquery-是不是比导入模式好">DirectQuery 是不是比导入模式好？</h3>
 <p>不是。它换来的是实时，代价是每次查询都压源库。报表用户一多，源库先扛不住。分析型报表默认用导入。</p>
-<p><strong>换系统了，报表要重做吗？</strong></p>
+<h3 id="换系统了-报表要重做吗">换系统了，报表要重做吗？</h3>
 <p>在 Power Query 里加一层暂存查询，把字段名统一，报表层只引用暂存层。换系统时只改暂存层，度量值和视觉对象不动。</p>
-<h2 id="我的判断">我的判断</h2>
-<p>数据源这件事，优先级很清楚：</p>
+<h2 id="先接哪一类-后接哪一类">先接哪一类，后接哪一类</h2>
+<p>数据源这件事，顺序其实很清楚：</p>
 <ol>
 <li>先理 ERP 主数据和财务口径，这两块决定报表可不可信</li>
 <li>再接销售，它决定报表有没有人看</li>
@@ -343,16 +336,16 @@ in
       </div>
       <aside class="toc" aria-label="本页目录">
         <p class="toc-title">目录</p>
-        <ul><li><a href="#成都-power-bi-开发-先分清主数据和事实数据">成都 Power BI 开发：先分清主数据和事实数据</a></li><li><a href="#一-erp-数据最全-也最不该直连">一、ERP：数据最全，也最不该直连</a></li><li><a href="#二-财务系统-接口好接-口径难对">二、财务系统：接口好接，口径难对</a></li><li><a href="#三-销售系统-一半在数据库-一半在-api">三、销售系统：一半在数据库，一半在 API</a></li><li><a href="#四-生产系统-别把秒级数据直接灌进模型">四、生产系统：别把秒级数据直接灌进模型</a></li><li><a href="#四类系统之外-excel-和手工台账">四类系统之外：Excel 和手工台账</a></li><li><a href="#接入方式怎么选-一张表">接入方式怎么选：一张表</a></li><li><a href="#内网数据上云-网关是必答题">内网数据上云：网关是必答题</a></li><li><a href="#常见问题">常见问题</a></li><li><a href="#我的判断">我的判断</a></li></ul>
+        <ul><li><a href="#动手之前-先分清主数据和事实数据">动手之前，先分清主数据和事实数据</a></li><li><a href="#erp-数据最全-也最不该直连">ERP：数据最全，也最不该直连</a></li><li><a href="#财务-接口好接-口径难对">财务：接口好接，口径难对</a></li><li><a href="#销售-一半在数据库-一半在-api">销售：一半在数据库，一半在 API</a></li><li><a href="#生产-别把秒级数据直接灌进模型">生产：别把秒级数据直接灌进模型</a></li><li><a href="#excel-和手工台账">Excel 和手工台账</a></li><li><a href="#五种接入方式怎么选">五种接入方式怎么选</a></li><li><a href="#内网数据上云-网关绕不开">内网数据上云，网关绕不开</a></li><li><a href="#几个常见问题">几个常见问题</a></li><li><a href="#先接哪一类-后接哪一类">先接哪一类，后接哪一类</a></li></ul>
       </aside>
     </div>
     <div class="blog-wrap">
       <section class="related" aria-label="相关阅读">
         <h2 class="related-title">相关阅读</h2>
         <ul class="related-list">
-          <li><a href="../../blog/chengdu-power-bi-corporate-training/"><strong>成都 Power BI 企业内训怎么安排：课程大纲与预算</strong><span class="related-meta">2026 年 12 月 25 日 · 8 分钟</span></a></li>
+          <li><a href="../../blog/chengdu-power-bi-corporate-training/"><strong>成都 Power BI 企业内训怎么安排：课程大纲与预算</strong><span class="related-meta">2026 年 12 月 25 日 · 7 分钟</span></a></li>
           <li><a href="../../blog/dax-performance-model-first/"><strong>DAX 性能的账，一半记在模型上</strong><span class="related-meta">2026 年 12 月 26 日 · 9 分钟</span></a></li>
-          <li><a href="../../blog/power-bi-consultant-how-to-choose/"><strong>怎么挑 Power BI 顾问：7 个提问筛掉不靠谱的</strong><span class="related-meta">2026 年 12 月 24 日 · 6 分钟</span></a></li>
+          <li><a href="../../blog/power-bi-consultant-how-to-choose/"><strong>怎么挑 Power BI 顾问：7 个提问筛掉不靠谱的</strong><span class="related-meta">2026 年 12 月 24 日 · 7 分钟</span></a></li>
         </ul>
       </section>
     </div>

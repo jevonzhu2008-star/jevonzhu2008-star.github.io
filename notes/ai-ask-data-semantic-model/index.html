@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 问数 语义模型：为什么别让 AI 直连数据库 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="AI 问数直连数据库，演示惊艳，生产危险。权限会被只读账号绕过，口径每次现写 SQL 都不一致，成本是全表扫描。这篇讲清五堵墙，以及为什么自然语言应该架在语义模型之上，并给出五步落地顺序和可以直连的例外情形。">
+<meta name="description" content="AI 问数直连数据库，演示跑得通，生产上会撞上权限、口径、解释、成本、审计五堵墙。为什么自然语言该架在语义模型上，落地五步怎么做，哪些例外可以直连，文中都写了。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/ai-ask-data-semantic-model/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI 问数 语义模型：为什么别让 AI 直连数据库 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="AI 问数直连数据库，演示惊艳，生产危险。权限会被只读账号绕过，口径每次现写 SQL 都不一致，成本是全表扫描。这篇讲清五堵墙，以及为什么自然语言应该架在语义模型之上，并给出五步落地顺序和可以直连的例外情形。">
+<meta property="og:description" content="AI 问数直连数据库，演示跑得通，生产上会撞上权限、口径、解释、成本、审计五堵墙。为什么自然语言该架在语义模型上，落地五步怎么做，哪些例外可以直连，文中都写了。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/ai-ask-data-semantic-model/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/ai-ask-data-semantic-model/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI 问数 语义模型：为什么别让 AI 直连数据库 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="AI 问数直连数据库，演示惊艳，生产危险。权限会被只读账号绕过，口径每次现写 SQL 都不一致，成本是全表扫描。这篇讲清五堵墙，以及为什么自然语言应该架在语义模型之上，并给出五步落地顺序和可以直连的例外情形。">
+<meta name="twitter:description" content="AI 问数直连数据库，演示跑得通，生产上会撞上权限、口径、解释、成本、审计五堵墙。为什么自然语言该架在语义模型上，落地五步怎么做，哪些例外可以直连，文中都写了。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/ai-ask-data-semantic-model/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -64,7 +64,7 @@
           <span>5 分钟读完</span>
         </p>
         <h1 class="article-title">智能问数让 AI 直连数据库？我建议你别这么做</h1>
-        <p class="article-lead">AI 直连库做问数，演示很惊艳，上生产就是事故。语义模型不是包袱，是权限、口径和可解释性的底座。</p>
+        <p class="article-lead">AI 问数的演示很漂亮，直连数据库放到生产却要出问题。权限、口径、解释、成本、审计五处都会出岔子。自然语言该架在语义模型上，文中给了五步落地顺序和可以直连的例外。</p>
         <ul class="post-tags"><li>Power BI</li><li>语义模型</li><li>AI 问数</li></ul>
       </div>
     </header>

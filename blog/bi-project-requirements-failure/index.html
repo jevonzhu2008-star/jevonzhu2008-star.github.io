@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BI 项目需求做不对，90% 的项目死在需求阶段 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="BI 项目需求做不对，后面的建模、开发和验收都在还债。本文给出一套需求阶段的做法：访谈先问要做什么决定，原型一页只讲一个问题，验收标准写成可测试的条目，并附一份需求阶段检查表。">
+<meta name="description" content="90% 的 BI 项目死在需求阶段。文章给出需求阶段的三个动作：访谈先问要做什么决定，原型一页只回答一个问题，验收标准写成能测试的条目，并附一份需求阶段检查表和分档判断。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/bi-project-requirements-failure/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="BI 项目需求做不对，90% 的项目死在需求阶段 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="BI 项目需求做不对，后面的建模、开发和验收都在还债。本文给出一套需求阶段的做法：访谈先问要做什么决定，原型一页只讲一个问题，验收标准写成可测试的条目，并附一份需求阶段检查表。">
+<meta property="og:description" content="90% 的 BI 项目死在需求阶段。文章给出需求阶段的三个动作：访谈先问要做什么决定，原型一页只回答一个问题，验收标准写成能测试的条目，并附一份需求阶段检查表和分档判断。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/bi-project-requirements-failure/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/bi-project-requirements-failure/cover.webp">
 <meta property="og:image:alt" content="90% 的 BI 项目死在需求阶段，问题出在三件事">
@@ -23,7 +23,7 @@
 <meta property="article:author" content="Jevon Zhu">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BI 项目需求做不对，90% 的项目死在需求阶段 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="BI 项目需求做不对，后面的建模、开发和验收都在还债。本文给出一套需求阶段的做法：访谈先问要做什么决定，原型一页只讲一个问题，验收标准写成可测试的条目，并附一份需求阶段检查表。">
+<meta name="twitter:description" content="90% 的 BI 项目死在需求阶段。文章给出需求阶段的三个动作：访谈先问要做什么决定，原型一页只回答一个问题，验收标准写成能测试的条目，并附一份需求阶段检查表和分档判断。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/bi-project-requirements-failure/cover.webp">
 <meta name="twitter:image:alt" content="90% 的 BI 项目死在需求阶段，问题出在三件事">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -41,7 +41,7 @@
       "@type": "BlogPosting",
       "@id": "https://ipowerbi.icu/blog/bi-project-requirements-failure/#article",
       "headline": "BI 项目需求做不对，90% 的项目死在需求阶段",
-      "description": "BI 项目需求做不对，后面的建模、开发和验收都在还债。本文给出一套需求阶段的做法：访谈先问要做什么决定，原型一页只讲一个问题，验收标准写成可测试的条目，并附一份需求阶段检查表。",
+      "description": "90% 的 BI 项目死在需求阶段。文章给出需求阶段的三个动作：访谈先问要做什么决定，原型一页只回答一个问题，验收标准写成能测试的条目，并附一份需求阶段检查表和分档判断。",
       "datePublished": "2026-12-18",
       "dateModified": "2026-12-18",
       "inLanguage": "zh-CN",
@@ -73,7 +73,7 @@
         "@type": "WebPage",
         "@id": "https://ipowerbi.icu/blog/bi-project-requirements-failure/"
       },
-      "wordCount": 2208
+      "wordCount": 2184
     },
     {
       "@type": "BreadcrumbList",
@@ -136,10 +136,10 @@
         <p class="article-meta">
           <time datetime="2026-12-18">2026 年 12 月 18 日</time>
           <span class="sep" aria-hidden="true"></span>
-          <span>6 分钟读完</span>
+          <span>5 分钟读完</span>
         </p>
         <h1 class="article-title">90% 的 BI 项目死在需求阶段，问题出在三件事</h1>
-        <p class="article-lead">BI 项目死在需求阶段，多半不是技术问题。先说清要做什么决定，再用原型和验收标准把口径钉死。</p>
+        <p class="article-lead">九成的 BI 项目死在需求阶段，问题多半不在建模和 DAX 上。访谈只记了图表清单，原型只看了配色，验收标准只有一句「看着没问题」。需求阶段要交出来的，是决定清单、口径记录和能测的验收标准。</p>
         <ul class="post-tags"><li><a href="../../blog/tag/power-bi/">Power BI</a></li><li>BI 项目</li><li>需求分析</li><li>项目管理</li><li><a href="../../blog/tag/bi-consulting/">BI 咨询</a></li></ul>
       </div>
     </header>
@@ -149,19 +149,19 @@
     <div class="blog-wrap article-layout">
       <div class="prose">
 <p>九成的 BI 项目死在需求阶段。这句话听起来像标题党，但它说中了一个我反复看到的事实：项目最后返工、扯皮、烂尾，往往不是建模或 DAX 写不出来，而是 BI 项目需求从一开始就没定清楚。需求访谈只记了图表清单，原型只画了好看的页面，验收标准只有一句「看着没问题」。后面每一周，都在为这三件事还债。</p>
-<h2 id="问题-bi-项目需求为什么总写成图表清单">问题：BI 项目需求为什么总写成图表清单</h2>
+<h2 id="需求文档最后只剩一张图表清单">需求文档最后只剩一张图表清单</h2>
 <p>需求访谈最常见的场景是这样：业务说「我要一个销售看板，上面有销售额、毛利、同比、环比」。你说「好」，记下来，下一句问「还要什么图」。两轮聊完，需求文档就是一张图表清单，谁都没觉得有问题。</p>
 <p>问题恰恰出在这里。图表清单回答的是「要什么」，没有回答「拿来做什么决定」。BI 项目需求真正要产出的，是三样东西：</p>
 <ul>
-<li><strong>决定清单</strong>：每个页面支持谁、在什么场景、做什么决定。</li>
-<li><strong>口径记录</strong>：每个指标的分子、分母、时间口径、过滤条件和签字人。</li>
-<li><strong>验收标准</strong>：怎么证明这个页面算得对、跑得快、有人用。</li>
+<li>决定清单：每个页面支持谁、在什么场景、做什么决定。</li>
+<li>口径记录：每个指标的分子、分母、时间口径、过滤条件和签字人。</li>
+<li>验收标准：怎么证明这个页面算得对、跑得快、有人用。</li>
 </ul>
 <p>这三样缺任何一样，项目都会在后面某个时刻出问题。口径没定，开发到一半发现两个部门的「销售额」差 8%，要么停下来对数，要么先各做一个版本；原型没确认，做到第三周业务说「我要的不是这个」；验收标准没写，上线前只能靠感觉说「差不多」。</p>
-<p>我的方法论第一条是「先问清楚要做什么决定」。这条放在需求阶段最值钱。之前做的 FinOps 看板，27 个业务单元、28 个 RLS（行级安全，控制每个人只能看到权限内的数据）角色。权限规则如果不在需求阶段问清楚，模型和度量值做到一半就得推倒重来。看板本身不难，难的是在动工前把「谁看什么、口径怎么算、算错了谁负责」写下来。</p>
-<img alt="问题：BI 项目需求为什么总写成图表清单" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
-<h2 id="方法-三个动作-把-bi-项目需求钉死">方法：三个动作，把 BI 项目需求钉死</h2>
-<h3 id="1-需求访谈-先问决定-再问指标">1. 需求访谈：先问决定，再问指标</h3>
+<p>我的方法论第一条是「先问清楚要做什么决定」，这条放在需求阶段作用最大。之前做的 FinOps 看板，27 个业务单元、28 个 RLS（行级安全，控制每个人只能看到权限内的数据）角色。权限规则如果不在需求阶段问清楚，模型和度量值做到一半就得推倒重来。看板本身不难，难的是在动工前把「谁看什么、口径怎么算、算错了谁负责」写下来。</p>
+<img alt="需求文档最后只剩一张图表清单" decoding="async" height="718" loading="lazy" src="img/01-infographic-section-1.webp" width="1280"/>
+<h2 id="三个动作-访谈-原型-验收">三个动作：访谈、原型、验收</h2>
+<h3 id="第-1-步-访谈先问决定-再问指标">第 1 步：访谈先问决定，再问指标</h3>
 <p>访谈不是去收集指标名，是去收集决定。指标只是决定需要的信息。下面是常用的问法替换：</p>
 <table>
 <thead>
@@ -189,24 +189,14 @@
 </tr>
 </tbody>
 </table>
-<p>每场访谈结束前，追三类信息：</p>
-<ol>
-<li><strong>口径</strong>：分子分母是什么、按哪个日期字段统计、过滤掉哪些状态、数据来自哪张表、谁来签字。</li>
-<li><strong>数据可行性</strong>：数据在哪、粒度多细、多久更新一次、有没有历史数据、延迟多久能接受。</li>
-<li><strong>不做清单</strong>：这次明确不做什么。没有不做清单，范围就会在开发中不断变大。</li>
-</ol>
+<p>每场访谈结束前，追三类信息：口径，分子分母是什么、按哪个日期字段统计、过滤掉哪些状态、数据来自哪张表、谁来签字；数据可行性，数据在哪、粒度多细、多久更新一次、有没有历史数据、延迟多久能接受；还有不做清单，这次明确不做什么，没有不做清单，范围就会在开发中不断变大。</p>
 <p>访谈的产出不是会议纪要，是一页决定清单加一张口径表。没有落到这两样东西上的，都算没聊完。</p>
-<h3 id="2-原型-一页只回答一个问题">2. 原型：一页只回答一个问题</h3>
-<p>很多团队把原型做成了高保真效果图。漂亮，但对需求没帮助——业务在挑配色，没在看逻辑。</p>
-<p>需求阶段的原型应该是低保真线框，黑白灰就够。每个页面只回答一个问题：这一页帮谁做什么决定。线框上必须标清楚三样：</p>
-<ul>
-<li>页面顶部的问题，例如「华东区本月哪些门店毛利异常」</li>
-<li>筛选器和默认值</li>
-<li>每个指标的来源和口径，以及下钻路径</li>
-</ul>
+<h3 id="第-2-步-原型一页只回答一个问题">第 2 步：原型一页只回答一个问题</h3>
+<p>很多团队把原型做成了高保真效果图。漂亮，但对需求没帮助：业务在挑配色，没在看逻辑。</p>
+<p>需求阶段的原型应该是低保真线框，黑白灰就够。每个页面只回答一个问题：这一页帮谁做什么决定。线框上必须标清楚三样：页面顶部的问题，例如「华东区本月哪些门店毛利异常」；筛选器和默认值；每个指标的来源和口径，以及下钻路径。</p>
 <p>原型确认要做记录：谁看过、哪天确认的、提了什么修改。口头说「可以」不算确认，因为三周后没人记得当时说的是哪个版本。</p>
 <p>两个注意点：原型阶段尽量用只读样本数据，不要接生产库；不要在上面花时间调视觉，那是后面的事。</p>
-<h3 id="3-验收标准-写成能测的句子">3. 验收标准：写成能测的句子</h3>
+<h3 id="第-3-步-验收标准写成能测的句子">第 3 步：验收标准写成能测的句子</h3>
 <p>验收标准要在需求阶段就写，不是上线前补。判断标准很简单：能不能测。</p>
 <p>三类验收标准缺一不可：</p>
 <table>
@@ -240,8 +230,8 @@
 <li>坏：「看板能正常打开，数据正确。」</li>
 <li>好：「销售总监能在 3 次点击内从集团下钻到业务单元，本月销售额与月结报表差异 ≤ 0.5%，打开时间 ≤ 3 秒。」</li>
 </ul>
-<p>前者上线后一定会吵，后者吵不起来——因为对错在动工前就写好了。</p>
-<h3 id="需求阶段检查表">需求阶段检查表</h3>
+<p>前者上线后一定会吵，后者吵不起来，因为对错在动工前就写好了。</p>
+<h3 id="需求评审前的检查表">需求评审前的检查表</h3>
 <p>把上面的内容压成一页检查表，需求评审前逐项过：</p>
 <ul>
 <li>[ ] 每个页面都写了它支持的决定、使用人和查看频率</li>
@@ -253,28 +243,28 @@
 <li>[ ] 验收标准覆盖数字、性能、使用三类，都能测</li>
 <li>[ ] 有明确的不做清单</li>
 </ul>
-<p>八项里缺三项以上，先别进开发。这个判断我态度很明确。</p>
-<img alt="方法：三个动作，把 BI 项目需求钉死" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
-<h2 id="我的判断-需求阶段该花多少时间">我的判断：需求阶段该花多少时间</h2>
-<p>不是所有项目都要做两周需求调研。按项目类型分三档：</p>
-<p><strong>必须做</strong>：面向多个部门、涉及口径争议、涉及权限或 RLS、要接入已有语义模型或和已有报表对数的正式看板。这类项目需求阶段投入的回报最高。宁可多花一周，也别在开发阶段返工三周。</p>
-<p><strong>可以简化</strong>：单一部门内部的小报表。一页决定清单、一张口径表、半页验收标准就够了，半天能写完。</p>
-<p><strong>先别做需求</strong>：探索型分析、数据源还没打通、连数据在哪都没确认的项目。这时候花时间写需求文档是假动作。先做数据摸底，把可行性弄清楚，再谈需求。</p>
-<p>说到底，需求阶段的产出不是文档有多厚，而是三样东西有人签字——决定清单、口径表、验收标准。签了字，后面才有东西可对；没签，项目就靠运气。</p>
+<p>八项里缺三项以上，先别进开发。</p>
+<img alt="三个动作：访谈、原型、验收" decoding="async" height="718" loading="lazy" src="img/02-infographic-section-2.webp" width="1280"/>
+<h2 id="需求阶段该花多少时间">需求阶段该花多少时间</h2>
+<p>不是所有项目都要做两周需求调研。按项目类型分三档。</p>
+<p>面向多个部门、涉及口径争议、涉及权限或 RLS、要接入已有语义模型或和已有报表对数的正式看板，必须做足需求。这类项目需求阶段投入的回报最高。宁可多花一周，也别在开发阶段返工三周。</p>
+<p>单一部门内部的小报表可以简化。一页决定清单、一张口径表、半页验收标准就够了，半天能写完。</p>
+<p>探索型分析、数据源还没打通、连数据在哪都没确认的项目，先别做需求。这时候花时间写需求文档是假动作。先做数据摸底，把可行性弄清楚，再谈需求。</p>
+<p>需求阶段的产出不看文档有多厚，看的是三样东西有没有人签字：决定清单、口径表、验收标准。签了字，后面才有东西可对；没签，项目就靠运气。</p>
 <p>你手上或者上一个 BI 项目，需求文档是谁签的字？</p>
 <p>如果需要一个外部的人一起梳理 BI 项目需求，可以看 <a href="../../#services">Power BI 咨询服务</a>；做过的项目在 <a href="https://ipowerbi.icu/AIA-PowerBI-Portfolio/">案例</a> 里有；有具体问题直接 <a href="../../#contact">联系</a>；更多方法写在 <a href="../../blog/">博客</a> 里。</p>
-<img alt="我的判断：需求阶段该花多少时间" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
+<img alt="需求阶段该花多少时间" decoding="async" height="718" loading="lazy" src="img/03-infographic-section-3.webp" width="1280"/>
       </div>
       <aside class="toc" aria-label="本页目录">
         <p class="toc-title">目录</p>
-        <ul><li><a href="#问题-bi-项目需求为什么总写成图表清单">问题：BI 项目需求为什么总写成图表清单</a></li><li><a href="#方法-三个动作-把-bi-项目需求钉死">方法：三个动作，把 BI 项目需求钉死</a></li><li><a href="#我的判断-需求阶段该花多少时间">我的判断：需求阶段该花多少时间</a></li></ul>
+        <ul><li><a href="#需求文档最后只剩一张图表清单">需求文档最后只剩一张图表清单</a></li><li><a href="#三个动作-访谈-原型-验收">三个动作：访谈、原型、验收</a></li><li><a href="#需求阶段该花多少时间">需求阶段该花多少时间</a></li></ul>
       </aside>
     </div>
     <div class="blog-wrap">
       <section class="related" aria-label="相关阅读">
         <h2 class="related-title">相关阅读</h2>
         <ul class="related-list">
-          <li><a href="../../blog/power-bi-consultant-how-to-choose/"><strong>怎么挑 Power BI 顾问：7 个提问筛掉不靠谱的</strong><span class="related-meta">2026 年 12 月 24 日 · 6 分钟</span></a></li>
+          <li><a href="../../blog/power-bi-consultant-how-to-choose/"><strong>怎么挑 Power BI 顾问：7 个提问筛掉不靠谱的</strong><span class="related-meta">2026 年 12 月 24 日 · 7 分钟</span></a></li>
           <li><a href="../../blog/power-bi-outsourcing-quote/"><strong>Power BI 报表外包怎么报价：拆解一份真实报价单</strong><span class="related-meta">2026 年 12 月 23 日 · 7 分钟</span></a></li>
           <li><a href="../../blog/dashboard-cockpit-design/"><strong>别再做满屏 KPI 卡片的驾驶舱了</strong><span class="related-meta">2026 年 12 月 21 日 · 6 分钟</span></a></li>
         </ul>

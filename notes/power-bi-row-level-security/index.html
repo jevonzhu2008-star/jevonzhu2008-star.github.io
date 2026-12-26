@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power BI 行级权限（RLS）配置指南 · Jevon Zhu · Power BI 笔记</title>
-<meta name="description" content="Power BI 行级权限（RLS）怎么配：静态角色按岗位写 DAX 过滤，动态角色用权限表加 USERPRINCIPALNAME()，讲清 RLS 与 OLS 的边界、测试方法和 6 个最常见失效原因，附可直接复制的表达式。">
+<meta name="description" content="Power BI 行级权限（RLS）怎么配：静态角色按岗位写 DAX 过滤，动态角色用权限表加 USERPRINCIPALNAME()，配 PATH 处理经理看下属，讲清 RLS 与 OLS 的边界、测试顺序和 6 个常见失效原因。">
 <meta name="author" content="Jevon Zhu">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,follow">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://ipowerbi.icu/blog/power-bi-row-level-security/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Power BI 行级权限（RLS）配置指南 · Jevon Zhu · Power BI 笔记">
-<meta property="og:description" content="Power BI 行级权限（RLS）怎么配：静态角色按岗位写 DAX 过滤，动态角色用权限表加 USERPRINCIPALNAME()，讲清 RLS 与 OLS 的边界、测试方法和 6 个最常见失效原因，附可直接复制的表达式。">
+<meta property="og:description" content="Power BI 行级权限（RLS）怎么配：静态角色按岗位写 DAX 过滤，动态角色用权限表加 USERPRINCIPALNAME()，配 PATH 处理经理看下属，讲清 RLS 与 OLS 的边界、测试顺序和 6 个常见失效原因。">
 <meta property="og:url" content="https://ipowerbi.icu/blog/power-bi-row-level-security/">
 <meta property="og:image" content="https://ipowerbi.icu/blog/power-bi-row-level-security/cover.webp">
 <meta property="og:image:alt" content="Jevon Zhu · Power BI 笔记">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="Jevon Zhu · Power BI 顾问">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Power BI 行级权限（RLS）配置指南 · Jevon Zhu · Power BI 笔记">
-<meta name="twitter:description" content="Power BI 行级权限（RLS）怎么配：静态角色按岗位写 DAX 过滤，动态角色用权限表加 USERPRINCIPALNAME()，讲清 RLS 与 OLS 的边界、测试方法和 6 个最常见失效原因，附可直接复制的表达式。">
+<meta name="twitter:description" content="Power BI 行级权限（RLS）怎么配：静态角色按岗位写 DAX 过滤，动态角色用权限表加 USERPRINCIPALNAME()，配 PATH 处理经理看下属，讲清 RLS 与 OLS 的边界、测试顺序和 6 个常见失效原因。">
 <meta name="twitter:image" content="https://ipowerbi.icu/blog/power-bi-row-level-security/cover.webp">
 <meta name="twitter:image:alt" content="Jevon Zhu · Power BI 笔记">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -61,10 +61,10 @@
         <p class="article-meta">
           <time datetime="2026-11-18">2026 年 11 月 18 日</time>
           <span class="sep" aria-hidden="true"></span>
-          <span>7 分钟读完</span>
+          <span>8 分钟读完</span>
         </p>
         <h1 class="article-title">Power BI 行级权限：静态角色与动态角色两套写法</h1>
-        <p class="article-lead">RLS 配错，泄露的不是报表，是数据。静态角色、动态角色两套写法与 6 个失效原因，一次讲清。</p>
+        <p class="article-lead">Power BI 行级权限（RLS）的两种落地写法：角色少于 5 个，用按岗位写的静态角色；超过 10 个或要按人授权，用权限表加动态角色。另附 6 个常见失效原因和排查顺序。</p>
         <ul class="post-tags"><li>Power BI</li><li>RLS</li><li>行级权限</li><li>DAX</li><li>安全</li></ul>
       </div>
     </header>
@@ -81,7 +81,7 @@
       <section class="related" aria-label="相关阅读">
         <h2 class="related-title">相关阅读</h2>
         <ul class="related-list">
-          <li><a href="/blog/onelake-security-eventhouse-ga/"><strong>OneLake 安全 GA：RLS 只定义一次，跨引擎生效</strong><span class="related-meta">2026 年 11 月 6 日 · 8 分钟</span></a></li>
+          <li><a href="/blog/onelake-security-eventhouse-ga/"><strong>OneLake 安全 GA：RLS 只定义一次，跨引擎生效</strong><span class="related-meta">2026 年 11 月 6 日 · 7 分钟</span></a></li>
           <li><a href="/blog/dax-performance-model-first/"><strong>DAX 性能的账，一半记在模型上</strong><span class="related-meta">2026 年 12 月 26 日 · 9 分钟</span></a></li>
           <li><a href="/blog/power-bi-copilot-review/"><strong>Power BI Copilot 实测：能替你做多少分析？</strong><span class="related-meta">2026 年 12 月 16 日 · 9 分钟</span></a></li>
         </ul>
